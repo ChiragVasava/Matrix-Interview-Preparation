@@ -1,8 +1,8 @@
 # Matrix Interview Preparation
 
 - **Created:** 12/17/2026, 12:58:36 PM
-- **Updated:** 12/21/2026, 6:50:37 PM
-- **Exported:** 12/21/2026, 6:55:16 PM
+- **Updated:** 12/21/2026, 11:25:16 PM
+- **Exported:** 12/21/2026, 11:29:47 PM
 - **Models:** gpt-6-2-thinking, gpt-6.3-astra-wm
 - **Original:** [open the chat in ChatGPT](https://chatgpt.com/c/6b238f23-94fc-83ec-9717-b7ae638c35a2)
 
@@ -41090,8 +41090,19559 @@ I would select an acceptance threshold using validation data, introduce a dedica
 
 ---
 
-## #17 · User · 12/21/2026, 6:48:30 PM
+## #17 · User · 12/21/2026, 10:13:55 PM
 
 Start Next Phase
+
+---
+
+## #18 · ChatGPT · 12/21/2026, 10:14:05 PM · gpt-6.3-astra-wm
+
+### Phase 9 — Advanced Face Recognition System Project Defence
+
+#### 1. Project Fundamentals and Interview Introduction
+
+##### Q1. Explain your Advanced Face Recognition System project.
+
+**Interview-ready answer:**
+
+“The Advanced Face Recognition System was our seventh-semester Artificial Intelligence academic group project.
+
+We developed a browser-based face recognition and attendance management system that allows users to register, capture facial samples, train a recognition model and recognize individuals through a webcam.
+
+We used OpenCV's Haar Cascade classifier for face detection and Local Binary Patterns Histograms, or LBPH, for identity recognition.
+
+The Python recognition service is implemented using FastAPI, while the main backend uses Node.js, Express and TypeScript. PostgreSQL with Prisma ORM manages registered users, face-sample metadata and attendance records.
+
+The system also supports configurable recognition thresholds, incremental training for new identities and optional classifier storage using Supabase.”
+
+##### Q2. What is the problem statement of your project?
+
+**Answer:** Traditional attendance management can involve:
+
+- Manual data entry.
+- Time-consuming attendance recording.
+- Proxy attendance.
+- Difficulty maintaining historical records.
+- Human errors.
+
+Our project explores automated identity recognition and digital attendance recording using computer vision.
+
+A production deployment would additionally require reliable liveness detection, biometric evaluation and attendance deduplication.
+
+##### Q3. What are the main objectives of your project?
+
+**Answer:**
+
+- Register individuals through a web dashboard.
+- Capture facial samples using a webcam.
+- Detect facial regions from images.
+- Preprocess and store training samples.
+- Train an LBPH recognition model.
+- Recognize registered individuals.
+- Handle unknown individuals.
+- Store recognition and attendance events.
+- Display users and recognition statistics.
+
+##### Q4. Is your project based on Artificial Intelligence, Machine Learning or Deep Learning?
+
+**Answer:**
+
+“Our project is an Artificial Intelligence application that uses classical Machine Learning and Computer Vision techniques.
+
+Haar Cascade is used for detecting faces, while LBPH performs supervised identity recognition using labeled facial samples.
+
+The implemented recognition pipeline does not use CNNs or deep learning-based facial embeddings.”
+
+##### Q5. Is this a classification, regression or clustering problem?
+
+**Answer:** The project mainly performs classification and object detection.
+
+| Operation | Problem type |
+|---|---|
+| Face detection | Object detection |
+| Face recognition | Supervised identity classification |
+| Unknown-person rejection | Threshold-based rejection |
+| Attendance management | Database and application logic |
+
+Since multiple registered identities are possible, the recognition stage performs multiclass identity matching with unknown-person rejection.
+
+##### Q6. Is this project performing face verification or face identification?
+
+**Answer:**
+
+The primary recognition operation is **face identification**.
+
+The captured face is compared against multiple enrolled identities to determine who the person might be.
+
+| Face verification | Face identification |
+|---|---|
+| One-to-one matching | One-to-many matching |
+| Verifies a claimed identity | Searches registered identities |
+| “Is this person Chirag?” | “Who is this person?” |
+
+The project's recognition API receives an image without requiring a claimed user ID.
+
+##### Q7. What are the three most important technical components of your project?
+
+**Answer:**
+
+1. **Face detection** using Haar Cascade.
+2. **Face recognition** using LBPH.
+3. **Web and database integration** using FastAPI, Express, PostgreSQL and Prisma.
+
+---
+
+### 2. Resume-Based Project Defence
+
+##### Q8. What exactly have you mentioned about this project in your submitted resume?
+
+**Answer:** Your Matrix AI/ML resume contains three main project claims.
+
+| Resume claim | Supporting implementation |
+|---|---|
+| Webcam-based recognition using Haar Cascade and LBPH | Browser camera capture and Python OpenCV service |
+| Image preprocessing, sample collection, training and recognition with configurable thresholds | Grayscale conversion, cropping, resizing, equalization, batch capture, LBPH and `MATCH_THRESHOLD` |
+| Python service integration with web dashboard and PostgreSQL | FastAPI, Express, Axios, Prisma and attendance records |
+
+The implementation supports these core claims, with an important qualification about real-time recognition.
+
+##### Q9. Your resume mentions real-time recognition. Does your project continuously recognize every video frame?
+
+**Answer:**
+
+“The system provides a live webcam preview and recognizes a captured frame when the user triggers recognition.
+
+During enrollment, the dashboard also performs repeated face detection to provide visual feedback.
+
+The current recognition implementation is request-based. Continuous frame-by-frame identity recognition and independently measured real-time FPS would require additional implementation and benchmarking.”
+
+**Important source-code evidence:**
+
+In `frontend/app.js`:
+
+```javascript
+document
+    .getElementById("recognize-button")
+    .addEventListener(
+        "click",
+        recognizeCurrentFrame
+    );
+```
+
+Recognition is triggered through the button's click event.
+
+The distinction between continuous camera preview and continuous identity inference is particularly important during project defence.
+
+##### Q10. What was your individual contribution to this group project?
+
+**Answer:**
+
+The source-code export establishes the functionality of the team's project, but it does not establish individual ownership of every module.
+
+A suitable answer structure is:
+
+> “This was our academic group project. We developed the complete registration, enrollment, recognition and attendance workflow together. My individual responsibilities included the specific components I personally implemented and tested. I also understand how the computer vision service integrates with the web application and database.”
+
+Mention only the modules, debugging work and implementation responsibilities you actually performed.
+
+Avoid claiming sole ownership of the entire system without supporting experience.
+
+---
+
+### 3. Actual Technology Stack
+
+##### Q11. Which technologies are used in your project and why?
+
+**Answer:**
+
+| Technology | Purpose |
+|---|---|
+| Python | Computer vision implementation |
+| OpenCV | Image processing and recognition |
+| NumPy | Image arrays and numerical operations |
+| Haar Cascade | Face detection |
+| LBPH | Facial identity recognition |
+| FastAPI | Python recognition API |
+| Pydantic | Python request validation |
+| Uvicorn | Runs FastAPI service |
+| Node.js | Main application backend |
+| Express.js | REST API routing and middleware |
+| TypeScript | Backend type safety |
+| Axios | Node-to-Python HTTP communication |
+| PostgreSQL | Persistent relational data |
+| Prisma ORM | Database queries and schema management |
+| Zod | Backend request validation |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Camera handling and frontend interactions |
+| WebSocket | Dashboard connection and feed infrastructure |
+| Supabase Storage | Optional trained classifier storage |
+
+##### Q12. Why did you use Python?
+
+**Answer:**
+
+“Python provides strong support for computer vision and machine learning through libraries such as OpenCV and NumPy. It allowed us to implement image preprocessing, Haar Cascade detection and LBPH recognition using relatively concise code. FastAPI also made it convenient to expose these operations as HTTP endpoints.”
+
+##### Q13. Why did you use Node.js when Python can also create a backend?
+
+**Answer:**
+
+“We separated the computer vision operations from the main application backend.
+
+Python handles image decoding, face detection, feature extraction and prediction. Node.js handles browser requests, user management, database operations, storage coordination and attendance logs.
+
+This separation makes it easier to modify the recognition algorithm independently of the web application.”
+
+**Trade-off:** Using two services introduces HTTP communication overhead and additional deployment complexity.
+
+##### Q14. Why did you use FastAPI?
+
+**Answer:**
+
+- Simple REST API development.
+- Python type hints.
+- Pydantic request validation.
+- Automatic API documentation.
+- Easy integration with OpenCV and NumPy.
+- Convenient HTTP error handling.
+
+In your project, FastAPI acts as a dedicated computer vision service.
+
+##### Q15. Why did you use PostgreSQL?
+
+**Answer:**
+
+The application contains structured relationships between users, facial samples and recognition records.
+
+PostgreSQL supports:
+
+- Relational data modeling.
+- Foreign keys.
+- Constraints.
+- Transactions.
+- Indexing.
+- Structured queries.
+
+For example, a registered user can have multiple facial samples and multiple attendance logs.
+
+##### Q16. Why did you use Prisma ORM?
+
+**Answer:**
+
+Prisma allows the TypeScript backend to perform database operations using a generated, type-safe database client.
+
+Example:
+
+```typescript
+const user = await prisma.user.create({
+    data: {
+        name,
+        age,
+        address,
+        department
+    }
+});
+```
+
+**Advantages:**
+
+- Type-safe database operations.
+- Simplified CRUD implementation.
+- Centralized schema definition.
+- Relationship management.
+- Reduced manual SQL requirements.
+
+##### Q17. Which OpenCV package does your project use?
+
+**Answer:**
+
+Your actual `requirements.txt` specifies:
+
+```text
+fastapi==0.115.0
+uvicorn[standard]==0.31.0
+numpy==2.2.3
+opencv-contrib-python==4.13.0.92
+```
+
+`opencv-contrib-python` is important because the LBPH face recognition implementation uses the additional `cv2.face` module.
+
+---
+
+### 4. Project Architecture and Folder Structure
+
+##### Q18. Explain the complete architecture of your project.
+
+**Answer:**
+
+```mermaid
+flowchart TD
+    A["Browser dashboard and webcam"] --> B["Node.js and Express API"]
+    B --> C["Python FastAPI service"]
+    C --> D["OpenCV Haar Cascade"]
+    D --> E["LBPH recognizer"]
+    E --> F["Local classifier.xml"]
+    B --> G["Prisma ORM"]
+    G --> H["PostgreSQL"]
+    B --> I["Local face image storage"]
+    B --> J["Optional Supabase classifier storage"]
+    B --> K["Recognition response and dashboard"]
+```
+
+The application contains three main layers.
+
+**1. Frontend**
+
+- Registration form.
+- Webcam preview.
+- Dataset collection.
+- Recognition interface.
+- Attendance logs.
+- Dashboard statistics.
+
+**2. Node.js backend**
+
+- User management.
+- Request validation.
+- Database communication.
+- Image storage.
+- Python service communication.
+- Recognition result processing.
+
+**3. Python recognition service**
+
+- Image decoding.
+- Face detection.
+- Facial preprocessing.
+- LBPH training.
+- Face recognition.
+- Model loading and saving.
+
+##### Q19. Which files are most important in your project?
+
+**Answer:**
+
+| Actual file | Responsibility |
+|---|---|
+| `GUI_Face_Recognition.py` | Complete Python recognition service |
+| `requirements.txt` | Python dependencies |
+| `backend/src/index.ts` | Express server, routes and WebSocket initialization |
+| `backend/prisma/schema.prisma` | Database schema |
+| `backend/src/controllers/user.controller.ts` | User CRUD operations |
+| `backend/src/controllers/face.controller.ts` | Capture, detection, training and recognition |
+| `backend/src/controllers/recognition.controller.ts` | Recognition logs and statistics |
+| `backend/src/services/faceStorage.ts` | Local image storage |
+| `backend/src/services/classifierStorage.ts` | Supabase model upload and download |
+| `backend/src/validators/user.validator.ts` | Zod validation |
+| `backend/src/middlewares/errorHandler.ts` | Centralized error handling |
+| `backend/src/config/database.ts` | Prisma client configuration |
+| `frontend/app.js` | Browser logic, webcam and API requests |
+| `frontend/index.html` | Dashboard structure |
+| `frontend/style.css` | Dashboard appearance |
+
+##### Q20. Why is the Python file named `GUI_Face_Recognition.py` when the project uses a browser dashboard?
+
+**Answer:**
+
+“The file retains a historical name, but its current implementation defines a FastAPI-based computer vision service. The graphical interface is implemented separately using HTML, CSS and JavaScript.”
+
+The current Python implementation contains:
+
+```python
+app = FastAPI(
+    title="OpenCV Face Recognition",
+    version="1.0.0"
+)
+```
+
+The current source does not implement its interface using Tkinter.
+
+##### Q21. Which ports are used in the project?
+
+**Answer:**
+
+| Component | Default configuration |
+|---|---|
+| Node.js backend | Port 4000 |
+| Browser dashboard | Served by Node.js |
+| Python recognition service | Port 5000 |
+| WebSocket | `/ws` on the Node server |
+| PostgreSQL | Configured through database connection variables |
+
+The Python service defaults to:
+
+```python
+host="127.0.0.1"
+port=5000
+```
+
+The Node backend uses a configurable computer vision service URL.
+
+---
+
+### 5. Complete End-to-End Project Workflow
+
+##### Q22. Explain the complete workflow from registration to recognition.
+
+**Answer:**
+
+```mermaid
+flowchart TD
+    A["Register user"] --> B["Generate PostgreSQL user ID"]
+    B --> C["Start browser webcam"]
+    C --> D["Capture facial samples"]
+    D --> E["Detect and preprocess faces"]
+    E --> F["Save local JPEG files"]
+    F --> G["Store sample metadata"]
+    G --> H["Train LBPH model"]
+    H --> I["Save classifier.xml"]
+    I --> J["Capture recognition frame"]
+    J --> K["Detect faces and predict identities"]
+    K --> L{"Accepted active identity?"}
+    L -->|Yes| M["Recognized user"]
+    L -->|No| N["Unknown"]
+    M --> O["Store recognition event"]
+    N --> O
+    O --> P["Display results"]
+```
+
+##### Q23. Explain the communication between frontend, Node.js, Python and PostgreSQL during recognition.
+
+**Answer:**
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant N as Node API
+    participant P as Python service
+    participant D as PostgreSQL
+
+    B->>N: POST /api/faces/recognize
+    N->>P: Check model availability
+    P-->>N: Model status
+    N->>P: POST /api/cv/recognize
+    P->>P: Decode and detect faces
+    P->>P: LBPH prediction
+    P-->>N: IDs, scores and boxes
+    N->>D: Find active users
+    D-->>N: User details
+    N->>D: Create recognition records
+    N-->>B: Names, scores and boxes
+```
+
+The browser communicates with the Node backend. The Node backend coordinates the Python service and database.
+
+##### Q24. Why doesn't the browser communicate directly with PostgreSQL?
+
+**Answer:**
+
+- Database credentials should remain server-side.
+- Backend validation can be applied.
+- Business rules can be enforced centrally.
+- Database schema details remain separate from the frontend.
+- Authorization and auditing can be implemented centrally.
+
+---
+
+### 6. User Registration and Enrollment
+
+##### Q25. How does user registration work?
+
+**Answer:**
+
+The main frontend function is:
+
+```javascript
+registerUser(e)
+```
+
+Located in `frontend/app.js`.
+
+It collects:
+
+- Name.
+- Age.
+- Address.
+- Department, which is optional.
+
+The frontend sends:
+
+```javascript
+const data = await apiFetch("/api/users", {
+    method: "POST",
+    body: JSON.stringify({
+        name,
+        age,
+        address,
+        department: dept || undefined
+    })
+});
+```
+
+The backend validates the data and creates a user through Prisma.
+
+```typescript
+const user = await prisma.user.create({
+    data: {
+        name,
+        age,
+        address,
+        department
+    }
+});
+```
+
+PostgreSQL generates a unique numeric user ID.
+
+The frontend stores the returned user as the current enrollment user.
+
+##### Q26. Give an example of a user registration request and response.
+
+**Answer:**
+
+Endpoint:
+
+```http
+POST /api/users
+```
+
+Example request:
+
+```json
+{
+  "name": "Demo User",
+  "age": 21,
+  "address": "Vadodara",
+  "department": "CSE"
+}
+```
+
+Illustrative response:
+
+```json
+{
+  "success": true,
+  "message": "User registered successfully",
+  "data": {
+    "id": 7,
+    "name": "Demo User",
+    "age": 21,
+    "address": "Vadodara",
+    "department": "CSE"
+  }
+}
+```
+
+The actual response also includes the creation timestamp.
+
+##### Q27. How is input validation performed?
+
+**Answer:** The Node backend uses Zod schemas in `user.validator.ts`.
+
+| Field | Validation |
+|---|---|
+| Name | Required, trimmed, 1–255 characters |
+| Age | Integer from 1 to 150 |
+| Address | Required, 1–500 characters |
+| Department | Optional, maximum 100 characters |
+
+Example from the schema:
+
+```typescript
+age: z.number()
+    .int()
+    .min(1)
+    .max(150)
+```
+
+Zod validation errors are handled through centralized middleware and returned with HTTP status 422.
+
+##### Q28. Why is a numeric user ID used instead of a name as the training label?
+
+**Answer:**
+
+- Multiple people may have the same name.
+- Names can change.
+- Database IDs are unique.
+- LBPH accepts integer labels.
+- Numeric labels simplify database lookup.
+
+Example:
+
+| User ID | Name | Training label |
+|---:|---|---:|
+| 1 | Rahul | 1 |
+| 2 | Rahul | 2 |
+| 3 | Priya | 3 |
+
+The recognizer returns a numeric identity that the backend maps to the corresponding user.
+
+---
+
+### 7. Browser Webcam Capture
+
+##### Q29. How does your project access the webcam?
+
+**Answer:**
+
+The frontend uses the browser's MediaDevices API.
+
+Actual implementation:
+
+```javascript
+enrollmentStream =
+    await navigator.mediaDevices.getUserMedia({
+        video: {
+            facingMode: "user"
+        },
+        audio: false
+    });
+```
+
+The obtained stream is assigned to the video element.
+
+```javascript
+video.srcObject = enrollmentStream;
+
+await video.play();
+```
+
+- `video` requests camera access.
+- `facingMode: "user"` requests a user-facing camera.
+- `audio: false` disables microphone capture.
+- The browser manages camera permission.
+
+##### Q30. Does your project use `cv2.VideoCapture(0)`?
+
+**Answer:**
+
+“The current web application captures images using the browser's `getUserMedia()` API. The captured image is sent to the backend for processing.
+
+`cv2.VideoCapture(0)` would be appropriate for a Python application directly accessing a camera attached to the Python machine. In our architecture, the camera belongs to the browser device.”
+
+##### Q31. How does your project convert a video frame into an image?
+
+**Answer:** It uses the `frameAsJpeg()` function in `frontend/app.js`.
+
+Relevant source code:
+
+```javascript
+const frameAsJpeg = (
+    video,
+    canvas,
+    quality = 0.82,
+    maxWidth = 0
+) => {
+
+    if (!video.videoWidth || !video.videoHeight)
+        throw new Error("Camera is not ready yet");
+
+    const scale =
+        maxWidth > 0 && video.videoWidth > maxWidth
+        ? maxWidth / video.videoWidth
+        : 1;
+
+    canvas.width =
+        Math.round(video.videoWidth * scale);
+
+    canvas.height =
+        Math.round(video.videoHeight * scale);
+
+    canvas.getContext("2d").drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    return canvas.toDataURL(
+        "image/jpeg",
+        quality
+    );
+};
+```
+
+**Working:**
+
+1. Check whether camera dimensions are available.
+2. Calculate the required scaling factor.
+3. Set canvas dimensions.
+4. Draw the current video frame onto the canvas.
+5. Encode the canvas as JPEG.
+6. Return a Base64-containing data URL.
+
+##### Q32. Why is HTML Canvas used?
+
+**Answer:**
+
+The video element displays the live camera stream.
+
+Canvas allows JavaScript to extract a particular video frame, resize it and convert it into an image.
+
+It is also used to draw facial bounding boxes and labels.
+
+##### Q33. A webcam produces a 1920 × 1080 frame. What happens when `maxWidth=480`?
+
+**Answer:**
+
+Scale factor:
+
+\[
+Scale=\frac{480}{1920}=0.25
+\]
+
+New width:
+
+\[
+1920\times0.25=480
+\]
+
+New height:
+
+\[
+1080\times0.25=270
+\]
+
+\[
+\boxed{Output=480\times270}
+\]
+
+The original aspect ratio is maintained.
+
+##### Q34. What JPEG quality settings are used in the project?
+
+**Answer:**
+
+| Operation | JPEG quality | Maximum width |
+|---|---:|---:|
+| Enrollment preview detection | 0.60 | 480 pixels |
+| Dataset capture | 0.62 | 480 pixels |
+| Recognition frame | 0.82 | Original width by default |
+| Python-generated facial sample | 82 out of 100 | 300 × 300 crop |
+
+Lower JPEG quality can reduce transmission size but may remove useful facial details.
+
+---
+
+### 8. Face Sample Collection and Batch Processing
+
+##### Q35. How many samples does your project collect per user?
+
+**Answer:** The frontend targets 100 accepted facial samples per user.
+
+The Node backend defines:
+
+```typescript
+const MAX_SAMPLES_PER_USER = 100;
+```
+
+Actual collection settings:
+
+| Setting | Value |
+|---|---:|
+| Target samples | 100 |
+| Maximum samples per user | 100 |
+| Maximum frames per batch | 10 |
+| Maximum capture attempts | 300 |
+| Delay between captured frames | 80 ms |
+| Maximum frame width | 480 pixels |
+
+##### Q36. Why collect multiple facial images instead of one?
+
+**Answer:**
+
+Multiple facial samples can provide variations in:
+
+- Facial expression.
+- Small head movements.
+- Lighting.
+- Distance from the camera.
+- Image sharpness.
+- Facial orientation.
+
+These variations can improve representation of an enrolled identity.
+
+However, collecting 100 nearly identical consecutive images does not guarantee good generalization.
+
+##### Q37. Is collecting exactly 100 samples compulsory for LBPH training?
+
+**Answer:** No.
+
+The frontend targets 100 samples, and the backend enforces a maximum of 100 per user.
+
+The Python training endpoint checks whether training samples are available.
+
+```python
+if not body.samples:
+    raise HTTPException(
+        status_code=400,
+        detail="Capture face samples before training"
+    )
+```
+
+It does not require exactly 100 samples.
+
+**Interview-ready answer:**
+
+“Hundred samples is an application-level collection target. LBPH can be trained with fewer observations, although the quality and diversity of the samples influence recognition reliability.”
+
+##### Q38. How does batch processing work?
+
+**Answer:** The frontend collects several frames and submits them together.
+
+Simplified implementation:
+
+```javascript
+while (captured < 100 && attempts < 300) {
+
+    const batch = [];
+
+    const batchSize = Math.min(
+        10,
+        100 - captured
+    );
+
+    for (let i = 0; i < batchSize; i++) {
+
+        batch.push(
+            frameAsJpeg(
+                video,
+                canvas,
+                0.62,
+                480
+            )
+        );
+
+        attempts++;
+
+        await new Promise(
+            resolve => setTimeout(resolve, 80)
+        );
+    }
+
+    const data = await apiFetch(
+        "/api/faces/capture/batch",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                userId: enrollmentUser.id,
+                images: batch
+            })
+        }
+    );
+
+    captured = data.data.count;
+}
+```
+
+The actual implementation additionally handles errors, attempt limits and progress updates.
+
+##### Q39. Why is batch processing used?
+
+**Answer:**
+
+Without batching:
+
+- 100 accepted samples could require 100 individual HTTP requests.
+
+With ten frames per batch:
+
+\[
+100/10=10
+\]
+
+Ideally, ten HTTP requests are sufficient when all submitted frames are accepted.
+
+Advantages:
+
+- Fewer HTTP requests.
+- Reduced request overhead.
+- Simpler progress reporting.
+- Batch database insertion.
+
+However, the Python service processes the images sequentially within each batch.
+
+##### Q40. How long does it take to capture 100 samples?
+
+**Answer:**
+
+Configured inter-frame delay:
+
+\[
+80\ milliseconds
+\]
+
+For 100 attempts:
+
+\[
+100\times80=8000\ milliseconds
+\]
+
+\[
+\boxed{8\ seconds}
+\]
+
+This represents the nominal accumulated delay.
+
+Actual completion time also includes:
+
+- JPEG encoding.
+- Network requests.
+- Haar detection.
+- Image storage.
+- Database insertion.
+- Rejected frames.
+
+Therefore, eight seconds should not be presented as measured enrollment time.
+
+##### Q41. What happens if some images do not contain a face?
+
+**Answer:**
+
+The Python batch-capture endpoint returns an image value of `None` for detection failures.
+
+The Node backend filters valid facial crops.
+
+```typescript
+const croppedFaces = result.results.filter(
+    item => typeof item.image === "string"
+);
+```
+
+If no valid faces are available, Node returns HTTP 422.
+
+Otherwise, accepted images are stored and rejected frames are reported.
+
+##### Q42. What happens if a user already has 97 samples and submits ten more frames?
+
+**Answer:**
+
+Maximum allowed samples = 100.
+
+Current samples = 97.
+
+\[
+Remaining=100-97=3
+\]
+
+The backend uses:
+
+```typescript
+const remaining =
+    MAX_SAMPLES_PER_USER - sampleCount;
+
+const frames = images.slice(0, remaining);
+```
+
+Only three frames are forwarded for processing.
+
+Suppose two contain valid faces.
+
+The resulting response contains:
+
+```json
+{
+  "count": 99,
+  "captured": 2,
+  "rejected": 1,
+  "limit": 100
+}
+```
+
+This behavior was verified by running the actual Node controller logic with simulated storage, database and Python-service responses.
+
+---
+
+### 9. Python Recognition Service and Image Decoding
+
+##### Q43. Explain the `decode_image()` function in your project.
+
+**Answer:** This function converts the incoming Base64 image into an OpenCV-compatible NumPy array.
+
+Relevant source code:
+
+```python
+def decode_image(encoded: str) -> np.ndarray:
+
+    if "," in encoded:
+        encoded = encoded.split(",", 1)[1]
+
+    try:
+        raw = base64.b64decode(
+            encoded,
+            validate=True
+        )
+
+    except (binascii.Error, ValueError) as exc:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid base64 image"
+        ) from exc
+
+    if len(raw) > 6 * 1024 * 1024:
+
+        raise HTTPException(
+            status_code=413,
+            detail="Image exceeds the 6 MB limit"
+        )
+
+    if not raw:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Image data is empty"
+        )
+
+    image = cv2.imdecode(
+        np.frombuffer(raw, dtype=np.uint8),
+        cv2.IMREAD_COLOR
+    )
+
+    if image is None:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Could not decode image"
+        )
+
+    return image
+```
+
+The complete source also catches OpenCV decoding exceptions.
+
+##### Q44. Why is the Base64 data URL split at the comma?
+
+**Answer:**
+
+A browser-generated image data URL typically looks like:
+
+```text
+data:image/jpeg;base64,/9j/4AAQSkZJRg...
+```
+
+It contains:
+
+- A metadata prefix.
+- A comma.
+- Base64-encoded image data.
+
+```python
+encoded = encoded.split(",", 1)[1]
+```
+
+This extracts the encoded image payload.
+
+##### Q45. What is the purpose of `base64.b64decode()`?
+
+**Answer:** It converts Base64 text into the original encoded binary image bytes.
+
+```python
+raw = base64.b64decode(
+    encoded,
+    validate=True
+)
+```
+
+`validate=True` performs stricter Base64 validation and rejects malformed input.
+
+##### Q46. What is the purpose of `np.frombuffer()`?
+
+**Answer:**
+
+```python
+array = np.frombuffer(
+    raw,
+    dtype=np.uint8
+)
+```
+
+It interprets the binary bytes as a one-dimensional NumPy array.
+
+The resulting array still represents the encoded JPEG or PNG data.
+
+##### Q47. What is the purpose of `cv2.imdecode()`?
+
+**Answer:**
+
+```python
+image = cv2.imdecode(
+    array,
+    cv2.IMREAD_COLOR
+)
+```
+
+It decodes the image-file representation into a pixel matrix.
+
+The resulting image normally has shape:
+
+```text
+(height, width, 3)
+```
+
+The channel order is BGR.
+
+##### Q48. Explain the complete transformation from browser image to Python array.
+
+**Answer:**
+
+| Stage | Representation |
+|---|---|
+| Webcam | Live video stream |
+| HTML Canvas | Captured frame |
+| `toDataURL()` | JPEG data URL |
+| JSON request | Base64 image string |
+| `base64.b64decode()` | Encoded image bytes |
+| `np.frombuffer()` | One-dimensional uint8 buffer |
+| `cv2.imdecode()` | Decoded BGR image |
+| `cv2.cvtColor()` | Grayscale matrix |
+
+##### Q49. Why are image-size limits necessary?
+
+**Answer:**
+
+- Prevent excessive memory usage.
+- Reduce processing delays.
+- Reject unexpectedly large uploads.
+- Control request sizes.
+
+Your implementation contains several limits.
+
+| Location | Limit |
+|---|---|
+| Express JSON parser | 10 MB per request |
+| Node encoded-image length check | 8 MiB of Base64 characters |
+| Python decoded image-file bytes | 6 MiB |
+| Python classifier installation | 50 MiB |
+| Batch request | 1–10 frames |
+
+A batch must also fit within the total Express request-body limit.
+
+The decoded image-file size check does not independently limit the memory required for a very large decoded pixel matrix.
+
+---
+
+### 10. Actual Haar Cascade Implementation
+
+##### Q50. How is Haar Cascade initialized in your project?
+
+**Answer:**
+
+From `GUI_Face_Recognition.py`:
+
+```python
+FACE_CASCADE = cv2.CascadeClassifier(
+    str(
+        Path(cv2.data.haarcascades) /
+        "haarcascade_frontalface_default.xml"
+    )
+)
+```
+
+**Explanation:**
+
+- `cv2.data.haarcascades` provides OpenCV's cascade directory.
+- `Path()` constructs the classifier path.
+- `haarcascade_frontalface_default.xml` contains a pretrained frontal-face detector.
+- `CascadeClassifier()` loads the trained detection information.
+
+The classifier is initialized at module level to allow reuse across requests.
+
+##### Q51. Did you train the Haar Cascade model yourself?
+
+**Answer:**
+
+“No. Our application uses OpenCV's pretrained frontal-face Haar Cascade classifier. We trained the LBPH identity recognition model using the facial samples collected from registered users.”
+
+##### Q52. Why do you convert the image into grayscale before detection?
+
+**Answer:**
+
+```python
+gray = cv2.cvtColor(
+    image,
+    cv2.COLOR_BGR2GRAY
+)
+```
+
+Haar-like features use intensity differences across rectangular regions.
+
+Grayscale conversion:
+
+- Provides a single intensity channel.
+- Reduces computational requirements.
+- Simplifies rectangular intensity calculations.
+- Provides the representation required by the classical recognition pipeline.
+
+##### Q53. What Haar parameters are used during enrollment?
+
+**Answer:**
+
+```python
+boxes = FACE_CASCADE.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=8,
+    minSize=(100, 100)
+)
+```
+
+| Parameter | Value | Purpose |
+|---|---:|---|
+| `scaleFactor` | 1.1 | Search multiple face sizes |
+| `minNeighbors` | 8 | Require stronger neighboring detection support |
+| `minSize` | 100 × 100 | Exclude smaller facial regions |
+
+##### Q54. Which parameters are used during recognition?
+
+**Answer:**
+
+```python
+boxes = FACE_CASCADE.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=6,
+    minSize=(80, 80)
+)
+```
+
+Comparison:
+
+| Parameter | Enrollment | Recognition |
+|---|---:|---:|
+| `scaleFactor` | 1.1 | 1.1 |
+| `minNeighbors` | 8 | 6 |
+| Minimum width | 100 | 80 |
+| Minimum height | 100 | 80 |
+
+Enrollment uses stricter detection settings. Recognition permits smaller candidate faces and less neighboring support.
+
+These are configured values. Their optimality has not been established through a benchmark in the provided source.
+
+##### Q55. What happens if multiple faces are detected during enrollment?
+
+**Answer:** The Python service selects the largest detected facial rectangle.
+
+```python
+x, y, width, height = max(
+    boxes,
+    key=lambda box: box[2] * box[3]
+)
+```
+
+Suppose three faces are detected.
+
+| Face | Dimensions | Area |
+|---|---|---:|
+| A | 100 × 100 | 10,000 |
+| B | 150 × 120 | 18,000 |
+| C | 110 × 110 | 12,100 |
+
+The algorithm selects face B.
+
+**Limitation:** The largest face may belong to another person.
+
+**Proposed improvement:** Require exactly one face during enrollment and reject ambiguous frames.
+
+##### Q56. What happens if multiple faces are detected during recognition?
+
+**Answer:** The recognition endpoint loops through all detected facial regions.
+
+```python
+for x, y, width, height in boxes:
+
+    predicted_id, distance = model.predict(
+        get_gray_face(
+            gray,
+            (x, y, width, height)
+        )
+    )
+```
+
+Each detected face receives an independent recognition result.
+
+Therefore, the implemented recognition endpoint supports multiple faces within a submitted frame.
+
+---
+
+### 11. Face Cropping and Preprocessing
+
+##### Q57. How does the application crop detected faces?
+
+**Answer:**
+
+```python
+face = gray[
+    y:y+height,
+    x:x+width
+]
+```
+
+Suppose:
+
+```python
+x = 100
+y = 50
+width = 120
+height = 150
+```
+
+The crop becomes:
+
+```python
+face = gray[50:200, 100:220]
+```
+
+Output shape:
+
+```text
+(150, 120)
+```
+
+The first dimension represents rows and the second represents columns.
+
+##### Q58. Explain the actual `capture_face_sample()` function.
+
+**Answer:** The important operations are:
+
+```python
+def capture_face_sample(encoded_image):
+
+    image = decode_image(encoded_image)
+
+    gray = cv2.cvtColor(
+        image,
+        cv2.COLOR_BGR2GRAY
+    )
+
+    boxes = FACE_CASCADE.detectMultiScale(
+        gray,
+        scaleFactor=1.1,
+        minNeighbors=8,
+        minSize=(100, 100)
+    )
+
+    if len(boxes) == 0:
+        return None
+
+    x, y, width, height = max(
+        boxes,
+        key=lambda box: box[2] * box[3]
+    )
+
+    face = cv2.resize(
+        gray[y:y+height, x:x+width],
+        (300, 300)
+    )
+
+    face = cv2.equalizeHist(face)
+
+    success, encoded = cv2.imencode(
+        ".jpg",
+        face,
+        [cv2.IMWRITE_JPEG_QUALITY, 82]
+    )
+
+    return base64.b64encode(
+        encoded
+    ).decode("ascii")
+```
+
+The original function also checks whether image encoding succeeded.
+
+**Processing order:**
+
+1. Decode image.
+2. Convert to grayscale.
+3. Detect faces.
+4. Select the largest face.
+5. Crop facial region.
+6. Resize to 300 × 300.
+7. Apply histogram equalization.
+8. Encode as JPEG.
+9. Return Base64 text.
+
+##### Q59. Why are captured faces resized to 300 × 300?
+
+**Answer:**
+
+The enrollment function standardizes captured facial regions before storing them.
+
+A fixed image size simplifies subsequent image handling and provides consistent stored sample dimensions.
+
+The implementation later converts training images to 200 × 200 before extracting LBPH features.
+
+##### Q60. Explain the `get_gray_face()` function.
+
+**Answer:**
+
+Actual implementation:
+
+```python
+def get_gray_face(image, box):
+
+    x, y, width, height = box
+
+    face = cv2.resize(
+        image[
+            y:y+height,
+            x:x+width
+        ],
+        (200, 200)
+    )
+
+    return cv2.equalizeHist(face)
+```
+
+It is used during recognition.
+
+The input image supplied to this function is already grayscale.
+
+The function:
+
+- Extracts the detected facial region.
+- Resizes it to 200 × 200.
+- Applies histogram equalization.
+- Returns the processed face.
+
+##### Q61. Is preprocessing identical during training and recognition?
+
+**Answer:** The final feature-extraction input dimensions are identical, but the complete preprocessing sequence differs.
+
+| Operation | Enrollment and training | Recognition |
+|---|---|---|
+| Grayscale conversion | Yes | Yes |
+| Face detection | During enrollment | During recognition |
+| Initial face resizing | 300 × 300 | 200 × 200 |
+| Histogram equalization | Before storing the 300 × 300 image | After resizing to 200 × 200 |
+| Intermediate JPEG encoding | Yes | No additional face-crop storage stage |
+| Final LBPH input | 200 × 200 | 200 × 200 |
+
+Training data follows:
+
+\[
+Crop\rightarrow Resize_{300}\rightarrow Equalize
+\rightarrow JPEG\rightarrow Resize_{200}
+\]
+
+Recognition follows:
+
+\[
+Crop\rightarrow Resize_{200}\rightarrow Equalize
+\]
+
+**Interview-ready answer:**
+
+“Both paths ultimately provide 200 × 200 grayscale faces to LBPH. However, histogram equalization happens at different stages, and training samples also undergo JPEG encoding. I would improve consistency by using a shared preprocessing function for enrollment, training and recognition.”
+
+##### Q62. Why can inconsistent preprocessing affect LBPH?
+
+**Answer:**
+
+LBPH compares neighboring pixel intensities.
+
+Operations such as:
+
+- Resizing.
+- JPEG compression.
+- Histogram equalization.
+- Different crop boundaries.
+
+can change local intensity relationships and therefore change the generated binary patterns and histograms.
+
+Consistent preprocessing reduces unnecessary differences between reference and query images.
+
+---
+
+### 12. LBPH Model Training
+
+##### Q63. How does training start from the dashboard?
+
+**Answer:** The frontend calls:
+
+```javascript
+trainFaceModel()
+```
+
+It sends a request to:
+
+```http
+POST /api/faces/train
+```
+
+Relevant source code:
+
+```javascript
+const data = await apiFetch(
+    "/api/faces/train",
+    {
+        method: "POST",
+
+        body: JSON.stringify(
+            enrollmentUser
+            ? { userId: enrollmentUser.id }
+            : {}
+        )
+    }
+);
+```
+
+The Node backend checks whether a classifier already exists and determines which samples should be sent to Python.
+
+##### Q64. How does the Node backend select training samples?
+
+**Answer:** In `face.controller.ts`, the backend queries `FaceSample` using Prisma.
+
+The selection behavior depends on model availability.
+
+| Condition | Selected data |
+|---|---|
+| No classifier available | Samples from all active users |
+| Classifier exists and user ID supplied | Samples for that active user |
+| Classifier exists and no user ID supplied | Samples from all active users |
+
+The backend retrieves:
+
+```typescript
+{
+    userId: true,
+    storagePath: true
+}
+```
+
+It reads the image files from local storage and converts them into Base64 strings.
+
+##### Q65. What format is used to send training data to Python?
+
+**Answer:**
+
+Illustrative request:
+
+```json
+{
+  "samples": [
+    {
+      "userId": 1,
+      "image": "BASE64_IMAGE_1"
+    },
+    {
+      "userId": 1,
+      "image": "BASE64_IMAGE_2"
+    },
+    {
+      "userId": 2,
+      "image": "BASE64_IMAGE_3"
+    }
+  ]
+}
+```
+
+The Python request models are:
+
+```python
+class TrainingSample(BaseModel):
+
+    model_config = ConfigDict(
+        populate_by_name=True
+    )
+
+    user_id: int = Field(alias="userId")
+
+    image: str
+
+
+class TrainRequest(BaseModel):
+
+    samples: list[TrainingSample]
+```
+
+The alias connects JavaScript's `userId` field with Python's `user_id` naming convention.
+
+##### Q66. How are face images and labels prepared for LBPH training?
+
+**Answer:**
+
+From the actual Python training function:
+
+```python
+faces = []
+labels = []
+
+for sample in body.samples:
+
+    image = decode_image(sample.image)
+
+    gray = cv2.cvtColor(
+        image,
+        cv2.COLOR_BGR2GRAY
+    )
+
+    faces.append(
+        cv2.resize(gray, (200, 200))
+    )
+
+    labels.append(sample.user_id)
+```
+
+Example:
+
+```python
+faces = [
+    face1,
+    face2,
+    face3,
+    face4
+]
+
+labels = [1, 1, 2, 2]
+```
+
+The first two images belong to user 1.
+
+The remaining two belong to user 2.
+
+##### Q67. Why are labels converted to `np.int32`?
+
+**Answer:**
+
+```python
+np.asarray(
+    labels,
+    dtype=np.int32
+)
+```
+
+OpenCV's face recognizer expects integer identity labels.
+
+Conversion provides a compatible array representation and consistent numeric type.
+
+##### Q68. How is the LBPH model initialized?
+
+**Answer:**
+
+```python
+trained = cv2.face.LBPHFaceRecognizer_create()
+```
+
+The project uses the default LBPH parameters.
+
+| Parameter | Value |
+|---|---:|
+| Radius | 1 |
+| Neighbors | 8 |
+| Grid X | 8 |
+| Grid Y | 8 |
+| Internal threshold | Default very large value |
+
+The application implements its own acceptance logic using the predicted distance and `MATCH_THRESHOLD`.
+
+##### Q69. How does initial training work?
+
+**Answer:**
+
+When no existing classifier is available:
+
+```python
+if trained is None:
+
+    trained = (
+        cv2.face.LBPHFaceRecognizer_create()
+    )
+
+    trained.train(
+        faces,
+        np.asarray(labels, dtype=np.int32)
+    )
+```
+
+Internally, LBPH:
+
+1. Calculates local binary patterns.
+2. Divides the representation into grid regions.
+3. Constructs regional histograms.
+4. Combines the histograms.
+5. Associates every training representation with its identity label.
+6. Retains the information for subsequent matching.
+
+##### Q70. How many LBPH features are generated per facial sample?
+
+**Answer:**
+
+Default parameters:
+
+- Neighbors = 8.
+- Grid X = 8.
+- Grid Y = 8.
+
+Histogram bins:
+
+\[
+2^8=256
+\]
+
+Grid cells:
+
+\[
+8\times8=64
+\]
+
+Total features:
+
+\[
+256\times64=\boxed{16384}
+\]
+
+I verified this using the actual OpenCV version specified in your project.
+
+The resulting histogram shape was:
+
+```text
+(1, 16384)
+```
+
+##### Q71. Estimate the memory required for 100 LBPH histogram representations.
+
+**Answer:**
+
+Assume each histogram value is stored as a 32-bit floating-point number.
+
+Features per sample:
+
+\[
+16384
+\]
+
+Bytes per feature:
+
+\[
+4
+\]
+
+Memory per sample:
+
+\[
+16384\times4=65536\ bytes
+\]
+
+For 100 samples:
+
+\[
+65536\times100=6553600\ bytes
+\]
+
+\[
+\boxed{6.25\ MiB}
+\]
+
+This is the estimated raw histogram-array storage for 100 samples.
+
+The serialized XML file size can differ because of text representation, metadata and other model information.
+
+---
+
+### 13. Incremental Training — Critical Project Detail
+
+##### Q72. What is incremental training?
+
+**Answer:** Incremental training updates an existing trained model using additional observations without necessarily rebuilding the model from its complete original training dataset.
+
+OpenCV's LBPH recognizer provides:
+
+```python
+recognizer.update(new_faces, new_labels)
+```
+
+The API supports adding observations to an existing model. The application determines which observations are actually supplied. 
+
+##### Q73. How does incremental training work in your actual project?
+
+**Answer:** The Python implementation first extracts identity labels already present in the classifier.
+
+```python
+existing_labels = set(
+    int(label)
+    for label in trained.getLabels().flatten()
+)
+```
+
+Then it filters incoming samples.
+
+```python
+new_samples = [
+
+    (face, label)
+
+    for face, label in zip(faces, labels)
+
+    if label not in existing_labels
+]
+```
+
+If new identities exist:
+
+```python
+if new_samples:
+
+    new_faces, new_labels = zip(
+        *new_samples
+    )
+
+    trained.update(
+        list(new_faces),
+
+        np.asarray(
+            new_labels,
+            dtype=np.int32
+        )
+    )
+```
+
+**The current application performs incremental training for previously unseen identity labels.**
+
+##### Q74. What happens if an existing user captures additional images and trains again?
+
+**Answer:** The current Python filtering logic skips those images if the user's numeric label already exists in the classifier.
+
+Example:
+
+Existing model labels:
+
+```python
+existing_labels = {1, 2}
+```
+
+Incoming labels:
+
+```python
+labels = [1, 1, 2, 3, 3]
+```
+
+Filtered labels:
+
+```python
+[3, 3]
+```
+
+Only the samples belonging to user 3 are added.
+
+##### Q75. What results were obtained when testing the actual incremental-training implementation?
+
+**Answer:** I executed the supplied FastAPI training code using its specified OpenCV, NumPy and FastAPI versions, with synthetic texture samples to isolate the training behavior.
+
+| Test | Submitted labels | Samples added | Users added |
+|---|---|---:|---:|
+| Initial training | `[1,1]` | 2 | 1 |
+| Existing identity | `[1]` | 0 | 0 |
+| Existing and new identities | `[1,2,2]` | 2 | 1 |
+
+Final stored labels:
+
+```text
+[1 1 2 2]
+```
+
+Response after submitting only an existing identity:
+
+```json
+{
+  "success": true,
+  "samples_trained": 0,
+  "users_trained": 0,
+  "incremental": true
+}
+```
+
+This confirms that the application distinguishes new identities from existing identities.
+
+These tests verify implementation behavior. They do not measure facial recognition accuracy.
+
+##### Q76. Is this behavior a limitation of LBPH itself?
+
+**Answer:** No.
+
+LBPH supports adding further training observations through `update()`.
+
+The restriction comes from the project's filtering condition:
+
+```python
+if label not in existing_labels
+```
+
+It prevents previously represented identities from receiving additional training observations.
+
+##### Q77. How would you improve incremental training?
+
+**Answer:**
+
+“I would track individual sample IDs or sample processing versions instead of checking only whether an identity label already exists.
+
+Each newly captured sample could have a training status. During incremental updates, I would select only previously unprocessed samples, including new samples belonging to existing users.
+
+If an identity needs removal or major correction, I would rebuild the classifier using the current approved dataset.”
+
+Possible database additions:
+
+| Field | Purpose |
+|---|---|
+| `trainedAt` | Time the sample was incorporated |
+| `modelVersion` | Classifier version containing the sample |
+| `sampleHash` | Detect exact duplicate samples |
+| `qualityScore` | Record sample quality |
+| `isApproved` | Control which samples participate in training |
+
+These fields are proposed improvements.
+
+##### Q78. Compare `train()` and `update()`.
+
+| `train()` | `update()` |
+|---|---|
+| Builds the representation from supplied training data | Adds observations to an existing compatible model |
+| Suitable for initial training | Suitable for additional samples |
+| Can replace prior model information | Retains existing observations |
+| Useful for rebuilding after deletion | Useful for supported incremental additions |
+
+---
+
+### 14. Model Serialization and Classifier Storage
+
+##### Q79. What is `classifier.xml`?
+
+**Answer:** `classifier.xml` is the serialized LBPH recognition model.
+
+It stores model-related information such as:
+
+- LBPH configuration.
+- Training histograms.
+- Numeric identity labels.
+- Recognition parameters.
+
+It allows the recognition model to be recovered after restarting the service.
+
+##### Q80. What is the difference between the two XML files in your project?
+
+| `haarcascade_frontalface_default.xml` | `classifier.xml` |
+|---|---|
+| Pretrained face detector | Project-trained LBPH recognizer |
+| Provided through OpenCV | Generated using enrolled samples |
+| Detects facial regions | Matches facial identity |
+| Returns bounding boxes | Returns labels and distances |
+
+This is an especially important distinction for your interview.
+
+##### Q81. How is the trained model saved?
+
+**Answer:**
+
+Actual implementation:
+
+```python
+temporary_path = MODEL_PATH.with_suffix(
+    ".tmp.xml"
+)
+
+trained.write(str(temporary_path))
+
+if (
+    not temporary_path.exists()
+    or temporary_path.stat().st_size == 0
+):
+
+    temporary_path.unlink(missing_ok=True)
+
+    raise HTTPException(
+        status_code=500,
+        detail="Classifier save failed"
+    )
+
+temporary_path.replace(MODEL_PATH)
+
+recognizer = trained
+```
+
+**Working:**
+
+1. Write the trained model into a temporary XML file.
+2. Check whether the file exists.
+3. Verify that it is nonempty.
+4. Replace the previous model file.
+5. Assign the trained recognizer to the global variable.
+
+##### Q82. Why save to a temporary file before replacing the original?
+
+**Answer:**
+
+It reduces the risk of leaving a partially written classifier at the main model path.
+
+If writing fails before replacement, the existing file can remain available.
+
+This approach improves file replacement reliability, although additional synchronization is needed for concurrent model updates.
+
+##### Q83. How is the model loaded after restarting the Python service?
+
+**Answer:**
+
+```python
+model = recognizer
+
+if model is None and MODEL_PATH.exists():
+
+    model = (
+        cv2.face.LBPHFaceRecognizer_create()
+    )
+
+    model.read(str(MODEL_PATH))
+```
+
+The service:
+
+1. Checks the in-memory recognizer.
+2. Checks whether a saved classifier exists.
+3. Creates an LBPH recognizer.
+4. Loads the XML file.
+
+##### Q84. Does the recognition endpoint always cache a model loaded from disk?
+
+**Answer:** This is an important implementation detail.
+
+Inside the recognition endpoint, the variable is local:
+
+```python
+model = recognizer
+```
+
+When the global recognizer is empty, the function loads the file into the local `model` variable.
+
+That path does not assign the loaded model back to the global `recognizer`.
+
+I verified this behavior by performing a file-based recognition request after clearing the in-memory reference.
+
+```text
+Cached after file-only prediction: False
+```
+
+**Potential consequence:** Repeated recognition requests after a service restart may repeatedly load the classifier from disk.
+
+**Proposed improvement:** Implement a synchronized model-loading function that caches a successfully loaded classifier and handles model-version changes.
+
+##### Q85. What is the purpose of Supabase Storage in your project?
+
+**Answer:** Supabase Storage optionally stores and distributes the trained `classifier.xml` file.
+
+Your project distinguishes three storage responsibilities.
+
+| Data | Storage location |
+|---|---|
+| Registered users | PostgreSQL |
+| Face-sample metadata | PostgreSQL |
+| Attendance events | PostgreSQL |
+| Captured facial JPEG images | Local filesystem |
+| Trained classifier | Local XML file |
+| Optional classifier backup | Supabase Storage |
+
+The actual captured face images remain in local storage under the supplied implementation.
+
+##### Q86. How does classifier upload work?
+
+**Answer:**
+
+The Node backend:
+
+1. Checks whether Supabase classifier storage is configured.
+2. Requests the trained classifier from Python.
+3. Decodes the Base64 model representation.
+4. Uploads the classifier to Supabase Storage.
+5. Reports the storage result.
+
+Python endpoint:
+
+```http
+GET /api/cv/model
+```
+
+Relevant Python code:
+
+```python
+return {
+    "model": base64.b64encode(
+        MODEL_PATH.read_bytes()
+    ).decode("ascii")
+}
+```
+
+Node converts the returned value into a binary buffer.
+
+```typescript
+Buffer.from(
+    response.data.model,
+    "base64"
+)
+```
+
+##### Q87. How does classifier restoration work?
+
+**Answer:**
+
+When the required local model is unavailable:
+
+1. Node checks Supabase configuration.
+2. Downloads `classifier.xml`.
+3. Converts the classifier into Base64.
+4. Sends it to the Python installation endpoint.
+5. Python writes a temporary file.
+6. Attempts to load it using LBPH.
+7. Replaces the local classifier after successful loading.
+8. Updates the in-memory recognizer.
+
+Endpoint:
+
+```http
+PUT /api/cv/model
+```
+
+##### Q88. Does the project automatically keep every machine synchronized with the latest classifier version?
+
+**Answer:** The current implementation provides upload and missing-model restoration.
+
+Its restore checks do not establish continuous version synchronization.
+
+For example, a machine with an existing but outdated local classifier may continue reporting that a model is available.
+
+**Proposed improvement:**
+
+- Maintain model versions.
+- Record the current published version.
+- Compare local and remote versions.
+- Verify model integrity.
+- Restore newer approved versions.
+- Support rollback.
+
+##### Q89. What happens if training succeeds locally but Supabase upload fails?
+
+**Answer:** The locally trained classifier may already exist successfully.
+
+The Node backend reports an application error indicating that local training succeeded but classifier upload failed.
+
+The implementation uses HTTP status 502 for this situation.
+
+This is a partial-success condition. A production implementation could separately record training status and synchronization status and support safe upload retries.
+
+---
+
+### 15. Recognition and Unknown-Person Handling
+
+##### Q90. Explain the complete `recognize()` function.
+
+**Answer:** The main operations in `GUI_Face_Recognition.py` are:
+
+```python
+@app.post("/api/cv/recognize")
+def recognize(body: ImageRequest):
+
+    model = recognizer
+
+    if model is None and MODEL_PATH.exists():
+
+        model = (
+            cv2.face.LBPHFaceRecognizer_create()
+        )
+
+        model.read(str(MODEL_PATH))
+
+    if model is None:
+
+        raise HTTPException(
+            status_code=409,
+            detail="Train the face model before recognition"
+        )
+
+    image = decode_image(body.image)
+
+    gray = cv2.cvtColor(
+        image,
+        cv2.COLOR_BGR2GRAY
+    )
+
+    boxes = FACE_CASCADE.detectMultiScale(
+        gray,
+        scaleFactor=1.1,
+        minNeighbors=6,
+        minSize=(80, 80)
+    )
+
+    results = []
+
+    for x, y, width, height in boxes:
+
+        predicted_id, distance = model.predict(
+            get_gray_face(
+                gray,
+                (x, y, width, height)
+            )
+        )
+
+        confidence = max(
+            0,
+            int(
+                100 * (1 - float(distance) / 300)
+            )
+        )
+
+        results.append({
+
+            "predicted_id":
+                int(predicted_id)
+                if confidence > MATCH_THRESHOLD
+                else None,
+
+            "confidence": confidence,
+
+            "bbox": {
+                "x": int(x),
+                "y": int(y),
+                "w": int(width),
+                "h": int(height)
+            }
+        })
+
+    return {
+        "success": True,
+        "faces": results
+    }
+```
+
+The original source also handles corrupted classifier files.
+
+##### Q91. What does `model.predict()` return?
+
+**Answer:**
+
+```python
+predicted_id, distance = model.predict(face)
+```
+
+It returns:
+
+1. Candidate identity label.
+2. Matching distance.
+
+Example:
+
+```text
+predicted_id = 7
+distance = 60
+```
+
+This indicates that the representation associated with identity 7 produced the closest match, with a distance of 60.
+
+The application then decides whether the match is acceptable.
+
+##### Q92. How is confidence calculated in your project?
+
+**Answer:**
+
+Actual formula:
+
+```python
+confidence = max(
+    0,
+    int(100 * (1 - float(distance) / 300))
+)
+```
+
+Mathematically:
+
+\[
+Confidence=
+\max\left(0,
+\operatorname{int}
+\left(100\left(1-\frac{d}{300}\right)\right)
+\right)
+\]
+
+Where \(d\) is the LBPH matching distance.
+
+##### Q93. Why is the distance divided by 300?
+
+**Answer:**
+
+“The project uses 300 as a manually selected scaling constant to convert the LBPH distance into a more understandable percentage-style display score.
+
+LBPH distances do not have a universal maximum of 300. The source does not provide statistical calibration or experimental evidence establishing 300 as an optimal constant.
+
+I would describe it as an application-specific heuristic.”
+
+##### Q94. How is the recognition threshold configured?
+
+**Answer:**
+
+Actual implementation:
+
+```python
+MATCH_THRESHOLD = int(
+    os.getenv("MATCH_THRESHOLD", "77")
+)
+```
+
+Default threshold:
+
+\[
+77
+\]
+
+Acceptance condition:
+
+```python
+confidence > MATCH_THRESHOLD
+```
+
+The environment variable allows threshold adjustment without changing the source code, with the service reloading the configuration when started.
+
+##### Q95. Calculate confidence when LBPH distance is 45.
+
+**Answer:**
+
+\[
+Confidence=100\left(1-\frac{45}{300}\right)
+\]
+
+\[
+=100(1-0.15)
+\]
+
+\[
+\boxed{85}
+\]
+
+Since:
+
+\[
+85>77
+\]
+
+The identity is accepted, subject to backend active-user verification.
+
+##### Q96. Calculate confidence when LBPH distance is 90.
+
+**Answer:**
+
+\[
+Confidence=100\left(1-\frac{90}{300}\right)
+\]
+
+\[
+=100(0.7)
+\]
+
+\[
+\boxed{70}
+\]
+
+Since:
+
+\[
+70<77
+\]
+
+The identity is returned as unknown.
+
+##### Q97. What happens when confidence is exactly 77?
+
+**Answer:** The identity is rejected because the code uses a strict comparison.
+
+```python
+confidence > 77
+```
+
+Therefore:
+
+```python
+77 > 77
+```
+
+Returns:
+
+```text
+False
+```
+
+##### Q98. What is the approximate maximum acceptable LBPH distance under the default threshold?
+
+**Answer:**
+
+Because the score is converted to an integer, the minimum accepted integer score is 78.
+
+\[
+100\left(1-\frac{d}{300}\right)\geq78
+\]
+
+\[
+1-\frac{d}{300}\geq0.78
+\]
+
+\[
+\frac{d}{300}\leq0.22
+\]
+
+\[
+d\leq66
+\]
+
+Therefore, the mathematical acceptance boundary is approximately:
+
+\[
+\boxed{Distance\leq66}
+\]
+
+Verified behavior of the actual recognition endpoint using controlled prediction distances:
+
+| Distance | Derived score | Returned identity |
+|---:|---:|---|
+| 60 | 80 | Accepted |
+| 66 | 78 | Accepted |
+| 67 | 77 | Unknown |
+| 69 | 77 | Unknown |
+| 90 | 70 | Unknown |
+
+The controlled distances test the application's decision logic independently of facial matching quality.
+
+##### Q99. Why is `max(0,...)` used?
+
+**Answer:** It prevents negative display scores.
+
+Suppose distance = 350.
+
+\[
+100\left(1-\frac{350}{300}\right)
+\]
+
+\[
+=-16.67
+\]
+
+The expression:
+
+```python
+max(0, -16)
+```
+
+Returns:
+
+```text
+0
+```
+
+##### Q100. Does an 85% recognition confidence mean the model is 85% accurate?
+
+**Answer:**
+
+“No. In our implementation, the confidence is a manually calculated score derived from an individual LBPH distance.
+
+Accuracy requires a separate evaluation using labeled test observations. We would need to compare predicted identities against ground-truth identities and calculate the proportion of correct predictions.
+
+The project score should be interpreted as a similarity-style display value.”
+
+##### Q101. Why was the threshold set to 77?
+
+**Answer:**
+
+“The existing implementation uses 77 as its configurable default acceptance threshold. The available source does not include an independent threshold-optimization experiment.
+
+For a production system, I would collect genuine and impostor comparisons, evaluate different thresholds, calculate false acceptance and false rejection rates and select an operating threshold according to the application's requirements.”
+
+Do not claim that 77 was scientifically optimized unless you personally performed and documented that experiment.
+
+---
+
+### 16. PostgreSQL Database and Prisma Schema
+
+##### Q102. Which database models are present in your project?
+
+**Answer:** The actual `schema.prisma` contains four models.
+
+1. `User`
+2. `FaceSample`
+3. `AttendanceLog`
+4. `SystemConfig`
+
+##### Q103. Explain the database relationships.
+
+```mermaid
+erDiagram
+    USER ||--o{ FACE_SAMPLE : owns
+    USER o|--o{ ATTENDANCE_LOG : associated_with
+
+    USER {
+        int id PK
+        string name
+        int age
+        string address
+        string department
+        boolean isActive
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    FACE_SAMPLE {
+        int id PK
+        int userId FK
+        string storagePath UK
+        datetime createdAt
+    }
+
+    ATTENDANCE_LOG {
+        int id PK
+        int userId FK
+        float confidence
+        boolean isLive
+        string label
+        string cameraId
+        datetime recognisedAt
+    }
+```
+
+`SystemConfig` is a separate key-value configuration table.
+
+##### Q104. Explain the User table.
+
+| Field | Purpose |
+|---|---|
+| `id` | Auto-incrementing primary key |
+| `name` | Registered individual's name |
+| `age` | Age |
+| `address` | Address |
+| `department` | Optional department |
+| `isActive` | Active or deactivated status |
+| `createdAt` | Registration timestamp |
+| `updatedAt` | Last update timestamp |
+
+The database table name is:
+
+```text
+users
+```
+
+##### Q105. Explain the FaceSample table.
+
+| Field | Purpose |
+|---|---|
+| `id` | Unique sample ID |
+| `userId` | Related registered user |
+| `storagePath` | Unique image storage path |
+| `createdAt` | Sample creation time |
+
+The database table name is:
+
+```text
+face_samples
+```
+
+One user can have multiple facial samples.
+
+##### Q106. Explain the AttendanceLog table.
+
+| Field | Purpose |
+|---|---|
+| `id` | Unique recognition event ID |
+| `userId` | Recognized user or null |
+| `confidence` | Application-derived recognition score |
+| `isLive` | Stored liveness-status field |
+| `label` | Display label |
+| `cameraId` | Camera identifier |
+| `recognisedAt` | Event timestamp |
+
+The database table name is:
+
+```text
+attendance_logs
+```
+
+The current implementation stores recognition events, including unknown detections.
+
+##### Q107. Why is `AttendanceLog.userId` nullable?
+
+**Answer:** The system records unknown facial detections.
+
+An unknown person does not have a valid registered user ID.
+
+Therefore:
+
+```prisma
+userId Int?
+```
+
+allows an event with:
+
+```json
+{
+  "userId": null,
+  "label": "Unknown",
+  "confidence": 65
+}
+```
+
+##### Q108. What is the purpose of the SystemConfig table?
+
+**Answer:** The schema defines a general key-value configuration table.
+
+It contains:
+
+- `key`
+- `value`
+- `updatedAt`
+
+However, the recognition threshold used by the Python implementation comes from the `MATCH_THRESHOLD` environment variable.
+
+The presence of the configuration table does not establish that the recognition service dynamically reads its threshold from PostgreSQL.
+
+##### Q109. Which indexes are used in your database?
+
+**Answer:**
+
+| Index | Column | Purpose |
+|---|---|---|
+| `idx_user_name` | User name | Support relevant name searches |
+| `idx_face_sample_user` | FaceSample userId | Retrieve samples belonging to a user |
+| `idx_log_user` | AttendanceLog userId | Retrieve events associated with a user |
+| `idx_log_time` | AttendanceLog recognisedAt | Support time-based retrieval |
+
+Additionally, `storagePath` has a uniqueness constraint.
+
+##### Q110. What is the purpose of `onDelete: Cascade` in FaceSample?
+
+**Answer:**
+
+```prisma
+user User @relation(
+    fields: [userId],
+    references: [id],
+    onDelete: Cascade
+)
+```
+
+If a user row is physically deleted, related face-sample metadata rows are automatically deleted.
+
+This database cascade does not automatically remove corresponding JPEG files from the filesystem.
+
+The application's normal user-deletion operation uses soft deletion.
+
+##### Q111. What is the purpose of `onDelete: SetNull` in AttendanceLog?
+
+**Answer:** If a user record is physically deleted, the associated attendance record can remain while its `userId` becomes null.
+
+This preserves the event history.
+
+##### Q112. What is soft deletion in your project?
+
+**Answer:**
+
+The user deletion controller executes:
+
+```typescript
+await prisma.user.update({
+    where: {
+        id: Number(id)
+    },
+
+    data: {
+        isActive: false
+    }
+});
+```
+
+It deactivates the user while retaining the database record.
+
+**Advantages:**
+
+- Preserves historical records.
+- Prevents normal active-user matching.
+- Allows possible future reactivation.
+
+**Limitation:** Deactivation does not automatically erase stored facial samples or classifier representations.
+
+---
+
+### 17. Local Image Storage
+
+##### Q113. Where are facial samples stored?
+
+**Answer:** Facial JPEG samples are stored on the local filesystem by `backend/src/services/faceStorage.ts`.
+
+The default directory is constructed using:
+
+```typescript
+path.resolve(
+    process.cwd(),
+    "storage",
+    "faces"
+)
+```
+
+It can be changed using:
+
+```text
+FACE_STORAGE_DIR
+```
+
+Sample paths are created using:
+
+```typescript
+const storagePath =
+    \`\${userId}/\${randomUUID()}.jpg\`;
+```
+
+Example:
+
+```text
+storage/faces/7/550e8400-e29b-41d4-a716-446655440000.jpg
+```
+
+##### Q114. Why are images stored separately from PostgreSQL?
+
+**Answer:**
+
+The application's architecture separates image-file storage from relational metadata.
+
+Advantages include:
+
+- Smaller relational records.
+- Straightforward filesystem access.
+- Easier image-file processing.
+- Database queries can retrieve metadata without loading image contents.
+
+Trade-offs include:
+
+- File and database consistency must be maintained.
+- Backups must cover both locations.
+- Other machines may lack access to locally stored samples.
+- Missing files can prevent retraining.
+
+##### Q115. Why does the project generate UUID filenames?
+
+**Answer:**
+
+UUID filenames:
+
+- Reduce filename collision probability.
+- Avoid relying on human-readable names.
+- Allow multiple samples for one user.
+- Avoid overwriting unrelated samples under normal operation.
+
+UUIDs do not provide access control or encryption.
+
+##### Q116. How does the project restrict files to the intended storage directory?
+
+**Answer:** The storage service resolves the root directory and requested destination.
+
+```typescript
+const root = path.resolve(localStorageDir);
+
+const destination = path.resolve(
+    root,
+    objectPath
+);
+
+if (!destination.startsWith(root + path.sep)) {
+
+    throw new Error(
+        "Invalid face image storage path"
+    );
+}
+```
+
+This performs a defensive path-containment check before accessing the local file.
+
+##### Q117. What happens if the image is saved successfully but database insertion fails?
+
+**Answer:** The current workflow saves the image and then creates the database record.
+
+If database insertion fails after the file is successfully saved, an unreferenced image can remain on disk.
+
+**Proposed improvement:**
+
+- Track pending sample operations.
+- Delete newly written files when database insertion fails.
+- Periodically reconcile stored images against database records.
+- Use recoverable, idempotent storage workflows.
+
+A PostgreSQL transaction alone cannot automatically roll back independent filesystem operations.
+
+---
+
+### 18. REST APIs and Backend Integration
+
+##### Q118. What are the main API endpoints in your project?
+
+**Answer:**
+
+##### User management APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/users` | Register user |
+| GET | `/api/users` | Retrieve users |
+| GET | `/api/users/:id` | Retrieve specific user |
+| PATCH | `/api/users/:id` | Update user |
+| DELETE | `/api/users/:id` | Deactivate user |
+
+##### Face management APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/faces/status` | Check service and model status |
+| POST | `/api/faces/detect` | Detect facial regions |
+| POST | `/api/faces/capture` | Capture one sample |
+| POST | `/api/faces/capture/batch` | Capture multiple samples |
+| POST | `/api/faces/train` | Train or update model |
+| POST | `/api/faces/recognize` | Recognize submitted image |
+
+##### Recognition management APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/recognition/event` | Explicitly log a recognition event |
+| GET | `/api/recognition/logs` | Retrieve paginated recognition logs |
+| GET | `/api/recognition/stats` | Retrieve dashboard statistics |
+| GET | `/api/health` | Check backend and database status |
+
+##### Python computer vision APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/cv/health` | Check recognition service |
+| GET | `/api/cv/model` | Retrieve classifier |
+| PUT | `/api/cv/model` | Install classifier |
+| POST | `/api/cv/capture` | Process one enrollment image |
+| POST | `/api/cv/capture/batch` | Process multiple images |
+| POST | `/api/cv/detect` | Return facial coordinates |
+| POST | `/api/cv/train` | Perform LBPH training |
+| POST | `/api/cv/recognize` | Perform recognition |
+
+##### Q119. How does Node.js communicate with Python?
+
+**Answer:** It uses HTTP requests through Axios.
+
+The backend defines a reusable `callCvService()` function.
+
+Relevant implementation:
+
+```typescript
+const response = await axios.post(
+    \`\${CV_SERVICE_URL}\${endpoint}\`,
+    data,
+    {
+        timeout,
+        maxBodyLength: Infinity,
+        maxContentLength: Infinity
+    }
+);
+
+return response.data;
+```
+
+The Node backend passes the request payload to FastAPI and receives JSON results.
+
+##### Q120. Why are different API timeouts used?
+
+**Answer:**
+
+| Operation | Configured timeout |
+|---|---:|
+| Python health check | 2.5 seconds |
+| General CV request | 15 seconds |
+| Batch capture | 30 seconds |
+| Training | 120 seconds |
+| Classifier retrieval for upload | 10 seconds |
+| Classifier installation | 15 seconds |
+
+Training can require processing many images, so it receives a longer timeout than an ordinary detection request.
+
+These values are timeout configurations, not measured response times.
+
+##### Q121. What happens if the Python recognition service is unavailable?
+
+**Answer:** The Node backend catches relevant communication errors and returns an appropriate application error.
+
+A connection failure can result in:
+
+```text
+HTTP 503 Service Unavailable
+```
+
+The dashboard can display the recognition service as offline.
+
+##### Q122. What happens if PostgreSQL is unavailable?
+
+**Answer:** The Node startup implementation attempts to connect to PostgreSQL.
+
+If the connection fails, it can continue serving the dashboard in a degraded state.
+
+The backend health endpoint checks database availability and can return:
+
+```json
+{
+  "success": true,
+  "database": "unreachable"
+}
+```
+
+Database-dependent operations remain unavailable until connectivity is restored.
+
+##### Q123. Which HTTP status codes are important in your project?
+
+| Status | Meaning in this project |
+|---:|---|
+| 200 | Successful request |
+| 201 | User, sample or log created |
+| 400 | Invalid input or missing training data |
+| 404 | User or classifier unavailable |
+| 409 | Conflicting application state, such as missing model |
+| 413 | Decoded image-file limit exceeded |
+| 422 | Validation failure or unsuccessful face capture |
+| 500 | Internal processing or classifier error |
+| 502 | Local training succeeded but remote classifier upload failed |
+| 503 | Required service or database unavailable |
+
+---
+
+### 19. Attendance Management and Dashboard
+
+##### Q124. What happens after Python recognizes a face?
+
+**Answer:** Python returns information such as:
+
+```json
+{
+  "success": true,
+  "faces": [
+    {
+      "predicted_id": 7,
+      "confidence": 80,
+      "bbox": {
+        "x": 120,
+        "y": 80,
+        "w": 150,
+        "h": 150
+      }
+    }
+  ]
+}
+```
+
+The Node backend:
+
+1. Collects unique predicted IDs.
+2. Queries PostgreSQL for active users.
+3. Maps returned identities to user details.
+4. Creates recognition records.
+5. Returns enriched results to the frontend.
+
+##### Q125. Why does the backend use a Set and Map during recognition?
+
+**Answer:**
+
+The code uses a `Set` to collect distinct predicted IDs.
+
+It then performs one database query for the relevant active users.
+
+```typescript
+const users = await prisma.user.findMany({
+    where: {
+        id: {
+            in: ids
+        },
+        isActive: true
+    },
+
+    select: {
+        id: true,
+        name: true,
+        department: true
+    }
+});
+```
+
+A `Map` is constructed for efficient ID lookup.
+
+```typescript
+const userById = new Map(
+    users.map(user => [user.id, user])
+);
+```
+
+**Advantages:**
+
+- Avoids repeated user queries for identical IDs.
+- Retrieves user details in a batch.
+- Provides efficient average-case identity lookup.
+
+##### Q126. What happens when a recognized identity is deactivated?
+
+**Answer:** The recognition controller retrieves users with:
+
+```typescript
+isActive: true
+```
+
+If LBPH predicts a deactivated identity, that identity will not appear in the active-user lookup.
+
+The application labels the result as unknown and records a null attendance user ID.
+
+However, the deactivated user's feature representation can still remain inside the classifier.
+
+##### Q127. How is attendance stored?
+
+**Answer:** In `face.controller.ts`, the recognition operation creates an attendance record for each detected face.
+
+Relevant source code:
+
+```typescript
+await prisma.attendanceLog.create({
+    data: {
+
+        userId: user?.id ?? null,
+
+        confidence: face.confidence,
+
+        label,
+
+        isLive: true,
+
+        cameraId:
+            String(cameraId).slice(0, 50)
+    }
+});
+```
+
+The database automatically stores the recognition timestamp.
+
+##### Q128. Does the system record unknown faces?
+
+**Answer:** Yes.
+
+If an accepted active identity is unavailable:
+
+```typescript
+const label = user
+    ? \`\${user.name} (\${face.confidence}%)\`
+    : "Unknown";
+```
+
+The event is stored with:
+
+```typescript
+userId: null
+```
+
+Unknown events can be counted separately in the dashboard.
+
+##### Q129. What is the difference between no face detected and an unknown face?
+
+| No face detected | Unknown face |
+|---|---|
+| Haar Cascade returns no facial regions | A face is detected |
+| No LBPH prediction is required | LBPH prediction is performed |
+| Faces array is empty | Identity is rejected or unavailable |
+| No per-face recognition log is created through this path | An unknown recognition log is created |
+
+Example of no detection:
+
+```json
+{
+  "success": true,
+  "faces": []
+}
+```
+
+Example of unknown identity:
+
+```json
+{
+  "predicted_id": null,
+  "confidence": 65,
+  "bbox": {
+    "x": 50,
+    "y": 60,
+    "w": 100,
+    "h": 100
+  }
+}
+```
+
+##### Q130. Does the system prevent duplicate attendance entries?
+
+**Answer:** The current recognition controller creates a new log for every detected face on each submitted recognition request.
+
+The supplied implementation does not enforce one attendance entry per person per day.
+
+I tested the controller using simulated results containing three faces.
+
+| Operation | Total log creation calls |
+|---|---:|
+| No detected faces | 0 |
+| First request containing three faces | 3 |
+| Repeated request containing the same three faces | 6 |
+
+**Interview-ready answer:**
+
+“The current implementation maintains recognition-event history. Repeated successful recognition requests can generate repeated events. For formal daily attendance, I would introduce a separate attendance policy with deduplication and a database-level uniqueness rule.”
+
+##### Q131. How would you prevent duplicate attendance records?
+
+**Answer:**
+
+I would separate recognition history from business attendance.
+
+**RecognitionEvent**
+
+- Stores individual observations.
+- Allows repeated detections.
+- Supports audit history.
+
+**DailyAttendance**
+
+- Stores the registered user.
+- Stores the attendance date.
+- Stores first check-in.
+- Optionally stores last check-out.
+
+Possible Prisma constraint:
+
+```prisma
+@@unique([userId, attendanceDate])
+```
+
+The application could use an upsert or transactional operation to prevent duplicate daily records.
+
+This is a proposed enhancement.
+
+##### Q132. What statistics are displayed by your dashboard?
+
+**Answer:** The `getStats()` controller returns:
+
+- Total active users.
+- Total recognition events today.
+- Known recognition events today.
+- Unknown recognition events today.
+- Recent recognition records.
+
+It uses parallel database queries through:
+
+```typescript
+Promise.all(...)
+```
+
+**Important:** `knownLogsToday` counts recognized events. It does not calculate the number of distinct recognized users.
+
+##### Q133. How are attendance logs paginated?
+
+**Answer:**
+
+The backend uses:
+
+```typescript
+const skip = (page - 1) * limit;
+```
+
+And Prisma:
+
+```typescript
+prisma.attendanceLog.findMany({
+    skip,
+    take: limit,
+    orderBy: {
+        recognisedAt: "desc"
+    }
+})
+```
+
+Default page size = 50.
+
+Maximum page size = 200.
+
+Example:
+
+For page 3 and limit 20:
+
+\[
+Skip=(3-1)\times20=40
+\]
+
+The database skips the first 40 records and returns the next 20.
+
+##### Q134. How does the dashboard display facial bounding boxes?
+
+**Answer:** The frontend uses overlay canvases.
+
+Important functions:
+
+```javascript
+drawEnrollmentFaces()
+drawRecognitionFaces()
+```
+
+The implementation calculates a display scale and offsets based on the original image dimensions and visible camera panel.
+
+```javascript
+const scale = Math.max(
+    width / sourceWidth,
+    height / sourceHeight
+);
+```
+
+The bounding coordinates are transformed into display coordinates.
+
+- Recognized users receive green rectangles.
+- Unknown faces receive red rectangles.
+- Corresponding names or unknown labels are rendered.
+
+##### Q135. Why is coordinate scaling necessary?
+
+**Answer:** The submitted image dimensions may differ from the size of the displayed video element.
+
+Suppose:
+
+- Original width = 640.
+- Display width = 320.
+- Scale factor = 0.5.
+- Detected X-coordinate = 200.
+
+Without cropping offsets:
+
+\[
+Displayed\ X=200\times0.5=100
+\]
+
+Without coordinate transformation, the rectangle may appear in the wrong position.
+
+Your project also accounts for offsets introduced by the displayed video's cover-style scaling.
+
+---
+
+### 20. WebSocket and Caching — Actual Implementation Review
+
+##### Q136. What is a WebSocket?
+
+**Answer:** A WebSocket provides a persistent, bidirectional connection between a client and server.
+
+It is useful for applications such as:
+
+- Live dashboards.
+- Notifications.
+- Real-time event feeds.
+- Streaming updates.
+
+##### Q137. What is the difference between REST API and WebSocket?
+
+| REST API | WebSocket |
+|---|---|
+| Request-response communication | Persistent bidirectional communication |
+| Client initiates requests | Either side can send messages after connection |
+| Suitable for CRUD operations | Suitable for live events |
+| Uses HTTP endpoints | Uses an established connection |
+
+##### Q138. How is WebSocket implemented in your project?
+
+**Answer:** The Node server creates a WebSocket server.
+
+```typescript
+const wss = new WebSocketServer({
+    server: httpServer,
+    path: "/ws"
+});
+```
+
+Connected clients are tracked using:
+
+```typescript
+const clients = new Set<WebSocket>();
+```
+
+The browser establishes a connection using:
+
+```javascript
+ws = new WebSocket(WS_URL);
+```
+
+It also contains message handling and reconnection logic.
+
+##### Q139. Are recognition events actually broadcast automatically to all connected clients?
+
+**Answer:** The supplied source defines a `broadcast()` helper and frontend WebSocket message handling.
+
+However, neither examined recognition-event creation controller calls the `broadcast()` helper.
+
+The dashboard also refreshes statistics using HTTP requests, and the logs section includes periodic refresh behavior.
+
+**Accurate interview answer:**
+
+“The project contains WebSocket infrastructure for live dashboard communication. In the supplied implementation, the recognition results are returned through REST APIs, and the event broadcast helper still needs to be connected to the successful recognition-log creation path.”
+
+##### Q140. Does your project use caching?
+
+**Answer:** `backend/src/config/cache.ts` defines an in-memory NodeCache instance.
+
+```typescript
+export const userCache = new NodeCache({
+    stdTTL: 300,
+    checkperiod: 60,
+    useClones: false,
+    maxKeys: 1000
+});
+```
+
+| Setting | Meaning |
+|---|---|
+| `stdTTL: 300` | Five-minute default lifetime |
+| `checkperiod: 60` | Expiration check interval |
+| `maxKeys: 1000` | Maximum configured keys |
+
+Cache invalidation is present during user updates and deactivation.
+
+The examined recognition path currently performs a batched Prisma lookup. The source does not show that path actively reading and populating this cache.
+
+---
+
+### 21. Critical Implementation Limitations
+
+##### Q141. What are the main limitations of your project?
+
+**Answer:**
+
+| Limitation | Explanation |
+|---|---|
+| Lighting variation | Changes facial texture patterns |
+| Face orientation | Frontal Haar detector may miss rotated faces |
+| Occlusion | Masks and other obstructions reduce visible information |
+| Motion blur | Removes useful texture details |
+| Enrollment ambiguity | Largest detected face may be selected incorrectly |
+| Sample diversity | Consecutive webcam frames can be highly similar |
+| Threshold calibration | Default threshold lacks documented optimization |
+| Existing-user retraining | Additional samples for existing labels are skipped |
+| Liveness detection | No dedicated liveness model in the examined path |
+| Duplicate attendance | Repeated requests can create repeated logs |
+| Model caching | Disk-loaded models may be repeatedly reloaded |
+| Classifier synchronization | Existing local classifiers can become outdated |
+| Performance evaluation | No independent accuracy or FPS benchmark established |
+
+##### Q142. Does your project actually implement liveness detection?
+
+**Answer:** The examined recognition pipeline does not perform a dedicated liveness check.
+
+The recognition controller contains:
+
+```typescript
+isLive: true
+```
+
+This value is assigned directly when storing the recognition event.
+
+The database also defines:
+
+```prisma
+isLive Boolean @default(true)
+```
+
+The presence of that field does not establish that liveness was measured.
+
+**Interview-ready answer:**
+
+“The database supports a liveness-status field, but the current recognition workflow assigns a default true value. We have not implemented a dedicated presentation-attack detection model in the supplied recognition path. I would treat liveness verification as a separate requirement for a production deployment.”
+
+##### Q143. Can the system distinguish a live person from a photograph?
+
+**Answer:**
+
+“The current Haar Cascade and LBPH pipeline performs face detection and identity matching. Those operations alone cannot reliably establish whether the face belongs to a physically present person.
+
+A dedicated, independently evaluated presentation-attack detection component would be required before using the system for security-sensitive access decisions.”
+
+NIST's digital identity guidance discusses the risks associated with biometric presentation attacks and the importance of dedicated presentation-attack detection. 
+
+##### Q144. How would you introduce liveness detection?
+
+**Answer:**
+
+I would evaluate:
+
+- Passive presentation-attack detection.
+- Temporal consistency across video frames.
+- Appropriate challenge-response mechanisms.
+- Depth or infrared sensor information where available.
+
+The recognition decision should consider both identity matching and liveness results.
+
+```mermaid
+flowchart TD
+    A["Capture facial observation"] --> B["Face detection"]
+    B --> C["Image quality checks"]
+    C --> D{"Liveness accepted?"}
+    D -->|No| E["Reject or request retry"]
+    D -->|Yes| F["Identity matching"]
+    F --> G{"Identity accepted?"}
+    G -->|No| H["Unknown"]
+    G -->|Yes| I["Eligible attendance event"]
+```
+
+This architecture represents a proposed improvement.
+
+##### Q145. What is the actual accuracy of your project?
+
+**Answer:**
+
+“The supplied implementation demonstrates enrollment, training, face detection and recognition. However, we do not have a documented independent benchmark in the provided source establishing a specific recognition accuracy.
+
+The confidence displayed by the dashboard is derived from LBPH distance. To establish actual accuracy, I would evaluate the system using separate labeled test observations and report appropriate recognition and rejection metrics.”
+
+**Do not claim unsupported results such as:**
+
+- 95% recognition accuracy.
+- 98% recognition accuracy.
+- 99% detection accuracy.
+- 30 FPS performance.
+- Zero false recognition.
+- Guaranteed spoof prevention.
+
+##### Q146. How would you calculate the actual accuracy of the system?
+
+**Answer:**
+
+1. Enroll a representative set of users.
+2. Collect independent evaluation images.
+3. Include separate sessions and lighting conditions.
+4. Include registered and unregistered identities.
+5. Keep test observations separate from training.
+6. Compare predictions with ground-truth identities.
+7. Calculate appropriate metrics.
+
+Example evaluation:
+
+- Total labeled test observations = 200.
+- Correct predictions = 180.
+- Incorrect predictions = 20.
+
+\[
+Accuracy=\frac{180}{200}\times100
+\]
+
+\[
+\boxed{90\%}
+\]
+
+This is an illustrative calculation, not an actual project result.
+
+##### Q147. How would you evaluate unknown-person rejection?
+
+**Answer:**
+
+Suppose an evaluation contains:
+
+- 100 genuine attempts.
+- 100 impostor attempts.
+
+Results:
+
+- Genuine attempts accepted = 93.
+- Genuine attempts rejected = 7.
+- Impostor attempts accepted = 4.
+- Impostor attempts rejected = 96.
+
+For a verification-style evaluation:
+
+\[
+FAR=\frac4{100}\times100=\boxed{4\%}
+\]
+
+\[
+FRR=\frac7{100}\times100=\boxed{7\%}
+\]
+
+The application's one-to-many identification workflow should additionally measure incorrect gallery matches and correct identification rates.
+
+##### Q148. How would you prevent data leakage during face recognition evaluation?
+
+**Answer:**
+
+“I would separate the data according to capture sessions. Consecutive webcam images are often nearly identical, so randomly splitting individual frames can produce unrealistically high performance.
+
+I would use independently collected test images under different conditions and ensure unknown identities are absent from enrollment data. Threshold selection would use validation observations, and final testing would use separate observations.”
+
+##### Q149. How would you measure FPS and recognition latency?
+
+**Answer:**
+
+Use a high-resolution timer around the required operations.
+
+Example measurement pattern:
+
+```python
+import time
+
+start = time.perf_counter()
+
+# Perform the required processing operation
+
+end = time.perf_counter()
+
+elapsed = end - start
+
+print("Elapsed seconds:", elapsed)
+```
+
+For multiple frames:
+
+\[
+FPS=\frac{Total\ Processed\ Frames}{Total\ Time}
+\]
+
+Example:
+
+\[
+FPS=\frac{300}{15}=\boxed{20}
+\]
+
+For your architecture, separately measure:
+
+- Browser frame encoding.
+- HTTP request latency.
+- Python detection time.
+- LBPH prediction time.
+- Database queries.
+- Complete user-visible response time.
+
+##### Q150. What tests were actually verified during this project review?
+
+**Answer:** I executed the supplied Python recognition service using its pinned versions of FastAPI, OpenCV, NumPy and Uvicorn in an isolated test environment.
+
+| Test | Observed result |
+|---|---|
+| Recognition without trained model | HTTP 409 |
+| Single capture with no detected face | HTTP 422 |
+| Malformed Base64 input | HTTP 400 |
+| Empty capture batch | HTTP 422 |
+| Empty training dataset | HTTP 400 |
+| Haar detection on a built-in sample photograph | One face detected |
+| Enrollment facial crop | 300 × 300 pixels |
+| Initial LBPH training | Successful |
+| Training an already existing identity | Zero samples added |
+| Training a new identity | Samples added successfully |
+| LBPH histogram dimensions | 1 × 16,384 |
+| Recognition with no visible face | Empty faces array |
+| Classifier serialization and restoration | Successful |
+| Confidence threshold boundary | 78 accepted, 77 rejected |
+| Repeated recognition-event handling | Repeated log creation calls |
+
+The Node controller tests used simulated external dependencies. The review did not establish live webcam performance, production PostgreSQL integration, remote Supabase connectivity or real-world biometric accuracy.
+
+---
+
+### 22. Security, Reliability and Scalability
+
+##### Q151. What security measures are implemented in your project?
+
+**Answer:**
+
+The supplied code includes:
+
+- Zod request validation.
+- Pydantic input models.
+- Image-size restrictions.
+- Base64 validation.
+- Invalid image handling.
+- Local storage path checks.
+- Active-user checks.
+- Helmet middleware.
+- Environment-based configuration.
+- Centralized error handling.
+- Temporary classifier file replacement.
+
+These controls address some reliability and input-handling requirements.
+
+A complete production security architecture would require additional safeguards.
+
+##### Q152. Is the dashboard protected by authentication and role-based authorization?
+
+**Answer:** The supplied main application routes do not show a complete authentication and role-based authorization layer protecting user management, training, recognition and attendance operations.
+
+**Proposed improvements:**
+
+- Authenticated administrative sessions.
+- Role-based operation permissions.
+- Protected enrollment and training actions.
+- Restricted access to attendance history.
+- Authorization for internal service communication.
+- Audit logging for administrative changes.
+
+Avoid claiming that this project already implements a complete RBAC system.
+
+##### Q153. Does Base64 protect facial data?
+
+**Answer:** No.
+
+Base64 is a reversible encoding method.
+
+It makes binary information convenient to transmit in JSON but does not encrypt the information.
+
+Sensitive facial information requires appropriate:
+
+- Encrypted transmission.
+- Storage protection.
+- Access restrictions.
+- Retention controls.
+- Secure deletion procedures.
+
+##### Q154. What biometric privacy improvements would you introduce?
+
+**Answer:**
+
+- Clearly explain why facial data is being collected.
+- Obtain appropriate permission and authorization.
+- Minimize collected personal information.
+- Protect original images and derived representations.
+- Restrict administrator privileges.
+- Define data retention periods.
+- Provide a deletion and model-rebuild process.
+- Record administrative actions.
+- Provide appropriate alternative attendance mechanisms.
+
+##### Q155. What happens when the number of users increases significantly?
+
+**Answer:** LBPH stores histogram representations associated with training samples.
+
+Suppose:
+
+- Users = 1,000.
+- Samples per user = 100.
+
+Total reference samples:
+
+\[
+1000\times100=100000
+\]
+
+For an exhaustive comparison approach, more stored samples generally increase matching time and memory requirements.
+
+Approximate distance comparison complexity:
+
+\[
+O(ND)
+\]
+
+Where:
+
+- \(N\) = Number of stored reference samples.
+- \(D\) = Histogram dimensionality.
+
+##### Q156. How would you scale the project to thousands of users?
+
+**Answer:**
+
+“I would evaluate replacing the LBPH matching stage with a pretrained embedding-based recognition model.
+
+During enrollment, I would generate quality-controlled facial embeddings. During recognition, I would generate a query embedding and compare it against the enrolled gallery.
+
+For larger galleries, I would evaluate indexed vector similarity search, model caching and independently scalable inference services. I would benchmark latency, identification accuracy and false-match rates at realistic gallery sizes.”
+
+##### Q157. What happens if two training requests are received simultaneously?
+
+**Answer:** The supplied Python implementation uses shared model state and temporary classifier file paths.
+
+The source does not show explicit synchronization around concurrent training operations.
+
+Potential consequences include:
+
+- Competing model updates.
+- Inconsistent in-memory and persisted versions.
+- Conflicting temporary file operations.
+
+**Proposed improvements:**
+
+- Serialize model-training jobs.
+- Use a training queue.
+- Protect model replacement with synchronization.
+- Publish versioned classifiers.
+- Allow recognition to use a stable model snapshot.
+
+##### Q158. How would you improve the efficiency of the recognition API?
+
+**Answer:**
+
+- Cache successfully loaded model instances.
+- Avoid unnecessary repeated service health requests.
+- Reuse HTTP connections.
+- Use efficient image transfer formats.
+- Resize overly large images appropriately.
+- Batch database operations.
+- Separate event persistence from latency-sensitive processing where suitable.
+- Benchmark each stage before choosing optimizations.
+
+---
+
+### 23. Modernizing the Project Using Deep Learning
+
+##### Q159. How would you replace Haar Cascade with a modern face detector?
+
+**Answer:**
+
+I would evaluate pretrained face detectors designed for:
+
+- Different facial orientations.
+- Smaller faces.
+- Challenging lighting.
+- Partial occlusions.
+- Real-time inference.
+
+Possible alternatives include:
+
+- YuNet.
+- RetinaFace.
+- Suitable lightweight CNN-based face detectors.
+
+The new detector would return facial bounding boxes and potentially facial landmarks for alignment.
+
+##### Q160. How would you replace LBPH with an embedding-based recognizer?
+
+**Answer:**
+
+Current approach:
+
+\[
+Face\rightarrow LBP\rightarrow Histograms
+\rightarrow Distance\ Matching
+\]
+
+Proposed approach:
+
+\[
+Face\rightarrow Alignment\rightarrow CNN
+\rightarrow Embedding\rightarrow Similarity\ Matching
+\]
+
+Potential technologies include:
+
+- FaceNet-based embeddings.
+- ArcFace-trained embedding models.
+- Appropriate pretrained face recognition networks.
+
+##### Q161. What would the improved system architecture look like?
+
+**Answer:**
+
+```mermaid
+flowchart TD
+    A["Browser or camera"] --> B["Application backend"]
+    B --> C["Computer vision service"]
+    C --> D["Face detection"]
+    D --> E["Alignment and quality checks"]
+    E --> F["Liveness evaluation"]
+    F --> G["Embedding extraction"]
+    G --> H["Similarity search"]
+    H --> I{"Accepted identity?"}
+    I -->|Yes| J["Attendance policy"]
+    I -->|No| K["Unknown or retry"]
+    J --> L["PostgreSQL"]
+    B --> M["Administrative dashboard"]
+```
+
+This is a proposed future architecture, separate from the current Haar Cascade and LBPH implementation.
+
+##### Q162. Why would embeddings improve scalability?
+
+**Answer:** Embeddings provide a compact fixed-length numerical representation that can be compared using efficient mathematical operations and indexed similarity-search methods.
+
+Example:
+
+An LBPH histogram with default settings contains:
+
+\[
+16384\ values
+\]
+
+A hypothetical face embedding contains:
+
+\[
+512\ values
+\]
+
+Dimension ratio:
+
+\[
+16384/512=\boxed{32}
+\]
+
+The 512-dimensional representation contains 32 times fewer values per feature vector.
+
+However, generating a deep embedding can require substantially more computation than LBPH feature extraction. Overall performance must be benchmarked.
+
+##### Q163. How would you compare your current implementation with a deep learning implementation?
+
+**Answer:**
+
+Use the same representative evaluation dataset and equivalent conditions.
+
+| Evaluation factor | Measurement |
+|---|---|
+| Face detection | Precision and recall |
+| Recognition | Correct identification rate |
+| Unknown rejection | False identification and rejection rates |
+| Verification | FAR and FRR |
+| Performance | Inference latency and throughput |
+| Resource usage | CPU, GPU and memory |
+| Robustness | Lighting, pose and occlusion variations |
+| Deployment | Hardware and integration requirements |
+
+---
+
+### 24. High-Priority Project Defence Interview Questions
+
+##### Q164. Tell me about the most technically challenging part of your project.
+
+**Suggested answer:**
+
+“One technically challenging aspect of this system is maintaining reliable recognition under different facial appearances and lighting conditions.
+
+The current model depends on grayscale facial texture, so changes in illumination, positioning and preprocessing can influence the predicted distance.
+
+The implementation uses face cropping, resizing and histogram equalization to standardize facial inputs. A further improvement would be to evaluate preprocessing consistency and recognition thresholds using independent test observations.”
+
+Adapt this answer to describe a challenge you personally encountered.
+
+##### Q165. Why did you choose LBPH instead of KNN, SVM or CNN?
+
+**Answer:**
+
+“LBPH provides a ready-to-use classical face recognition pipeline based on local texture descriptors. It can be trained with labeled facial samples and supports incremental updates.
+
+KNN or SVM could also be used with suitable extracted facial features. A CNN-based embedding approach would potentially provide more robust recognition but would introduce different computational and deployment requirements.
+
+LBPH was suitable for demonstrating the complete classical recognition workflow within our academic project.”
+
+##### Q166. What exactly does the machine learning model learn?
+
+**Answer:**
+
+“In our project, LBPH calculates local binary patterns from grayscale facial images, constructs histograms for different facial regions and associates those representations with numeric identity labels.
+
+During recognition, it calculates a representation for the incoming face and compares it against stored training representations.”
+
+##### Q167. Why does the system sometimes recognize the wrong person?
+
+**Answer:**
+
+Possible reasons include:
+
+- Similar facial texture representations.
+- Inconsistent facial alignment.
+- Insufficient sample diversity.
+- Poor image quality.
+- Extreme lighting variations.
+- Incorrect enrollment samples.
+- An overly permissive acceptance threshold.
+- Limitations of the recognition algorithm.
+
+I would investigate error cases using labeled observations and compare the matching-distance distributions.
+
+##### Q168. Can the system recognize a person whose face was never enrolled?
+
+**Answer:**
+
+“The LBPH recognizer can return the closest stored identity even when an unfamiliar person appears. The application therefore checks the matching score and returns an unknown identity when the result fails the configured threshold.
+
+The reliability of this rejection mechanism must be evaluated using independent unknown-person observations.”
+
+##### Q169. What is the difference between registration, enrollment and training?
+
+| Registration | Enrollment | Training |
+|---|---|---|
+| Creates user information | Collects facial samples | Builds the recognition representation |
+| Generates database ID | Associates images with ID | Associates histograms with ID |
+| PostgreSQL operation | Camera, image processing and storage | LBPH model operation |
+
+##### Q170. What happens if two users have the same name?
+
+**Answer:**
+
+“The system uses unique database-generated integer IDs as recognition labels. Therefore, two users with the same name remain separate identities in the database and classifier.
+
+The dashboard could additionally display department or user ID to avoid confusion between individuals with identical names.”
+
+##### Q171. What happens if a user's name is changed?
+
+**Answer:**
+
+The name is stored in PostgreSQL, while LBPH uses the numeric user ID.
+
+Changing the name does not inherently require retraining the recognition model because the identity label remains unchanged.
+
+The backend retrieves the current active-user details during recognition.
+
+##### Q172. What happens if `classifier.xml` is deleted?
+
+**Answer:**
+
+“If a trained recognizer remains available in memory, recognition may continue until the service restarts or the model reference changes.
+
+If no in-memory recognizer or local classifier is available, the backend attempts optional Supabase restoration when configured.
+
+Otherwise, the system requires training before recognition can proceed.”
+
+##### Q173. What happens when the server restarts?
+
+**Answer:**
+
+- PostgreSQL records remain available if database storage persists.
+- Local images remain available if filesystem storage persists.
+- The in-memory model reference is cleared.
+- The saved classifier can be read from disk.
+- A missing classifier can be restored from configured Supabase storage.
+
+Persistent storage configuration is essential when deploying to an environment with temporary filesystems.
+
+##### Q174. What would happen if a user is deleted from the database but remains in the trained model?
+
+**Answer:**
+
+“The classifier may still return that numeric identity because its stored representations have not been removed.
+
+The backend checks active database users before returning a recognized identity. If the corresponding active record is unavailable, the application displays Unknown.
+
+For complete removal, I would also remove the user's retained biometric samples according to the retention policy and rebuild the recognition model without that identity.”
+
+##### Q175. Why do you use `Promise.all()` in your Node.js backend?
+
+**Answer:**
+
+“`Promise.all()` allows independent asynchronous operations to progress concurrently. Our backend uses it for operations such as saving multiple facial samples, reading training images and collecting dashboard statistics.
+
+For a large dataset, I would also introduce concurrency limits because starting too many simultaneous file or database operations can increase resource usage.”
+
+##### Q176. What is the difference between face sample storage and model storage?
+
+**Answer:**
+
+“Face sample storage contains the captured facial images used as training inputs.
+
+Model storage contains the serialized LBPH configuration, identity labels and extracted histogram representations.
+
+The trained classifier supports recognition, while the original approved images remain useful for rebuilding and improving the model.”
+
+##### Q177. If Matrix Comsec wanted to deploy this system on an embedded biometric terminal, what would you change?
+
+**Answer:**
+
+“I would begin by measuring the device's available CPU, memory, hardware acceleration and required recognition latency.
+
+I would evaluate an efficient face detector and lightweight embedding model, optimize preprocessing and consider quantization. I would introduce a dedicated presentation-attack detection stage and evaluate recognition under realistic lighting and pose conditions.
+
+I would also protect stored biometric information, implement controlled model updates and benchmark false acceptance, false rejection, latency, memory consumption and power usage on the target device.”
+
+##### Q178. Explain your entire project in approximately one minute.
+
+**Interview-ready answer:**
+
+“The Advanced Face Recognition System was our seventh-semester AI academic group project. Its purpose was to automate facial identification and attendance-event recording through a web-based interface.
+
+We used HTML, CSS and JavaScript for the browser dashboard, Node.js with Express and TypeScript for application management, PostgreSQL with Prisma for data storage, and Python with FastAPI, OpenCV and NumPy for computer vision.
+
+During enrollment, the browser captures webcam images and sends them to the backend in batches. Haar Cascade detects facial regions, which are cropped, resized, converted into standardized grayscale samples and stored locally.
+
+The Python service trains an LBPH recognizer using these samples and their corresponding user IDs. The trained model is saved as `classifier.xml`, with optional Supabase storage.
+
+During recognition, the system detects faces, calculates LBPH matching distances and applies a configurable threshold. The backend retrieves active user details and stores recognition events in PostgreSQL.
+
+The main limitations are sensitivity to environmental variations, the absence of dedicated liveness verification and the need for independent recognition benchmarking. Future improvements would include facial embeddings, consistent preprocessing, calibrated thresholds and more reliable attendance management.”
+
+---
+
+## #19 · User · 12/21/2026, 10:27:04 PM
+
+Start Next Phase
+
+---
+
+## #20 · ChatGPT · 12/21/2026, 10:31:15 PM · gpt-6.3-astra-wm
+
+### Phase 10 — TestForge AI Project Defence and Generative AI Revision
+
+#### 1. Generative AI Fundamentals
+
+##### Q1. What is Generative AI?
+
+Generative AI is a branch of Artificial Intelligence that learns patterns from existing data and generates new content.
+
+It can generate:
+
+- Text
+- Images
+- Videos
+- Audio
+- Source code
+- Test cases
+
+**Project example:** TestForge AI uses Google Gemini to generate edge-case suggestions and automation scripts from Python source code and natural-language descriptions.
+
+##### Q2. What is the difference between traditional Machine Learning and Generative AI?
+
+| Traditional ML | Generative AI |
+|---|---|
+| Primarily predicts or classifies data | Generates new content |
+| Learns relationships between inputs and outputs | Learns patterns and distributions of data |
+| Often works with structured data | Commonly works with text, images and audio |
+| Logistic Regression, Decision Tree, SVM | GPT, Gemini, Llama |
+| Example — Spam detection | Example — Test case generation |
+
+##### Q3. What is a Large Language Model?
+
+A Large Language Model (LLM) is a deep learning model trained on large amounts of textual data to understand and generate language.
+
+Examples:
+
+- GPT
+- Gemini
+- Claude
+- Llama
+
+LLMs can perform summarization, translation, question answering, reasoning and code generation.
+
+##### Q4. How does an LLM work internally?
+
+1. Input text is divided into tokens.
+2. Tokens are converted into numerical embeddings.
+3. Positional information is incorporated.
+4. Transformer layers process relationships between tokens.
+5. The model calculates probabilities for the next token.
+6. A decoding strategy selects the next token.
+7. The process repeats until generation finishes.
+
+```mermaid
+flowchart TD
+    A["Input prompt"] --> B["Tokenization"]
+    B --> C["Embeddings and positions"]
+    C --> D["Transformer layers"]
+    D --> E["Next-token probabilities"]
+    E --> F["Token selection"]
+    F --> G{"Generation complete?"}
+    G -->|No| D
+    G -->|Yes| H["Generated response"]
+```
+
+##### Q5. What is NLP?
+
+Natural Language Processing is a branch of AI that enables computers to process, understand and generate human language.
+
+Applications include:
+
+- Chatbots
+- Sentiment analysis
+- Machine translation
+- Text summarization
+- Natural-language test generation
+
+TestForge AI uses an LLM's language-processing capabilities to convert manual testing instructions into Python automation scripts.
+
+##### Q6. What is tokenization?
+
+Tokenization is the process of breaking text into smaller units called tokens.
+
+For example, the sentence:
+
+```text
+Generate test cases
+```
+
+Might be divided into:
+
+```text
+["Generate", " test", " cases"]
+```
+
+A token can represent a word, part of a word, punctuation or another sequence of characters.
+
+##### Q7. What are the different types of tokenization?
+
+| Type | Description |
+|---|---|
+| Word-level | Divides text into words |
+| Character-level | Divides text into characters |
+| Subword-level | Divides words into smaller meaningful or frequent units |
+| Byte-level | Represents text using byte-based units |
+
+Modern LLMs commonly use subword or byte-based tokenization.
+
+##### Q8. Why is tokenization necessary?
+
+- Neural networks require numerical inputs.
+- Tokens provide a representation that can be mapped to numerical IDs.
+- Subword tokens help handle unfamiliar words.
+- Token count determines context usage and often API cost.
+
+##### Q9. What is an embedding?
+
+An embedding is a numerical vector representing information such as a word, sentence, image or source-code fragment.
+
+Similar meanings often produce nearby vectors in a suitable embedding space.
+
+For example, the following descriptions may have similar embeddings:
+
+- Generate a login test.
+- Create an authentication test.
+- Verify user sign-in.
+
+##### Q10. What is the difference between tokenization and embedding?
+
+| Tokenization | Embedding |
+|---|---|
+| Divides input into tokens | Converts information into numerical vectors |
+| Produces tokens or token IDs | Produces continuous numerical values |
+| Preprocessing operation | Learned numerical representation |
+| Determines input units | Represents relationships and meaning |
+
+##### Q11. What is a Transformer?
+
+A Transformer is a neural network architecture that uses attention mechanisms to process relationships between elements of a sequence.
+
+Its major components include:
+
+- Token embeddings
+- Positional information
+- Multi-head attention
+- Feedforward neural networks
+- Residual connections
+- Layer normalization
+
+Transformers form the foundation of most modern LLMs.
+
+##### Q12. Why are Transformers preferred over traditional RNNs for LLMs?
+
+| RNN | Transformer |
+|---|---|
+| Processes sequence positions sequentially | Supports parallel processing during training |
+| Can struggle with long-range dependencies | Uses attention to connect distant tokens |
+| Relies on recurrent hidden states | Processes relationships through attention |
+| More difficult to scale efficiently | Scales effectively with large training infrastructure |
+
+Standard self-attention can require substantial memory for long sequences.
+
+##### Q13. What is attention?
+
+Attention allows a model to assign different importance to different parts of its input.
+
+Consider:
+
+> The customer returned the laptop because it was damaged.
+
+Attention helps the model associate the word `it` with `laptop`.
+
+In TestForge AI, attention can help Gemini relate function parameters, validation conditions and return statements while generating tests.
+
+##### Q14. What is self-attention?
+
+Self-attention is a mechanism through which tokens within the same sequence exchange information.
+
+Every token can use information from other permitted tokens to create a context-aware representation.
+
+##### Q15. What are Query, Key and Value in attention?
+
+| Component | Purpose |
+|---|---|
+| Query (Q) | Represents what information a token is looking for |
+| Key (K) | Represents what information a token offers for matching |
+| Value (V) | Contains information that is combined using attention weights |
+
+##### Q16. What is the formula for scaled dot-product attention?
+
+\[
+Attention(Q,K,V)=Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\]
+
+Where:
+
+- \(Q\) represents queries.
+- \(K\) represents keys.
+- \(V\) represents values.
+- \(d_k\) represents the key dimension.
+
+The dot product measures compatibility. Scaling controls score magnitude, and Softmax converts scores into weights.
+
+##### Q17. Why do we divide by \(\sqrt{d_k}\)?
+
+Large dimensions can produce large dot-product values.
+
+Dividing by \(\sqrt{d_k}\) helps prevent Softmax from becoming excessively concentrated and supports stable training.
+
+##### Q18. What is multi-head attention?
+
+Multi-head attention performs multiple attention operations using different learned projections.
+
+Different heads can capture different relationships, such as:
+
+- Variable dependencies
+- Grammatical relationships
+- Contextual meaning
+- Long-distance relationships
+
+Their outputs are combined to produce a richer representation.
+
+##### Q19. What is positional encoding?
+
+Positional encoding provides information about token order.
+
+For example:
+
+- Dog bites man.
+- Man bites dog.
+
+Both sentences contain the same words but have different meanings because of their order.
+
+Transformers require positional information to distinguish such sequences.
+
+##### Q20. What is the difference between encoder and decoder?
+
+| Encoder | Decoder |
+|---|---|
+| Builds contextual input representations | Generates output sequentially |
+| Commonly uses bidirectional attention | Commonly uses causal self-attention |
+| Useful for understanding tasks | Useful for generation tasks |
+| Example — BERT | Example — GPT |
+
+Some architectures combine both components, such as T5.
+
+##### Q21. What is a context window?
+
+A context window is the maximum amount of tokenized information a model can consider within a request, subject to its input and output limits.
+
+It may include:
+
+- System instructions
+- User prompt
+- Source code
+- Conversation history
+- Retrieved documents
+- Generated response
+
+**Project relevance:** Sending an entire large Python file to Gemini increases token consumption and can exceed model limits.
+
+##### Q22. What is temperature in an LLM?
+
+Temperature controls the randomness of token selection.
+
+| Temperature | Typical behaviour |
+|---|---|
+| 0 or close to 0 | More predictable output |
+| 0.2–0.4 | More controlled generation |
+| 0.7–1.0 | Greater variation |
+| Higher values | More diverse and potentially less reliable output |
+
+For test-code generation, a relatively low temperature is generally preferable because correctness and consistency are important.
+
+##### Q23. What is top-p sampling?
+
+Top-p, or nucleus sampling, restricts token selection to a set of high-probability tokens whose cumulative probability reaches a specified threshold.
+
+Suppose the next-token probabilities are:
+
+| Token | Probability |
+|---|---:|
+| A | 0.50 |
+| B | 0.30 |
+| C | 0.15 |
+| D | 0.05 |
+
+For `top_p = 0.8`:
+
+\[
+0.50+0.30=0.80
+\]
+
+Tokens A and B form the candidate set.
+
+##### Q24. What is the difference between temperature, top-p and top-k?
+
+| Parameter | Purpose |
+|---|---|
+| Temperature | Controls randomness of the probability distribution |
+| Top-p | Restricts candidates using cumulative probability |
+| Top-k | Restricts candidates to the k most probable tokens |
+| Maximum output tokens | Limits generated response length |
+
+##### Q25. Did you explicitly configure these parameters in TestForge AI?
+
+The supplied implementation calls:
+
+```python
+response = model.generate_content(prompt)
+```
+
+It does not explicitly configure temperature, top-p or maximum output tokens.
+
+The provider's applicable default generation settings are therefore used.
+
+An improvement would be to configure generation parameters according to the task.
+
+---
+
+#### 2. Prompt Engineering and LLM Reliability
+
+##### Q26. What is prompt engineering?
+
+Prompt engineering is the process of designing instructions and context to obtain useful and accurate responses from an AI model.
+
+A good prompt generally contains:
+
+- Role
+- Task
+- Relevant context
+- Constraints
+- Expected output format
+- Examples where helpful
+
+##### Q27. Give an example of a poor prompt and an improved prompt.
+
+**Poor prompt**
+
+```text
+Generate tests for this function.
+```
+
+**Improved prompt**
+
+```text
+You are a Python QA engineer.
+
+Generate three pytest edge cases for the supplied function.
+
+Include boundary conditions, invalid inputs and exception cases.
+
+Use meaningful assertions.
+Do not redefine source classes.
+Use pytest.raises for expected exceptions.
+
+Return valid JSON containing title, explanation and test_code.
+```
+
+The improved prompt reduces ambiguity and makes the response easier to process programmatically.
+
+##### Q28. What is zero-shot prompting?
+
+Zero-shot prompting provides a task without worked examples.
+
+```text
+Generate three edge cases for a Python division function.
+```
+
+The model uses its existing knowledge to perform the task.
+
+##### Q29. What is one-shot prompting?
+
+One-shot prompting provides one demonstration before the actual task.
+
+```text
+Example
+Function: square(x)
+Test: assert square(3) == 9
+
+Now generate a test for add(a, b).
+```
+
+##### Q30. What is few-shot prompting?
+
+Few-shot prompting provides multiple demonstrations of the desired behaviour.
+
+```text
+square(3) → assert square(3) == 9
+multiply(2, 4) → assert multiply(2, 4) == 8
+
+Generate a test for subtract(a, b).
+```
+
+Few-shot prompting is useful when output consistency or a particular reasoning pattern is important.
+
+##### Q31. Which prompting technique is used in TestForge AI?
+
+The main Gemini integration primarily uses:
+
+- Instruction-based prompting
+- Role-based prompting
+- Source-code context
+- Explicit generation constraints
+- A JSON output example
+
+It is largely zero-shot for the actual testing task, with formatting examples included to guide the response.
+
+##### Q32. What is structured output?
+
+Structured output is AI-generated information organized according to a predictable format or schema.
+
+Example:
+
+```json
+{
+  "suggestions": [
+    {
+      "title": "Division by zero",
+      "explanation": "Verify zero denominator handling.",
+      "test_code": "with pytest.raises(ZeroDivisionError): divide(10, 0)"
+    }
+  ]
+}
+```
+
+Structured output helps the backend extract individual fields and display them separately.
+
+##### Q33. Why did you use JSON for Gemini responses?
+
+- Easy to parse in Python and JavaScript.
+- Supports nested objects and arrays.
+- Separates explanations from generated code.
+- Simplifies frontend integration.
+- Supports schema validation.
+
+The backend uses `json.loads()` to convert JSON text into Python objects.
+
+##### Q34. What is the difference between `json.loads()` and `json.dumps()`?
+
+| Function | Purpose |
+|---|---|
+| `json.loads()` | JSON string to Python object |
+| `json.dumps()` | Python object to JSON string |
+| `json.load()` | Reads JSON from a file |
+| `json.dump()` | Writes JSON to a file |
+
+##### Q35. Can a valid JSON response still contain incorrect generated code?
+
+Yes.
+
+A response can be syntactically valid JSON while containing:
+
+- Invalid Python syntax
+- Incorrect expected values
+- Missing imports
+- Nonexistent methods
+- Incorrect exception types
+- Meaningless assertions
+
+JSON parsing validates the data format. Additional checks must validate the generated test's behaviour.
+
+##### Q36. What is hallucination in Generative AI?
+
+Hallucination occurs when a model generates incorrect or unsupported information that appears convincing.
+
+In TestForge AI, Gemini might:
+
+- Invent a method that does not exist.
+- Assume a constructor accepts different arguments.
+- Expect an exception that the function never raises.
+- Generate an incorrect expected result.
+- Invent a Playwright locator.
+
+##### Q37. How did you reduce hallucinations in TestForge AI?
+
+The implementation uses several techniques:
+
+1. Provides source-code context.
+2. Identifies the target function or class by name.
+3. Supplies explicit testing rules.
+4. Instructs Gemini to avoid redefining classes.
+5. Requests meaningful assertions.
+6. Requests a predictable JSON format.
+7. Performs post-processing on generated code.
+8. Allows generated tests to be reviewed and edited.
+
+These techniques reduce mistakes, although they cannot guarantee correctness.
+
+##### Q38. What is the difference between AI training and inference?
+
+| Training | Inference |
+|---|---|
+| Learns model parameters | Uses learned parameters |
+| Requires training data | Requires an input |
+| Updates model weights | Normally leaves model weights unchanged |
+| Computationally expensive | Generates predictions or responses |
+| Example — Training a classifier | Example — Calling Gemini API |
+
+TestForge AI performs **LLM inference through an external API**.
+
+##### Q39. What is pretraining?
+
+Pretraining is the initial training of a model on large datasets to learn general patterns and representations.
+
+For many LLMs, an important pretraining objective is predicting tokens using surrounding or preceding context.
+
+##### Q40. What is fine-tuning?
+
+Fine-tuning is additional training of a pretrained model using task-specific examples.
+
+For TestForge AI, a possible fine-tuning dataset could contain:
+
+- Python functions
+- Expected behaviour
+- Correct pytest test cases
+- Verified edge cases
+- Human-reviewed assertions
+
+The existing project does not perform fine-tuning.
+
+---
+
+#### 3. RAG, Embeddings and AI Agents
+
+##### Q41. What is RAG?
+
+RAG stands for **Retrieval-Augmented Generation**.
+
+It retrieves relevant information from an external knowledge source and provides it to an LLM before generating a response.
+
+##### Q42. How does RAG work?
+
+```mermaid
+flowchart TD
+    A["Project files and documents"] --> B["Split into chunks"]
+    B --> C["Generate embeddings"]
+    C --> D["Vector database"]
+    E["User request"] --> F["Query embedding"]
+    F --> G["Similarity search"]
+    D --> G
+    G --> H["Relevant code and documents"]
+    H --> I["LLM prompt"]
+    I --> J["Generated response"]
+```
+
+##### Q43. What is a vector database?
+
+A vector database stores and searches numerical embeddings.
+
+It allows retrieval based on similarity between vectors.
+
+Examples include:
+
+- Pinecone
+- Milvus
+- Chroma
+- Qdrant
+- PostgreSQL with pgvector
+
+##### Q44. What is semantic search?
+
+Semantic search retrieves information based on meaning.
+
+For example, searching for:
+
+```text
+Verify invalid user credentials
+```
+
+May retrieve:
+
+```text
+Test login with an incorrect password
+```
+
+The sentences use different words but describe similar behaviour.
+
+##### Q45. What is cosine similarity?
+
+Cosine similarity measures the directional similarity between two vectors.
+
+\[
+\text{Cosine Similarity} =
+\frac{A\cdot B}{\|A\|\|B\|}
+\]
+
+Its mathematical range is from -1 to 1.
+
+- 1 indicates the same direction.
+- 0 indicates perpendicular vectors.
+- -1 indicates opposite directions.
+
+##### Q46. Calculate cosine similarity for A = [1, 2] and B = [2, 4].
+
+**Step 1. Calculate dot product**
+
+\[
+A\cdot B=1(2)+2(4)=10
+\]
+
+**Step 2. Calculate magnitudes**
+
+\[
+\|A\|=\sqrt{1^2+2^2}=\sqrt5
+\]
+
+\[
+\|B\|=\sqrt{2^2+4^2}=\sqrt{20}
+\]
+
+**Step 3. Substitute**
+
+\[
+\frac{10}{\sqrt5\times\sqrt{20}}
+=\frac{10}{10}=1
+\]
+
+**Answer:** Cosine similarity is **1**, indicating identical directions.
+
+##### Q47. What is the difference between prompt engineering, RAG and fine-tuning?
+
+| Feature | Prompt Engineering | RAG | Fine-tuning |
+|---|---|---|---|
+| Main approach | Improve instructions | Retrieve relevant knowledge | Train model further |
+| Changes model weights | No | No | Yes |
+| Requires training dataset | No | No | Yes |
+| External knowledge | Supplied manually | Retrieved dynamically | Learned during training |
+| Implementation cost | Generally low | Moderate | Generally higher |
+| TestForge AI | Implemented | Future improvement | Future improvement |
+
+##### Q48. Does TestForge AI currently implement RAG?
+
+No. The application directly provides source-code content to Gemini.
+
+The supplied implementation has no embedding generation, vector database or semantic retrieval pipeline.
+
+Providing a complete source file as prompt context is a form of context augmentation. The project's existing mechanism does not demonstrate a RAG system.
+
+##### Q49. How would you implement RAG in TestForge AI?
+
+1. Parse project files using AST.
+2. Divide files into functions, classes and documentation.
+3. Generate embeddings for each relevant code unit.
+4. Store embeddings with filenames and function names.
+5. Retrieve related implementations, requirements and existing tests.
+6. Provide the retrieved context to Gemini.
+7. Validate the generated tests.
+
+This would be particularly useful for multi-file projects.
+
+##### Q50. What is an AI agent?
+
+An AI agent is a system that uses a model to decide and perform actions toward a goal, often through external tools.
+
+An agent can:
+
+- Observe information.
+- Select an action.
+- Call an available tool.
+- Examine the result.
+- Decide what to do next.
+
+##### Q51. What is tool calling?
+
+Tool calling allows an LLM to request a predefined function or external service using structured arguments.
+
+Possible tools in a testing application include:
+
+- `parse_source_code()`
+- `retrieve_related_functions()`
+- `run_tests()`
+- `get_coverage_report()`
+
+The application controls whether and how the requested tool is executed.
+
+##### Q52. Is TestForge AI an autonomous AI agent?
+
+The existing project is an AI-assisted automation platform.
+
+Its workflows are mainly controlled by backend functions, API routes and predefined execution logic.
+
+There is no demonstrated autonomous planning loop in which Gemini independently selects tools, executes tests and repeatedly repairs them.
+
+---
+
+### 4. TestForge AI — Project Introduction and Architecture
+
+##### Q53. Explain your TestForge AI project.
+
+**Interview answer:**
+
+TestForge AI is an AI-assisted test automation and code-quality analysis platform that I developed to simplify Python software testing.
+
+Users can upload Python source files, analyze their structure using Python's Abstract Syntax Tree module and generate editable pytest test cases.
+
+I integrated Google Gemini to suggest additional edge cases and convert natural-language manual test cases into Playwright automation scripts.
+
+The platform also executes saved pytest tests, generates coverage reports and performs automated pull-request risk analysis through GitHub Actions.
+
+The backend uses Python, FastAPI and SQLAlchemy, while the frontend uses Next.js and TypeScript.
+
+##### Q54. What problem does TestForge AI solve?
+
+Manual software testing involves several repetitive tasks:
+
+- Identifying functions that require testing.
+- Writing initial test cases.
+- Finding boundary conditions.
+- Preparing repeated test data.
+- Creating browser automation scripts.
+- Identifying untested code.
+- Reviewing potentially risky changes.
+
+TestForge AI combines these activities into a single platform and reduces repetitive preparation work.
+
+##### Q55. Why did you develop this project?
+
+I wanted to improve my understanding of Python programming, software testing, backend development and practical Generative AI integration.
+
+I also wanted to understand how source-code analysis and AI-generated suggestions could work together to assist developers and QA engineers.
+
+##### Q56. What technologies did you use?
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend and testing logic |
+| FastAPI | REST API development |
+| Next.js | Frontend application |
+| TypeScript | Frontend type safety |
+| SQLAlchemy | Database interaction |
+| SQLite | Default local database |
+| PostgreSQL | Supported through database configuration |
+| Pydantic | Request and response validation |
+| Python AST | Source-code analysis |
+| pytest | Test execution |
+| pytest-cov | Code coverage |
+| Gemini API | AI-generated suggestions |
+| Playwright | Browser automation scripts |
+| JWT | Authentication |
+| GitHub Actions | Automated testing and scanning |
+| Git | Code-change analysis |
+
+##### Q57. Explain the architecture of TestForge AI.
+
+```mermaid
+flowchart TD
+    A["Next.js frontend"] --> B["FastAPI backend"]
+    B --> C["Authentication and project management"]
+    B --> D["AST parser"]
+    B --> E["Gemini integration"]
+    B --> F["Test executor"]
+    C --> G["SQLAlchemy database"]
+    D --> H["Rule-based pytest generator"]
+    H --> G
+    E --> I["Edge cases and Playwright scripts"]
+    G --> F
+    F --> J["pytest and coverage"]
+    J --> K["Results and reports"]
+    K --> G
+```
+
+A separate GitHub Actions workflow runs the standalone scanner for pull-request analysis.
+
+##### Q58. Explain the complete user workflow.
+
+1. User registers or logs in.
+2. User creates a project.
+3. User uploads Python source files.
+4. Backend stores the source code.
+5. AST extracts functions, classes and methods.
+6. The generator creates a pytest template.
+7. The user reviews and edits the generated tests.
+8. Gemini can provide additional edge cases.
+9. The user saves the test file.
+10. The backend executes saved tests.
+11. pytest and pytest-cov generate reports.
+12. The user views test results, coverage and execution logs.
+
+A separate QA workflow accepts manual test cases and generates Playwright scripts.
+
+##### Q59. What are the most important source-code files in your project?
+
+| File | Responsibility |
+|---|---|
+| `main.py` | FastAPI initialization and router registration |
+| `config.py` | Environment configuration |
+| `database.py` | Database engine and sessions |
+| `models.py` | SQLAlchemy database models |
+| `schemas.py` | Pydantic data schemas |
+| `auth.py` | Password hashing and JWT authentication |
+| `parser.py` | Python AST analysis |
+| `generator.py` | Rule-based pytest generation |
+| `gemini.py` | Gemini edge-case generation |
+| `executor.py` | Test execution and report parsing |
+| `relationships.py` | Project dependency analysis |
+| `routers/projects.py` | Project and source-file management |
+| `routers/tests.py` | Test generation, saving and execution |
+| `routers/ai.py` | AI recommendation endpoint |
+| `routers/testcases.py` | Manual QA and Playwright generation |
+| `api.ts` | Frontend API communication |
+| `testforge_scanner.py` | Pull-request risk analysis |
+| `testforge_ci.yml` | GitHub Actions workflow |
+
+##### Q60. Which parts of your project actually use AI?
+
+| Feature | Implementation |
+|---|---|
+| Function identification | Python AST |
+| Class and method detection | Python AST |
+| Initial pytest generation | Rule-based Python logic |
+| Default test inputs | Heuristics |
+| Dependency detection | Static analysis |
+| Edge-case suggestions | Gemini API |
+| Manual test to Playwright conversion | Gemini API |
+| Test execution | pytest |
+| Code coverage | pytest-cov |
+| Risk calculation | Weighted mathematical formula |
+| Coverage-gap suggestions | Gemini API |
+| Custom ML model training | Not implemented |
+
+**Most important interview point:** The platform combines deterministic programming techniques with external Generative AI.
+
+##### Q61. Did you train your own AI model?
+
+No. I integrated a pretrained Gemini model through its API.
+
+My implementation focuses on extracting relevant source-code information, constructing prompts, processing model responses and integrating generated suggestions into the testing workflow.
+
+The risk analysis component uses a heuristic scoring algorithm with manually defined weights.
+
+---
+
+### 5. Python, FastAPI and Database Implementation
+
+##### Q62. What is FastAPI?
+
+FastAPI is a Python framework used to develop web APIs.
+
+Important features include:
+
+- Python type hints
+- Request validation
+- Automatic API documentation
+- Dependency injection
+- Support for synchronous and asynchronous endpoints
+- Integration with Pydantic
+
+##### Q63. Why did you choose FastAPI?
+
+- The main project logic is written in Python.
+- Python provides built-in AST support.
+- Easy integration with pytest and Gemini.
+- Pydantic simplifies input validation.
+- Automatic API documentation simplifies endpoint testing.
+- Supports modular backend development.
+
+##### Q64. What is a REST API?
+
+A REST API allows applications to communicate using HTTP requests and resource-oriented endpoints.
+
+| Method | Purpose | Project example |
+|---|---|---|
+| GET | Retrieve data | Get project files |
+| POST | Create or process data | Run tests |
+| PUT | Replace data | Replace a resource |
+| PATCH | Partially update data | Modify selected fields |
+| DELETE | Remove data | Delete project |
+
+TestForge AI primarily uses GET, POST and DELETE endpoints.
+
+##### Q65. What are the important API endpoints in TestForge AI?
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/auth/register` | Register user |
+| `POST /api/auth/login/json` | Authenticate user |
+| `GET /api/auth/me` | Get current user |
+| `POST /api/projects/` | Create project |
+| `POST /api/projects/{id}/upload` | Upload source file |
+| `GET /api/projects/{id}/structure` | Get parsed source structure |
+| `GET /api/tests/{id}/relationships` | Get project dependencies |
+| `GET /api/tests/{id}/generate` | Generate pytest template |
+| `POST /api/tests/{id}/save` | Save edited tests |
+| `POST /api/tests/{id}/run` | Execute saved tests |
+| `GET /api/tests/{id}/runs` | Get execution history |
+| `POST /api/ai/recommend` | Generate AI suggestions |
+| `POST /api/testcases/{id}/generate-automation/{case_id}` | Generate Playwright script |
+
+##### Q66. What is the purpose of `main.py`?
+
+`main.py` is the backend entry point.
+
+It performs the following operations:
+
+- Creates the FastAPI application.
+- Creates missing database tables.
+- Configures CORS.
+- Registers API routers.
+- Defines basic application endpoints.
+
+##### Q67. What is an APIRouter?
+
+`APIRouter` groups related API endpoints into separate modules.
+
+TestForge AI separates routes into:
+
+- Authentication
+- Projects
+- Tests
+- AI recommendations
+- Manual test cases
+
+This improves maintainability and keeps the main application file small.
+
+##### Q68. What is Pydantic?
+
+Pydantic is a Python library used for data validation and serialization through type annotations.
+
+An actual request schema in the project is equivalent to:
+
+```python
+from typing import Literal
+from pydantic import BaseModel
+
+class RecommendationRequest(BaseModel):
+    file_id: int
+    name: str
+    element_type: Literal["class", "function"]
+```
+
+It validates the file ID, target name and permitted element type.
+
+An unsupported value such as `"variable"` will fail request validation.
+
+##### Q69. What is dependency injection in FastAPI?
+
+Dependency injection allows FastAPI to provide reusable resources or services to endpoint functions.
+
+The project uses dependencies such as:
+
+```python
+db: Session = Depends(get_db)
+```
+
+```python
+current_user: User = Depends(get_current_user)
+```
+
+These provide the database session and authenticated user to the endpoint.
+
+##### Q70. What is SQLAlchemy?
+
+SQLAlchemy is a Python SQL toolkit and Object Relational Mapper (ORM).
+
+It allows database tables to be represented as Python classes and rows to be represented as objects.
+
+For example:
+
+```python
+db.query(Project).filter(Project.id == 1).first()
+```
+
+This retrieves the first project having ID 1.
+
+##### Q71. What is ORM?
+
+ORM stands for Object Relational Mapping.
+
+| Python | Database |
+|---|---|
+| Class | Table |
+| Object | Row |
+| Attribute | Column |
+| Relationship | Relationship between tables |
+| Object ID | Primary key |
+
+ORM simplifies database operations and reduces repetitive SQL code.
+
+##### Q72. Which database did you use?
+
+The backend reads the `DATABASE_URL` environment variable.
+
+Its default configuration is:
+
+```python
+sqlite:///./testforge.db
+```
+
+The application supports PostgreSQL through a configurable database URL and PostgreSQL database driver.
+
+SQLite is convenient for local development, while PostgreSQL is more suitable for concurrent multi-user workloads.
+
+##### Q73. Explain your database schema.
+
+```mermaid
+erDiagram
+    USER ||--o{ PROJECT : owns
+    PROJECT ||--o{ PROJECT_FILE : contains
+    PROJECT ||--o{ GENERATED_TEST : stores
+    PROJECT ||--o{ TEST_RUN : records
+    PROJECT ||--o{ TEST_CASE : manages
+    PROJECT ||--o{ TEST_DATA : maintains
+```
+
+| Model | Important fields |
+|---|---|
+| User | ID, email, hashed password |
+| Project | ID, name, description, owner ID |
+| ProjectFile | Project ID, filename, source content |
+| GeneratedTest | Project ID, filename, test content |
+| TestRun | Status, passed count, failed count, coverage, logs |
+| TestCase | Title, description, steps, expected result |
+| TestData | Key, value, description |
+
+##### Q74. What is the difference between `GeneratedTest` and `TestCase`?
+
+| GeneratedTest | TestCase |
+|---|---|
+| Stores executable test code | Stores manual test descriptions |
+| Usually contains pytest code | Contains human-readable testing steps |
+| Used for Python test execution | Used for QA management and script generation |
+| Has a test filename | Has a title and expected result |
+
+##### Q75. What is the purpose of a database session?
+
+A session manages communication between Python objects and the database.
+
+The project creates a session through `SessionLocal()` and provides it using `get_db()`.
+
+```python
+def get_db():
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
+```
+
+The `finally` block ensures that the session is closed after the request.
+
+##### Q76. What is the difference between `add()`, `commit()` and `refresh()`?
+
+| Function | Purpose |
+|---|---|
+| `db.add()` | Adds an object to the session |
+| `db.commit()` | Commits the transaction |
+| `db.refresh()` | Reloads object values from the database |
+| `db.rollback()` | Reverts an uncommitted transaction |
+| `db.close()` | Releases session resources |
+
+##### Q77. How does authentication work in TestForge AI?
+
+1. The user registers with an email and password.
+2. The backend hashes the password with a randomly generated salt.
+3. The hashed password is stored in the database.
+4. Login verifies the submitted password.
+5. The backend generates a JWT access token.
+6. The frontend includes the token in subsequent requests.
+7. Protected routes validate the token and retrieve the user.
+
+##### Q78. Which password hashing algorithm does your actual code use?
+
+The implementation uses:
+
+- PBKDF2-HMAC-SHA256
+- A randomly generated salt
+- 100,000 iterations
+- `secrets.compare_digest()` for comparison
+
+Although bcrypt-related packages appear in the dependency list, the supplied authentication implementation directly uses Python's `hashlib.pbkdf2_hmac()`.
+
+##### Q79. What is JWT?
+
+JWT stands for JSON Web Token.
+
+It is a compact token format commonly used for authentication and authorization.
+
+A signed JWT contains three components:
+
+1. Header
+2. Payload
+3. Signature
+
+The project uses HS256 signing, stores the user's email in the `sub` claim and includes an expiration time.
+
+Its configured default expiration is 1,440 minutes, or 24 hours.
+
+##### Q80. What is the difference between authentication and authorization?
+
+| Authentication | Authorization |
+|---|---|
+| Verifies identity | Verifies permissions |
+| Who are you? | What can you access? |
+| Login and token verification | Project ownership checks |
+
+TestForge AI authenticates users using JWT and checks project ownership before allowing access to project resources.
+
+##### Q81. How do you prevent one user from accessing another user's project?
+
+The backend checks both project ID and authenticated owner ID.
+
+```python
+project = db.query(Project).filter(
+    Project.id == project_id,
+    Project.owner_id == current_user.id
+).first()
+```
+
+A user must own the requested project before accessing its associated files or test results.
+
+##### Q82. What is CORS?
+
+CORS stands for Cross-Origin Resource Sharing.
+
+It controls whether browser-based applications can access resources hosted on a different origin.
+
+For example:
+
+- Frontend runs on `localhost:3000`.
+- Backend runs on `127.0.0.1:8000`.
+
+The project uses FastAPI's `CORSMiddleware` to configure permitted frontend origins.
+
+##### Q83. What is the role of Next.js in your project?
+
+Next.js provides the user interface for interacting with backend functionality.
+
+The supplied frontend source confirms features including:
+
+- Registration and login
+- Project creation and management
+- Dependency visualization
+- Test execution report display
+- Coverage details
+- Execution logs
+
+The main project workspace page is missing from the supplied export, so every frontend editing interaction cannot be independently verified from these files.
+
+##### Q84. How does your frontend communicate with FastAPI?
+
+The frontend uses a reusable `apiRequest()` function defined in `api.ts`.
+
+It:
+
+1. Reads the API base URL.
+2. Retrieves the stored access token.
+3. Adds the authorization header.
+4. Sends HTTP requests using `fetch()`.
+5. Checks the response status.
+6. Handles authentication failures.
+7. Returns parsed JSON responses.
+
+---
+
+### 6. Abstract Syntax Tree and Source-Code Analysis
+
+##### Q85. What is an Abstract Syntax Tree?
+
+An Abstract Syntax Tree (AST) is a hierarchical representation of the syntactic structure of source code.
+
+It represents important programming constructs, including:
+
+- Functions
+- Classes
+- Variables
+- Operators
+- Conditions
+- Loops
+- Return statements
+
+It removes many unnecessary formatting details such as whitespace and ordinary comments.
+
+##### Q86. Why did you use AST in TestForge AI?
+
+I used AST to understand the structure of uploaded Python source code without executing it.
+
+It allows the application to identify functions, classes, methods, parameters, annotations, return expressions and certain exception paths.
+
+This information is used to generate initial pytest templates.
+
+##### Q87. Explain AST using a simple Python function.
+
+Consider:
+
+```python
+def add(a, b):
+    return a + b
+```
+
+Its simplified AST is:
+
+```mermaid
+flowchart TD
+    A["Module"] --> B["FunctionDef — add"]
+    B --> C["Arguments"]
+    C --> D["a"]
+    C --> E["b"]
+    B --> F["Return"]
+    F --> G["Binary operation"]
+    G --> H["Name — a"]
+    G --> I["Addition"]
+    G --> J["Name — b"]
+```
+
+##### Q88. What is Python's `ast` module?
+
+The `ast` module is a built-in Python module that allows programs to parse and inspect Python source code.
+
+Important functions include:
+
+| Function | Purpose |
+|---|---|
+| `ast.parse()` | Converts source code into AST |
+| `ast.dump()` | Displays AST structure |
+| `ast.walk()` | Traverses descendant nodes |
+| `ast.unparse()` | Converts AST into equivalent source text |
+| `ast.get_docstring()` | Extracts docstrings |
+| `ast.get_source_segment()` | Retrieves corresponding source text |
+| `ast.NodeVisitor` | Implements custom tree traversal |
+
+##### Q89. What is the difference between static analysis and dynamic analysis?
+
+| Static Analysis | Dynamic Analysis |
+|---|---|
+| Examines code without running it | Executes code |
+| Identifies structure and potential issues | Observes actual behaviour |
+| Can identify functions and conditions | Can verify output and exceptions |
+| Cannot determine every runtime behaviour | Depends on executed inputs and paths |
+| Example — AST parsing | Example — pytest execution |
+
+TestForge AI implements both approaches.
+
+##### Q90. Why did you use AST instead of regular expressions?
+
+AST understands Python's programming structure.
+
+Regular expressions can have difficulty correctly handling:
+
+- Nested functions
+- Multiline definitions
+- Decorators
+- Type annotations
+- Classes and methods
+- Complex expressions
+
+AST provides structured information through predefined node types.
+
+##### Q91. What are important AST node types?
+
+| Node | Represents |
+|---|---|
+| `ast.Module` | Complete Python module |
+| `ast.FunctionDef` | Normal function |
+| `ast.AsyncFunctionDef` | Asynchronous function |
+| `ast.ClassDef` | Class |
+| `ast.Import` | Import statement |
+| `ast.ImportFrom` | From-import statement |
+| `ast.Return` | Return statement |
+| `ast.Raise` | Explicit exception |
+| `ast.If` | Conditional statement |
+| `ast.For` | For loop |
+| `ast.While` | While loop |
+| `ast.Call` | Function or method call |
+| `ast.Assign` | Assignment |
+| `ast.AnnAssign` | Annotated assignment |
+| `ast.BinOp` | Binary operation |
+| `ast.BoolOp` | Boolean operation |
+
+##### Q92. Which function performs source-code parsing in your project?
+
+The `scan_code()` function in `parser.py`.
+
+Its main operations are:
+
+1. Parse the source using `ast.parse()`.
+2. Handle syntax errors.
+3. Traverse top-level nodes.
+4. Identify imports.
+5. Extract functions.
+6. Extract classes and methods.
+7. Return structured metadata.
+
+##### Q93. Write a Python program to identify functions, classes and methods using AST.
+
+**Approach:** Parse the source code and inspect the module's top-level nodes. For classes, inspect their body to find methods.
+
+```python
+import ast
+
+source = """
+def add(a, b):
+    return a + b
+
+class Calculator:
+    def square(self, x):
+        return x * x
+"""
+
+tree = ast.parse(source)
+functions = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+for node in tree.body:
+    if isinstance(node, functions):
+        print("Function", node.name)
+
+    elif isinstance(node, ast.ClassDef):
+        print("Class", node.name)
+
+        for child in node.body:
+            if isinstance(child, functions):
+                print("Method", child.name)
+```
+
+**Verified output**
+
+```text
+Function add
+Class Calculator
+Method square
+```
+
+**Explanation**
+
+- `ast.parse()` creates the syntax tree.
+- `tree.body` contains top-level statements.
+- `isinstance()` checks the AST node type.
+- `node.name` provides the function or class name.
+
+**Time complexity:** Approximately O(n) for parsing and traversal.
+
+**Space complexity:** O(n) for storing the AST.
+
+##### Q94. What is the difference between `tree.body` and `ast.walk()`?
+
+| `tree.body` | `ast.walk()` |
+|---|---|
+| Contains immediate module statements | Traverses all descendant nodes |
+| Useful for top-level functions | Useful for nested structures |
+| Helps preserve scope distinctions | Requires additional scope handling |
+
+The project's main parser primarily uses `tree.body`, while its risk scanner uses `ast.walk()` for broader traversal.
+
+##### Q95. What information does `parse_function_node()` extract?
+
+The project extracts:
+
+- Function name
+- Whether the function is asynchronous
+- Parameter names
+- Parameter annotations
+- Default values
+- Return type
+- Decorators
+- Return expression
+- Explicitly raised exceptions
+- Docstring
+- Starting line number
+- Ending line number
+
+##### Q96. What are type annotations?
+
+Type annotations describe expected parameter and return types.
+
+```python
+def multiply(a: int, b: int) -> int:
+    return a * b
+```
+
+Here:
+
+- `a` is expected to be an integer.
+- `b` is expected to be an integer.
+- The return type is expected to be an integer.
+
+TestForge AI uses these annotations to select initial test inputs.
+
+##### Q97. How does your parser extract default parameter values?
+
+Consider:
+
+```python
+def calculate(price, quantity=2, discount=10):
+    return price * quantity - discount
+```
+
+Python stores positional argument names and their default values in separate AST lists.
+
+The implementation calculates:
+
+\[
+\text{Offset} =
+\text{Number of arguments}
+-
+\text{Number of defaults}
+\]
+
+\[
+=3-2=1
+\]
+
+Therefore:
+
+| Argument | Default |
+|---|---|
+| price | No default |
+| quantity | 2 |
+| discount | 10 |
+
+##### Q98. How does your project identify return expressions?
+
+The helper function `_find_return_expr()` searches for `ast.Return` nodes.
+
+It first searches direct return statements in reverse order and then checks certain nested blocks.
+
+For example:
+
+```python
+def square(x):
+    return x * x
+```
+
+The extracted expression is:
+
+```python
+x * x
+```
+
+The implementation uses `ast.unparse()` to convert the expression into readable Python code.
+
+##### Q99. Can your AST parser determine every possible return value?
+
+No.
+
+Consider:
+
+```python
+def check_number(x):
+    if x > 0:
+        return "Positive"
+    return "Non-positive"
+```
+
+The current helper may extract only `"Non-positive"` because it prioritizes a direct return statement.
+
+Complete behaviour depends on runtime inputs and control-flow paths.
+
+##### Q100. How does your project detect exceptions?
+
+The `_find_raised_exceptions()` function searches for `ast.Raise` nodes.
+
+For example:
+
+```python
+def withdraw(amount):
+    if amount < 0:
+        raise ValueError("Invalid amount")
+```
+
+It can identify `ValueError` and use that information during test generation.
+
+##### Q101. Can AST identify every runtime exception?
+
+No.
+
+Consider:
+
+```python
+def divide(a, b):
+    return a / b
+```
+
+The function can raise `ZeroDivisionError`, although there is no explicit `raise` statement.
+
+The current exception-extraction logic cannot reliably identify every implicit runtime exception.
+
+This is one reason Gemini suggestions and execution-based testing are useful.
+
+##### Q102. How does your code identify classes, exceptions and enumerations?
+
+The parser examines:
+
+- Class names
+- Base classes
+- Methods
+- Class fields
+- Type annotations
+
+It uses naming and inheritance heuristics.
+
+For example:
+
+- A class inheriting from `Exception` is identified as an exception.
+- A class inheriting from `Enum` is identified as an enumeration.
+- Names ending in `Error`, `Status` or `Type` may influence classification.
+
+These are approximate rules and can occasionally misclassify classes.
+
+##### Q103. What happens when an uploaded Python file contains a syntax error?
+
+`ast.parse()` raises a `SyntaxError`.
+
+The project's parser catches it and returns an error containing the location and relevant source information, along with empty lists for functions, classes and imports.
+
+The upload route stores the file before parsing. The test-generation route subsequently rejects an invalid source file with an HTTP 400 response.
+
+##### Q104. What limitations exist in your current AST parser?
+
+- Does not fully support positional-only arguments.
+- Extracts limited information about multiple return paths.
+- Cannot reliably determine runtime values.
+- Cannot detect every implicit exception.
+- May miss dynamically created functions.
+- Does not fully resolve imported aliases and complex dependencies.
+- Does not independently extract every nested function as a top-level target.
+
+##### Q105. What is project relationship analysis?
+
+Project relationship analysis identifies dependencies between source files and classes.
+
+The `relationships.py` module examines:
+
+- Imports
+- Class inheritance
+- Constructor dependencies
+- Method parameter types
+- References to other project classes
+
+It creates graph information containing nodes, edges, roots, leaf files and dependency levels.
+
+##### Q106. Which graph traversal algorithm is used in relationship analysis?
+
+The project uses a Breadth-First Search-style traversal to assign hierarchical levels to files.
+
+Files that other files do not depend on are considered possible roots.
+
+Their dependencies are assigned subsequent levels.
+
+A limitation is that the implementation can repeatedly increase levels in cyclic dependencies. Explicit cycle detection or strongly connected component handling would improve robustness.
+
+---
+
+### 7. Automated pytest Test Generation
+
+##### Q107. What is software testing?
+
+Software testing is the process of checking whether software behaves according to its requirements and identifying defects.
+
+Its objectives include:
+
+- Finding errors
+- Verifying expected behaviour
+- Detecting regressions
+- Improving reliability
+- Validating boundary conditions
+
+##### Q108. What are the different levels of software testing?
+
+| Testing type | Purpose |
+|---|---|
+| Unit testing | Tests individual functions or components |
+| Integration testing | Tests interaction between components |
+| System testing | Tests the complete application |
+| Acceptance testing | Validates business requirements |
+| Regression testing | Checks whether existing functionality still works |
+| End-to-end testing | Tests complete user workflows |
+
+##### Q109. What is pytest?
+
+pytest is a Python testing framework used to write and execute automated tests.
+
+Its important features include:
+
+- Simple assertions
+- Automatic test discovery
+- Fixtures
+- Parameterization
+- Exception testing
+- Plugin support
+- Detailed failure reports
+
+##### Q110. Why did you choose pytest?
+
+- Simple syntax.
+- Minimal boilerplate code.
+- Easy generation of test templates.
+- Supports reusable fixtures.
+- Supports multiple input combinations.
+- Integrates with coverage tools.
+- Can generate machine-readable execution reports.
+
+##### Q111. How does pytest discover test cases?
+
+By default, pytest searches for patterns such as:
+
+- Files named `test_*.py` or `*_test.py`.
+- Functions beginning with `test_`.
+- Appropriate classes beginning with `Test`.
+- Test methods beginning with `test_`.
+
+TestForge AI follows these conventions while generating test files.
+
+##### Q112. How does TestForge AI generate initial pytest tests?
+
+The main function is `generate_test_template()` in `generator.py`.
+
+Its workflow is:
+
+1. Receive the parsed source structure.
+2. Identify functions and classes.
+3. Generate import statements.
+4. Identify constructor dependencies.
+5. Generate fixtures where required.
+6. Select default input values.
+7. Generate function or method calls.
+8. Generate initial assertions.
+9. Return the complete test file as text.
+
+This process is implemented through Python rules and string construction.
+
+##### Q113. Does Gemini generate every pytest test in your project?
+
+No.
+
+The initial pytest file is generated using deterministic Python logic.
+
+Gemini provides additional AI-assisted recommendations and generated test snippets.
+
+This allows the basic generation feature to continue working even when the Gemini API is unavailable.
+
+##### Q114. How does your generator decide input values?
+
+The function `get_smart_default_value()` uses type annotations and parameter names.
+
+Some actual rules are:
+
+| Parameter | Generated value |
+|---|---|
+| `x: int` | `1` |
+| `product_id: int` | `101` |
+| `stock: int` | `10` |
+| `quantity: int` | `2` |
+| `price: float` | `50000.0` |
+| `amount: float` | `50000.0` |
+| `name: str` | `"Laptop"` |
+| `email: str` | `"john@example.com"` |
+| `active: bool` | `True` |
+| `items: list` | `[]` |
+| `data: dict` | `{}` |
+| Unknown type | `None` |
+
+These values are selected heuristically.
+
+##### Q115. Give an actual example of a test generated by your project.
+
+Suppose the uploaded file contains:
+
+```python
+def add(a: int, b: int) -> int:
+    return a + b
+```
+
+The actual generator produces a test equivalent to:
+
+```python
+import pytest
+from calc import add
+
+def test_add():
+    # Arrange
+    a = 1
+    b = 1
+
+    # Act
+    result = add(a=a, b=b)
+
+    # Assert
+    assert result is not None
+```
+
+This output was verified directly using the supplied `parser.py` and `generator.py`.
+
+##### Q116. What is the Arrange-Act-Assert pattern?
+
+It is a common structure for writing understandable tests.
+
+| Stage | Purpose |
+|---|---|
+| Arrange | Prepare inputs and dependencies |
+| Act | Execute the function |
+| Assert | Verify the result |
+
+Example:
+
+```python
+def test_add():
+    a = 2
+    b = 3
+
+    result = a + b
+
+    assert result == 5
+```
+
+##### Q117. What is an assertion?
+
+An assertion is a condition that must evaluate to true for a test to pass.
+
+```python
+assert 2 + 3 == 5
+```
+
+If the condition is false, Python raises an `AssertionError`.
+
+##### Q118. What is the difference between a weak assertion and a strong assertion?
+
+A weak assertion checks limited information.
+
+```python
+assert result is not None
+```
+
+A stronger assertion verifies the expected behaviour.
+
+```python
+assert result == 5
+```
+
+A strong assertion is more likely to detect an incorrect implementation.
+
+##### Q119. What is a real limitation you found in your generated test cases?
+
+The default generator sometimes produces weak assertions.
+
+For example, I tested the generated `add()` test against two implementations.
+
+| Implementation | Generated assertion | Result |
+|---|---|---|
+| `return a + b` | `result is not None` | Passed |
+| `return a - b` | `result is not None` | Passed |
+| `return a - b` | `result == 2` for inputs 1 and 1 | Failed |
+
+All three runs achieved 100% measured coverage in this small example.
+
+This demonstrates why generated tests must be reviewed and why coverage alone cannot establish correctness.
+
+##### Q120. How does your generator decide which assertions to generate?
+
+It considers return expressions, return annotations and method names.
+
+| Detected information | Generated assertion |
+|---|---|
+| Numeric literal | `assert result == value` |
+| Boolean `True` | `assert result is True` |
+| Boolean `False` | `assert result is False` |
+| `None` return | `assert result is None` |
+| String literal | Equality assertion |
+| Unrecognized expression | `assert result is not None` |
+
+The class-method generator also contains domain-specific rules for method names such as `checkout`, `is_overdue` and `validate_email`.
+
+##### Q121. Why are the generated tests editable?
+
+Static analysis can identify how to call a function, but it cannot always determine what business behaviour the developer intended.
+
+Editable tests allow developers to:
+
+- Correct expected values.
+- Add meaningful assertions.
+- Replace unsuitable default inputs.
+- Add missing boundary conditions.
+- Correct imports and dependencies.
+- Remove irrelevant tests.
+
+##### Q122. What is a pytest fixture?
+
+A fixture is a reusable function that provides test data, objects or setup operations to test cases.
+
+Example:
+
+```python
+import pytest
+
+@pytest.fixture
+def numbers():
+    return [10, 20, 30]
+
+def test_sum(numbers):
+    assert sum(numbers) == 60
+
+def test_length(numbers):
+    assert len(numbers) == 3
+```
+
+**Expected result**
+
+```text
+2 passed
+```
+
+pytest automatically provides the fixture's return value to tests requesting `numbers`.
+
+##### Q123. How does TestForge AI use fixtures?
+
+The generator creates fixtures for classes and their dependencies.
+
+For example, if a class requires an object of another class, the generator attempts to create a reusable object fixture and supply it to the dependent fixture.
+
+This reduces repeated object creation code.
+
+##### Q124. How does the project handle cross-file class dependencies?
+
+During test generation, the backend:
+
+1. Retrieves the project's uploaded source files.
+2. Parses their class definitions.
+3. Creates a project-wide class registry called `project_class_map`.
+4. Associates class names with module names.
+5. Identifies dependencies through annotations and parameter names.
+6. Attempts to generate required fixtures and imports.
+
+Complex package structures, duplicate class names and dynamically resolved dependencies remain challenging.
+
+##### Q125. What is parameterized testing?
+
+Parameterized testing runs one test function using multiple combinations of inputs and expected outputs.
+
+It reduces code duplication and improves input coverage.
+
+##### Q126. Write a complete pytest program for division with normal, negative, decimal and exception cases.
+
+**Approach:** Use parameterization for valid inputs and `pytest.raises()` for the invalid denominator.
+
+```python
+import pytest
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Denominator cannot be zero")
+    return a / b
+
+
+@pytest.mark.parametrize("a, b, expected", [
+    (10, 2, 5),
+    (0, 3, 0),
+    (-9, 3, -3),
+    (1, 3, 1 / 3),
+])
+def test_divide(a, b, expected):
+    assert divide(a, b) == pytest.approx(expected)
+
+
+def test_zero_denominator():
+    with pytest.raises(ValueError, match="cannot be zero"):
+        divide(10, 0)
+```
+
+**Verified result**
+
+```text
+5 passed
+```
+
+**Explanation**
+
+- `parametrize` creates four separate test executions.
+- `pytest.approx()` handles floating-point comparisons.
+- `pytest.raises()` verifies the expected exception.
+
+**Time complexity:** O(n) for n test inputs, assuming constant-time arithmetic.
+
+**Auxiliary space:** O(1) per test.
+
+##### Q127. Why do we use `pytest.approx()`?
+
+Floating-point arithmetic can introduce small representation errors.
+
+For example:
+
+```python
+print(0.1 + 0.2)
+```
+
+**Output**
+
+```text
+0.30000000000000004
+```
+
+The following assertion can fail:
+
+```python
+assert 0.1 + 0.2 == 0.3
+```
+
+A suitable alternative is:
+
+```python
+import pytest
+
+assert 0.1 + 0.2 == pytest.approx(0.3)
+```
+
+##### Q128. What is exception testing?
+
+Exception testing verifies that a function raises the correct exception for invalid inputs.
+
+```python
+import pytest
+
+def test_invalid_conversion():
+    with pytest.raises(ValueError):
+        int("hello")
+```
+
+The test passes because converting `"hello"` into an integer raises `ValueError`.
+
+##### Q129. How does your generator create negative test cases?
+
+For class methods containing detected `raise` statements, the generator attempts to generate `pytest.raises()` blocks.
+
+It uses parameter-name rules to choose invalid inputs.
+
+| Parameter | Possible negative input |
+|---|---|
+| email | `"invalid-email"` |
+| id | `"nonexistent_id"` |
+| quantity | `-1` |
+| stock | `-1` |
+| price | `-500.0` |
+| Unknown parameter | `None` |
+
+These values may require correction because the generator does not fully solve the conditions leading to an exception.
+
+##### Q130. What is the difference between positive, negative and boundary testing?
+
+| Testing type | Example for valid age 18–60 |
+|---|---|
+| Positive | 25 |
+| Negative | -5 |
+| Lower boundary | 17, 18, 19 |
+| Upper boundary | 59, 60, 61 |
+
+Boundary testing is useful because many programming mistakes occur around comparison operators and limits.
+
+##### Q131. What is mocking?
+
+Mocking replaces a real dependency with a controlled substitute during testing.
+
+It is useful for:
+
+- External APIs
+- Database services
+- Email services
+- Payment gateways
+- Time-dependent functionality
+
+TestForge AI uses mocked Gemini responses to test its API integration logic without consuming real API quota.
+
+##### Q132. Does your generator correctly support asynchronous functions?
+
+The parser detects asynchronous functions using `ast.AsyncFunctionDef`.
+
+However, the supplied generator contains an implementation issue.
+
+It can generate:
+
+```python
+@pytest.mark.asyncio
+def test_fetch():
+    result = await fetch()
+```
+
+**Error**
+
+```text
+SyntaxError: 'await' outside async function
+```
+
+The generator prepares an asynchronous prefix but does not apply it correctly to the generated function declaration.
+
+**Corrected working example**
+
+```python
+import pytest
+
+async def fetch():
+    return 42
+
+@pytest.mark.asyncio
+async def test_fetch():
+    assert await fetch() == 42
+```
+
+**Verified result**
+
+```text
+1 passed
+```
+
+The corrected example requires `pytest-asyncio`.
+
+---
+
+### 8. Gemini API Integration
+
+##### Q133. What is the Gemini API?
+
+The Gemini API allows applications to access Google's pretrained AI models programmatically.
+
+TestForge AI uses it for:
+
+- Python edge-case suggestions
+- Generated pytest snippets
+- Natural-language to Playwright conversion
+- Suggestions for uncovered functions in pull requests
+
+##### Q134. Why did you integrate Gemini?
+
+Rule-based generation is useful for predictable test structure, but identifying meaningful edge cases can require understanding the function's purpose.
+
+Gemini can suggest additional scenarios involving:
+
+- Unexpected input combinations
+- Invalid parameters
+- Boundary conditions
+- Business rules
+- Exception handling
+
+These suggestions complement the initial rule-based generator.
+
+##### Q135. Which Gemini models are configured in your actual source code?
+
+| Feature | Configured model |
+|---|---|
+| Primary edge-case generation | `gemini-3.1-pro-preview` |
+| Edge-case fallback | `gemini-2.5-flash` |
+| Playwright script generation | `gemini-2.5-flash` |
+| CI coverage-gap suggestions | `gemini-2.5-flash` |
+
+The primary and fallback models for edge-case suggestions can be overridden through environment variables.
+
+These are the identifiers present in the uploaded source. Their current live availability was not tested.
+
+##### Q136. How is Gemini API authentication handled?
+
+The backend reads an API key from the environment.
+
+```python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key = os.getenv("GEMINI_API_KEY")
+```
+
+The Gemini integration then configures the provider's Python library using the retrieved key.
+
+The actual project includes a helper called `get_gemini_key()` that can reload the backend `.env` file.
+
+##### Q137. Why should API keys be stored in environment variables?
+
+- Separates configuration from application logic.
+- Avoids hardcoding provider credentials.
+- Allows different development and production configuration.
+- Simplifies credential rotation.
+- Reduces accidental exposure through source repositories.
+
+The production environment should supply secrets through protected configuration or a secrets manager.
+
+##### Q138. Explain the complete Gemini edge-case generation workflow.
+
+```mermaid
+flowchart TD
+    A["Select function or class"] --> B["POST /api/ai/recommend"]
+    B --> C["Validate user and file ownership"]
+    C --> D["Retrieve source code"]
+    D --> E["Extract imports and defined names"]
+    E --> F["Construct Gemini prompt"]
+    F --> G["Call primary model"]
+    G --> H{"Eligible API error?"}
+    H -->|Yes| I["Try configured fallback"]
+    H -->|No| J["Process response"]
+    I --> J
+    J --> K["Parse JSON and clean code"]
+    K --> L["Return suggestions"]
+```
+
+##### Q139. Which function handles Gemini edge-case generation?
+
+The main function is `suggest_edge_cases()` in `gemini.py`.
+
+Its important parameters are:
+
+| Parameter | Purpose |
+|---|---|
+| `code` | Source code to analyze |
+| `name` | Target function or class name |
+| `element_type` | Function or class |
+| `full_file_content` | Additional file context |
+
+It returns a dictionary containing suggestions or an error.
+
+##### Q140. Does the application send only the selected function to Gemini?
+
+The current AI recommendation router passes the complete stored source file as both `code` and `full_file_content`.
+
+It identifies the selected element through its name and type.
+
+The helper supports separate target code and full-file context, but the current endpoint does not extract a separate target snippet.
+
+An improvement would be to extract the selected function using AST line numbers and include only relevant supporting context.
+
+##### Q141. What instructions are included in your Gemini prompt?
+
+The actual edge-case prompt instructs Gemini to:
+
+1. Act as an experienced QA engineer.
+2. Generate three to five critical edge cases.
+3. Avoid redefining existing classes.
+4. Avoid unnecessary imports.
+5. Produce meaningful assertions.
+6. Use valid constructor arguments.
+7. Parameterize similar tests.
+8. Use `pytest.raises()` for exceptions.
+9. Use descriptive test names.
+10. Test application behaviour.
+11. Return raw JSON.
+
+##### Q142. Why do you provide full source-code context?
+
+A function may depend on:
+
+- Imported classes
+- Custom exceptions
+- Constants
+- Helper functions
+- Dataclasses
+- Constructor arguments
+
+Providing relevant context helps Gemini understand these dependencies and reduces unsupported assumptions.
+
+The disadvantage is increased token usage and potential exposure of unrelated source code.
+
+##### Q143. How does your backend process Gemini-generated code?
+
+The project uses the following helper functions:
+
+| Function | Responsibility |
+|---|---|
+| `_extract_imports_from_source()` | Finds top-level imports |
+| `_extract_defined_names_from_source()` | Finds defined functions and classes |
+| `_clean_generated_code()` | Removes certain duplicate class definitions and adds missing source imports |
+| `suggest_edge_cases()` | Coordinates prompting, API calls and response processing |
+
+##### Q144. Why is redefining a source class inside generated tests a problem?
+
+Suppose the original application contains a class called `Product`.
+
+If Gemini creates another `Product` class inside the test file, the test may execute against this generated substitute.
+
+The original production class could contain defects while the test still passes.
+
+The project's cleanup function attempts to remove these duplicate class definitions.
+
+##### Q145. What happens if Gemini returns Markdown code blocks around JSON?
+
+The backend checks for wrappers such as:
+
+````text
+```json
+{"suggestions": []}
+```
+````
+
+It removes recognized opening and closing Markdown fences, trims whitespace and then calls `json.loads()`.
+
+##### Q146. What happens if Gemini returns invalid JSON?
+
+Python raises `json.JSONDecodeError`.
+
+The project catches the error and returns information indicating that the AI response could not be parsed.
+
+It may also include the raw response for debugging.
+
+A production improvement would be to validate the response against a Pydantic schema and provide a controlled retry mechanism.
+
+##### Q147. What is an API rate limit?
+
+A rate limit restricts how many requests or tokens an application can use within a particular period.
+
+Common limits include:
+
+- Requests per minute
+- Tokens per minute
+- Requests per day
+- Concurrent requests
+
+Exceeding a limit can result in an HTTP 429 response.
+
+##### Q148. How does your project handle Gemini model failures?
+
+The edge-case generation function attempts the configured primary model.
+
+It supports a single fallback attempt for provider exceptions such as:
+
+- `NotFound`
+- `ResourceExhausted`
+- `TooManyRequests`
+
+The fallback is skipped when it is empty or equivalent to the primary model.
+
+##### Q149. Does the application retry every Gemini API failure?
+
+No.
+
+For example, permission errors are returned without retrying.
+
+The structured fallback logic is implemented specifically in `suggest_edge_cases()`.
+
+The Playwright-generation endpoint and standalone scanner have separate error-handling logic and do not implement the same fallback mechanism.
+
+##### Q150. What is exponential backoff?
+
+Exponential backoff increases the waiting period between retry attempts.
+
+For example:
+
+| Retry | Waiting time |
+|---|---:|
+| 1 | 1 second |
+| 2 | 2 seconds |
+| 3 | 4 seconds |
+| 4 | 8 seconds |
+
+A simple formula is:
+
+\[
+Delay=BaseDelay\times2^n
+\]
+
+Random jitter can be added to avoid many clients retrying simultaneously.
+
+This would be a future improvement to TestForge AI's API handling.
+
+##### Q151. What happens if the Gemini API key is missing?
+
+For the AI recommendation feature, the backend returns an error indicating that the Gemini API key is unavailable.
+
+The rule-based AST parser and pytest generation can still operate independently.
+
+The standalone scanner can also calculate its risk scores without Gemini suggestions.
+
+##### Q152. How did you test the Gemini integration without calling the real API?
+
+The project uses:
+
+- `unittest.mock.Mock`
+- pytest's `monkeypatch` fixture
+- Mocked API responses
+- Mocked provider exceptions
+- Environment-variable overrides
+
+The tests replace Gemini's model constructor and return controlled responses.
+
+##### Q153. Which Gemini integration test cases exist in your project?
+
+The supplied `backend/tests/test_gemini.py` covers:
+
+- Default model selection
+- Custom model selection
+- Unavailable model fallback
+- Quota-related fallback
+- Custom fallback model
+- Disabled fallback
+- Duplicate fallback prevention
+- Permission errors
+- Fallback failure
+- Missing API key
+
+**Verification:** All 10 tests passed during local execution using the supplied source and mocked Gemini responses.
+
+##### Q154. How would you validate an AI-generated test before accepting it?
+
+I would use multiple validation stages:
+
+1. Validate the JSON structure.
+2. Parse and compile the generated Python code.
+3. Check imports and referenced functions.
+4. Check whether assertions verify expected behaviour.
+5. Identify duplicate tests.
+6. Execute the test in an isolated environment.
+7. Inspect failures and coverage.
+8. Verify that deliberately introduced defects are detected.
+9. Allow human review.
+
+The current project implements some of these stages, with stronger validation remaining an improvement.
+
+---
+
+### 9. Natural-Language Test Generation and Playwright
+
+##### Q155. What is natural-language test generation?
+
+Natural-language test generation converts human-readable testing requirements into executable test code.
+
+For example:
+
+```text
+Open the login page.
+Enter a valid email.
+Enter a valid password.
+Click the login button.
+Verify the dashboard is displayed.
+```
+
+Gemini can convert these steps into a Playwright automation script.
+
+##### Q156. What information does TestForge AI store for a manual test case?
+
+The `TestCase` model contains:
+
+- Title
+- Description
+- Testing steps
+- Expected result
+- Test data
+- Project ID
+- Creation timestamp
+
+##### Q157. How does your project convert a manual test case into a Playwright script?
+
+The `generate_automation_script()` endpoint performs the following operations:
+
+1. Verifies project ownership.
+2. Retrieves the required manual test case.
+3. Retrieves project-level test-data variables.
+4. Constructs a Gemini prompt.
+5. Supplies the expected result and testing steps.
+6. Requests Python Playwright code.
+7. Removes Markdown wrappers.
+8. Returns the generated script.
+
+##### Q158. Does your project support importing manual test cases?
+
+Yes. The project supports CSV import and export.
+
+Required CSV columns include:
+
+- `title`
+- `steps`
+- `expected_result`
+
+Additional supported fields include `description` and `test_data`.
+
+The import implementation uses test titles to identify existing cases and update their information.
+
+##### Q159. What is Playwright?
+
+Playwright is a browser automation framework used to automate and test web applications.
+
+It supports browser engines including:
+
+- Chromium
+- Firefox
+- WebKit
+
+It can simulate user actions such as clicking buttons, filling forms, navigating pages and verifying displayed content.
+
+##### Q160. Why did you choose Playwright?
+
+- Supports modern web applications.
+- Provides automatic waiting for action readiness.
+- Supports multiple browser engines.
+- Provides reusable locators.
+- Supports isolated browser contexts.
+- Integrates with Python and pytest.
+- Supports synchronous and asynchronous APIs.
+
+##### Q161. What is the difference between pytest and Playwright?
+
+| pytest | Playwright |
+|---|---|
+| General Python testing framework | Browser automation framework |
+| Executes Python test functions | Controls web browsers |
+| Provides assertions and fixtures | Provides pages, locators and browser actions |
+| Useful for unit and integration tests | Useful for UI and end-to-end tests |
+| Can execute Playwright tests | Can operate inside pytest tests |
+
+##### Q162. Explain Browser, Browser Context, Page and Locator.
+
+| Component | Meaning |
+|---|---|
+| Browser | Running browser instance |
+| Browser Context | Isolated browser session |
+| Page | Browser tab |
+| Locator | Reference used to find an element |
+
+```mermaid
+flowchart TD
+    A["Browser"] --> B["Context — User A"]
+    A --> C["Context — User B"]
+    B --> D["Login page"]
+    B --> E["Dashboard page"]
+    C --> F["Login page"]
+    D --> G["Email locator"]
+    D --> H["Password locator"]
+    D --> I["Login button locator"]
+```
+
+Each browser context can maintain separate cookies and storage.
+
+##### Q163. What is a locator?
+
+A locator identifies elements on a web page.
+
+Examples:
+
+```python
+page.get_by_role("button", name="Login")
+```
+
+```python
+page.get_by_label("Email")
+```
+
+```python
+page.get_by_text("Dashboard")
+```
+
+```python
+page.locator("#username")
+```
+
+Role, label and stable test-ID locators are often easier to maintain than long DOM-dependent selectors.
+
+##### Q164. Explain important Playwright functions.
+
+| Function | Purpose |
+|---|---|
+| `launch()` | Starts a browser |
+| `new_context()` | Creates a browser session |
+| `new_page()` | Creates a page |
+| `goto()` | Opens a URL |
+| `fill()` | Enters text |
+| `click()` | Clicks an element |
+| `check()` | Checks a checkbox |
+| `select_option()` | Selects a dropdown option |
+| `screenshot()` | Captures a screenshot |
+| `expect()` | Creates an assertion |
+| `close()` | Closes a browser or context |
+
+##### Q165. Write a simple Playwright automation program.
+
+**Problem:** Enter a user's name, click a button and verify the displayed greeting.
+
+**Approach:** Create a self-contained HTML page and automate it through Playwright.
+
+```python
+import os
+from playwright.sync_api import sync_playwright, expect
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(
+        executable_path=os.getenv("CHROMIUM_PATH")
+    )
+
+    context = browser.new_context()
+    page = context.new_page()
+
+    page.set_content("""
+        <label>Name <input id="name"></label>
+
+        <button onclick="
+            document.querySelector('output').textContent =
+            'Hello ' + document.querySelector('input').value">
+            Greet
+        </button>
+
+        <output></output>
+    """)
+
+    page.get_by_label("Name").fill("Chirag")
+    page.get_by_role("button", name="Greet").click()
+
+    result = page.locator("output")
+
+    expect(result).to_have_text("Hello Chirag")
+
+    print(result.inner_text())
+
+    context.close()
+    browser.close()
+```
+
+**Verified output**
+
+```text
+Hello Chirag
+```
+
+This example was executed successfully with a locally available Chromium binary.
+
+##### Q166. What is auto-waiting in Playwright?
+
+Playwright automatically waits for required action conditions before performing operations.
+
+For a click, these can include whether the element is:
+
+- Visible
+- Stable
+- Enabled
+- Able to receive events
+
+This reduces the need for manually added fixed delays.
+
+##### Q167. What is a flaky test?
+
+A flaky test sometimes passes and sometimes fails without a relevant change to the application.
+
+Common causes include:
+
+- Incorrect waiting logic
+- Network delays
+- Shared test data
+- Unstable selectors
+- Dependencies between tests
+- Animation timing
+
+Using isolated contexts, reliable locators and condition-based assertions helps reduce flaky tests.
+
+##### Q168. What is externalized test data?
+
+Externalized test data separates input values from test logic.
+
+For example:
+
+```python
+import os
+
+base_url = os.getenv(
+    "BASE_URL",
+    "http://localhost:3000"
+)
+```
+
+The same automation script can then be configured for different environments.
+
+TestForge AI stores project-level key-value pairs in its `TestData` model and includes them in script-generation context.
+
+##### Q169. Does your backend automatically execute the generated Playwright scripts?
+
+The supplied Playwright-generation endpoint returns Python script text.
+
+The verified backend execution pipeline is a general pytest subprocess runner. A dedicated browser execution service, browser installation workflow and Playwright-specific result pipeline are absent from the supplied backend.
+
+The accurate claim is that TestForge AI generates Playwright automation scripts from manual test cases.
+
+##### Q170. What is a major limitation of AI-generated Playwright scripts?
+
+Gemini may receive a description of the application without access to its actual DOM.
+
+As a result, it may generate:
+
+- Incorrect element selectors
+- Nonexistent button names
+- Invalid navigation paths
+- Incorrect assumptions about page behaviour
+
+An improvement would be to provide verified DOM information, accessibility labels or existing locator definitions as context.
+
+---
+
+### 10. Test Execution and Code Coverage
+
+##### Q171. How does TestForge AI execute test cases?
+
+The main function is `execute_tests()` in `executor.py`.
+
+It performs the following operations:
+
+1. Creates a unique temporary execution directory.
+2. Writes uploaded Python files.
+3. Writes saved test files.
+4. Starts pytest using a subprocess.
+5. Collects execution output.
+6. Parses the JUnit XML report.
+7. Parses coverage JSON.
+8. Returns structured results.
+9. Removes the temporary directory.
+
+##### Q172. What is a subprocess?
+
+A subprocess is a separate operating-system process started by another program.
+
+Python provides the `subprocess` module for executing external commands and collecting their results.
+
+TestForge AI uses a subprocess to run pytest separately from the FastAPI application's normal execution flow.
+
+##### Q173. Which pytest command does your executor use?
+
+The equivalent command is:
+
+```bash
+python -m pytest --junitxml=report.xml --cov=. --cov-report=json -v
+```
+
+| Argument | Purpose |
+|---|---|
+| `-m pytest` | Executes pytest using Python |
+| `--junitxml=report.xml` | Generates XML test results |
+| `--cov=.` | Measures coverage for the execution directory |
+| `--cov-report=json` | Generates JSON coverage |
+| `-v` | Displays detailed test information |
+
+##### Q174. Why does your executor create a unique temporary directory?
+
+It uses a UUID to create a separate working directory for each execution.
+
+Advantages include:
+
+- Reduced filename conflicts.
+- Separation of execution files.
+- Easier report collection.
+- Easier cleanup after execution.
+
+A unique directory provides file organization. Stronger operating-system isolation is required for untrusted code.
+
+##### Q175. Why is a timeout used during test execution?
+
+The executor uses:
+
+```python
+timeout=30
+```
+
+This limits how long the backend waits for the pytest subprocess.
+
+It helps handle situations such as:
+
+- Infinite loops
+- Hanging tests
+- Long-running calculations
+- Unresponsive operations
+
+##### Q176. What is the purpose of `capture_output=True` and `text=True`?
+
+| Parameter | Purpose |
+|---|---|
+| `capture_output=True` | Captures standard output and error |
+| `text=True` | Returns captured output as text |
+| `cwd=run_dir` | Sets the working directory |
+| `timeout=30` | Limits execution duration |
+
+##### Q177. What is JUnit XML?
+
+JUnit XML is a structured format used to represent automated test results.
+
+It can contain:
+
+- Test names
+- Execution duration
+- Passed tests
+- Failed tests
+- Errors
+- Skipped tests
+- Failure messages
+
+The project's `parse_junit_xml()` function converts this information into Python dictionaries.
+
+##### Q178. What is the difference between a failed test and a test error?
+
+| Failed test | Test error |
+|---|---|
+| An assertion fails | Execution or test setup encounters an error |
+| Actual result differs from expected result | Test may be unable to complete normally |
+| Example — Expected 5, received 4 | Example — Fixture setup fails |
+
+The project preserves individual case statuses and combines errors with failures in its overall failed count.
+
+##### Q179. What is code coverage?
+
+Code coverage measures how much source code is executed during testing.
+
+\[
+Coverage=
+\frac{Executed\ Statements}{Total\ Executable\ Statements}
+\times100
+\]
+
+##### Q180. Calculate code coverage if 160 out of 200 executable statements are covered.
+
+\[
+Coverage=\frac{160}{200}\times100
+\]
+
+\[
+=80\%
+\]
+
+**Answer:** 80% coverage.
+
+The remaining 20% of executable statements were not covered.
+
+##### Q181. What are the different types of code coverage?
+
+| Coverage type | Measures |
+|---|---|
+| Statement coverage | Executed statements |
+| Line coverage | Executed executable lines |
+| Branch coverage | Decision outcomes |
+| Function coverage | Functions executed |
+| Condition coverage | Individual Boolean conditions |
+| Path coverage | Different execution paths |
+
+The supplied project uses pytest-cov's ordinary execution coverage. Its command does not explicitly enable branch coverage.
+
+##### Q182. What is the difference between statement coverage and branch coverage?
+
+Consider:
+
+```python
+def check(x):
+    if x > 0:
+        print("Positive")
+
+    return x
+```
+
+Calling:
+
+```python
+check(5)
+```
+
+executes every executable statement in the function.
+
+However, the false outcome of `x > 0` remains untested.
+
+Therefore, full statement coverage does not necessarily mean full branch coverage.
+
+##### Q183. Does 100% coverage mean the software is bug-free?
+
+No.
+
+A test can execute every line while verifying incorrect or incomplete behaviour.
+
+In the verified TestForge AI example, both addition and an incorrect subtraction implementation achieved 100% coverage with the default generated assertion.
+
+Test effectiveness depends on meaningful assertions, representative inputs and defect detection.
+
+##### Q184. What is the difference between test pass rate and code coverage?
+
+| Test pass rate | Code coverage |
+|---|---|
+| Measures successful tests | Measures executed code |
+| Based on test results | Based on source execution |
+| Indicates whether checks succeeded | Indicates the amount of source exercised |
+
+A project can have a 100% pass rate and only 20% code coverage.
+
+##### Q185. How does your frontend calculate the test pass rate?
+
+The supplied report page calculates:
+
+\[
+Pass\ Rate=
+\frac{Passed}{Passed+Failed}\times100
+\]
+
+Suppose:
+
+- Passed = 18
+- Failed = 2
+
+\[
+Pass\ Rate=\frac{18}{20}\times100=90\%
+\]
+
+Skipped cases are excluded from this denominator.
+
+##### Q186. What information is stored after test execution?
+
+The `TestRun` model stores:
+
+- Project ID
+- Execution status
+- Passed count
+- Failed count
+- Coverage percentage
+- Standard output and error logs
+- Detailed coverage report
+- Creation timestamp
+
+The backend combines coverage information and individual test results into a JSON-formatted report.
+
+##### Q187. What is a limitation of your current coverage calculation?
+
+The runner uses:
+
+```bash
+--cov=.
+```
+
+This can include generated test files in overall coverage.
+
+The parsing function removes files beginning with `test_` from the displayed file breakdown, but the overall percentage is taken directly from the original report totals.
+
+An improvement would be to explicitly measure only the application source files.
+
+##### Q188. What happens when pytest collects zero tests?
+
+The supplied executor determines success mainly from parsed failure counts and report errors.
+
+I verified a case where an empty test file produced:
+
+```text
+Status: passed
+Passed tests: 0
+Failed tests: 0
+Coverage: 0%
+```
+
+This is an implementation issue.
+
+pytest uses exit code 5 for no collected tests. The executor should inspect the process return code and the number of collected tests before reporting success.[1]
+
+---
+
+### 11. Pull-Request Risk Analysis
+
+##### Q189. What is a pull request?
+
+A pull request is a request to review and merge code changes from one branch into another.
+
+It allows developers to:
+
+- Review modifications.
+- Discuss implementation.
+- Execute automated tests.
+- Check code quality.
+- Identify potential defects before merging.
+
+##### Q190. What is pull-request risk analysis?
+
+Pull-request risk analysis estimates which code changes deserve additional review and testing.
+
+TestForge AI considers:
+
+- Number of changed lines
+- Cyclomatic complexity
+- Modification frequency
+- Changed-code coverage gap
+
+##### Q191. Which file implements the pull-request scanner?
+
+The standalone scanner is implemented in:
+
+```text
+scripts/testforge_scanner.py
+```
+
+Its important functions are:
+
+| Function | Responsibility |
+|---|---|
+| `get_git_changed_lines()` | Identifies changed Python lines |
+| `calculate_cyclomatic_complexity()` | Estimates code complexity |
+| `get_modification_frequency()` | Counts historical commits |
+| `get_function_line_ranges()` | Identifies function boundaries |
+| `parse_coverage_report()` | Reads coverage JSON |
+| `find_coverage_entry()` | Matches file paths |
+| `analyze_risk()` | Calculates risk score |
+| `generate_gemini_suggestions()` | Generates coverage-gap suggestions |
+| `generate_report()` | Creates the quality report |
+| `publish_github_comment()` | Publishes or updates a PR comment |
+
+##### Q192. How does your scanner identify modified lines?
+
+It uses Git diff with zero context lines.
+
+```bash
+git diff -U0 origin/main
+```
+
+It can fall back to comparisons against `HEAD`, an unstaged diff or Git status information.
+
+It processes changed Python files and extracts new-side line ranges from diff headers.
+
+##### Q193. Explain a Git diff hunk header.
+
+Consider:
+
+```text
+@@ -10,2 +10,4 @@
+```
+
+| Component | Meaning |
+|---|---|
+| `-10,2` | Old version starts at line 10 and contains 2 lines |
+| `+10,4` | New version starts at line 10 and contains 4 lines |
+
+The scanner records the new-side lines:
+
+```text
+10, 11, 12, 13
+```
+
+These line numbers are then compared with the coverage report.
+
+##### Q194. What is cyclomatic complexity?
+
+Cyclomatic complexity measures the number of linearly independent paths through a program's control-flow graph.
+
+Higher complexity generally indicates that more independent execution paths require testing.
+
+The standard graph formula is:
+
+\[
+M=E-N+2P
+\]
+
+Where:
+
+- \(E\) is the number of edges.
+- \(N\) is the number of nodes.
+- \(P\) is the number of connected components.
+
+For a simple connected function, it is often calculated as:
+
+\[
+M=1+\text{Decision Points}
+\]
+
+##### Q195. Calculate cyclomatic complexity for the following function.
+
+```python
+def check(x):
+    if x > 0:
+        return "Positive"
+    elif x < 0:
+        return "Negative"
+    else:
+        return "Zero"
+```
+
+Decision points:
+
+- `if` = 1
+- `elif` = 1
+
+\[
+M=1+2=3
+\]
+
+**Answer:** Cyclomatic complexity is 3.
+
+The three important test cases are positive, negative and zero inputs.
+
+##### Q196. How is cyclomatic complexity calculated in your actual project?
+
+The project implements an approximate file-level complexity calculation.
+
+It starts with:
+
+```python
+complexity = 1
+```
+
+It increments the value for AST nodes including:
+
+- `ast.If`
+- `ast.For`
+- `ast.While`
+- `ast.Try`
+- `ast.With`
+- `ast.ExceptHandler`
+
+For Boolean operations, it adds:
+
+```python
+len(node.values) - 1
+```
+
+The implementation is a custom approximation and differs from some standard complexity-analysis tools.
+
+##### Q197. Calculate complexity using your project's logic.
+
+```python
+def validate(a, b):
+    if a > 0 and b > 0:
+        return True
+    return False
+```
+
+Calculation:
+
+- Initial complexity = 1
+- `if` statement = 1
+- Boolean `and` = 1
+
+\[
+M=1+1+1=3
+\]
+
+**Answer:** 3.
+
+##### Q198. What is modification frequency?
+
+Modification frequency measures how frequently a source file has been changed.
+
+The project uses:
+
+```bash
+git log --follow --oneline -- filename.py
+```
+
+It counts the returned commits.
+
+Frequently modified code may require additional attention because of changing requirements, repeated fixes or ongoing development.
+
+##### Q199. What is changed-code coverage?
+
+Changed-code coverage measures how much of the newly added or modified executable code has been executed by tests.
+
+\[
+Changed\ Coverage=
+\frac{Covered\ Changed\ Executable\ Lines}
+{Total\ Changed\ Executable\ Lines}
+\times100
+\]
+
+It focuses on the impact of the current modification.
+
+##### Q200. What is the difference between overall coverage and changed-code coverage?
+
+| Overall coverage | Changed-code coverage |
+|---|---|
+| Evaluates the measured project source | Evaluates modified executable lines |
+| Includes existing code | Focuses on current changes |
+| Represents broad test execution | Helps review a specific change |
+
+A project could have 95% overall coverage while newly added functionality has only 30% coverage.
+
+##### Q201. How does TestForge AI calculate changed-code coverage internally?
+
+It uses Python set operations.
+
+Suppose:
+
+```python
+changed = {1, 2, 3, 4, 5, 6}
+executed = {1, 2, 3}
+missing = {4, 5}
+```
+
+**Step 1. Find executable lines**
+
+```python
+executable = executed | missing
+```
+
+Result:
+
+```python
+{1, 2, 3, 4, 5}
+```
+
+**Step 2. Find changed executable lines**
+
+```python
+changed_executable = changed & executable
+```
+
+Result:
+
+```python
+{1, 2, 3, 4, 5}
+```
+
+**Step 3. Find covered changed lines**
+
+```python
+covered = changed_executable & executed
+```
+
+Result:
+
+```python
+{1, 2, 3}
+```
+
+**Step 4. Calculate coverage**
+
+\[
+\frac35\times100=60\%
+\]
+
+Line 6 is excluded because it does not appear in the executable-line information.
+
+##### Q202. What is a coverage gap?
+
+A coverage gap is the percentage of relevant executable code that remains uncovered.
+
+\[
+Coverage\ Gap=100-Changed\ Coverage
+\]
+
+If changed-code coverage is 60%:
+
+\[
+Coverage\ Gap=100-60=40\%
+\]
+
+##### Q203. What happens when the scanner cannot find a file in the coverage report?
+
+The current implementation assigns:
+
+- Changed-code coverage = 0%
+- Coverage gap = 100%
+
+It treats the changed lines as missing coverage.
+
+When a matching coverage entry exists but there are no changed executable statements, it assigns 100% changed-code coverage.
+
+##### Q204. What is the actual risk-scoring formula used in TestForge AI?
+
+This is one of the most important project-defence questions.
+
+The `analyze_risk()` function uses four weighted factors.
+
+| Factor | Weight |
+|---|---:|
+| Coverage gap | 40% |
+| Cyclomatic complexity | 30% |
+| Changed lines | 20% |
+| Modification frequency | 10% |
+
+First, the input factors are normalized.
+
+\[
+C=\min(100,Complexity\times3)
+\]
+
+\[
+L=\min(100,ChangedLines\times2)
+\]
+
+\[
+F=\min(100,ModificationFrequency\times5)
+\]
+
+\[
+G=100-ChangedCoverage
+\]
+
+The final score is:
+
+\[
+\boxed{Risk=0.4G+0.3C+0.2L+0.1F}
+\]
+
+The result is capped at 100 and rounded to two decimal places.
+
+##### Q205. Why are the risk factors normalized?
+
+The factors have different units and ranges.
+
+For example:
+
+- Complexity may be 10.
+- Changed lines may be 500.
+- Coverage may be 80%.
+- Modification frequency may be 15.
+
+Normalization converts the factors into comparable ranges and prevents unlimited growth of one factor from dominating the calculation.
+
+##### Q206. Why did you give 40% weight to coverage gap?
+
+The reasoning is that untested modified code deserves significant review attention.
+
+Complexity receives the second-highest weight because complicated code introduces more execution paths.
+
+Changed lines reflect the size of the modification, while modification frequency provides historical context.
+
+These weights are manually selected engineering heuristics. They have not been statistically learned or experimentally established as optimal.
+
+##### Q207. Calculate the risk score for the following file.
+
+Given:
+
+- Changed lines = 20
+- Complexity = 10
+- Modification frequency = 4
+- Changed-code coverage = 60%
+
+**Step 1. Calculate coverage gap**
+
+\[
+G=100-60=40
+\]
+
+**Step 2. Normalize complexity**
+
+\[
+C=\min(100,10\times3)=30
+\]
+
+**Step 3. Normalize changed lines**
+
+\[
+L=\min(100,20\times2)=40
+\]
+
+**Step 4. Normalize modification frequency**
+
+\[
+F=\min(100,4\times5)=20
+\]
+
+**Step 5. Calculate final risk**
+
+\[
+Risk=0.4(40)+0.3(30)+0.2(40)+0.1(20)
+\]
+
+\[
+=16+9+8+2
+\]
+
+\[
+\boxed{Risk=35}
+\]
+
+**Verified answer:** 35/100 — MEDIUM risk.
+
+##### Q208. What are the actual risk classification thresholds?
+
+| Risk score | Risk level |
+|---|---|
+| Below 30 | LOW |
+| 30 to below 70 | MEDIUM |
+| 70 and above | HIGH |
+
+The boundary values 30 and 70 belong to MEDIUM and HIGH respectively.
+
+##### Q209. Write the complete Python program for your risk-scoring logic.
+
+```python
+def risk(lines, complexity, commits, coverage):
+    gap = 100 - coverage
+
+    score = (
+        0.4 * gap
+        + 0.3 * min(100, 3 * complexity)
+        + 0.2 * min(100, 2 * lines)
+        + 0.1 * min(100, 5 * commits)
+    )
+
+    score = round(min(100, score), 2)
+
+    if score >= 70:
+        level = "HIGH"
+    elif score >= 30:
+        level = "MEDIUM"
+    else:
+        level = "LOW"
+
+    return score, level
+
+
+print(risk(20, 10, 4, 60))
+print(risk(20, 10, 4, 80))
+```
+
+**Verified output**
+
+```text
+(35.0, 'MEDIUM')
+(27.0, 'LOW')
+```
+
+Improving coverage from 60% to 80% reduces the risk score by 8 points.
+
+**Time complexity:** O(1).
+
+**Space complexity:** O(1).
+
+##### Q210. How does your project calculate the overall pull-request impact score?
+
+It calculates the arithmetic mean of individual changed Python file risk scores.
+
+\[
+ImpactScore=
+\frac{\sum FileRiskScores}{NumberOfFiles}
+\]
+
+Suppose three files have risk scores of 20, 50 and 80.
+
+\[
+ImpactScore=\frac{20+50+80}{3}
+\]
+
+\[
+=\frac{150}{3}=50
+\]
+
+**Answer:** 50/100 — MEDIUM impact.
+
+One limitation is that averaging can hide a single extremely risky file among several low-risk files.
+
+##### Q211. What is the coverage threshold used in your scanner?
+
+The configured threshold is **80% changed-code coverage for each analyzed file**.
+
+If any file falls below the threshold, the coverage-gap report is marked as failed.
+
+| Changed coverage | Coverage status |
+|---|---|
+| 79% | Failed |
+| 80% | Passed |
+| 85% | Passed |
+| 100% | Passed |
+
+Overall project coverage below 80% separately produces a warning.
+
+##### Q212. Does a failed coverage report automatically block a pull request?
+
+The current scanner generates a Markdown recommendation indicating that the merge should be blocked.
+
+However, the supplied scanner does not explicitly exit with a failing status when the coverage-gap check fails.
+
+Actual enforcement would require:
+
+- A nonzero scanner exit code when the policy fails.
+- A required GitHub status check.
+- Appropriate repository branch protection or ruleset configuration.
+
+##### Q213. Can a file have LOW risk and still fail the coverage requirement?
+
+Yes.
+
+Risk classification and the coverage threshold are separate calculations.
+
+For example:
+
+- Changed lines = 1
+- Complexity = 1
+- Modification frequency = 1
+- Coverage = 75%
+
+\[
+Risk=0.4(25)+0.3(3)+0.2(2)+0.1(5)
+\]
+
+\[
+=10+0.9+0.4+0.5=11.8
+\]
+
+**Risk level:** LOW.
+
+**Coverage status:** FAILED because 75% is below 80%.
+
+##### Q214. How does your scanner identify functions with missing coverage?
+
+1. Extract function starting and ending line numbers using AST.
+2. Identify missing executable lines from coverage JSON.
+3. Find the intersection with changed lines.
+4. Compare each uncovered line with function boundaries.
+5. Group the missing lines by function name.
+
+Lines outside identified function ranges are grouped under module-level code.
+
+##### Q215. How is Gemini used in pull-request risk analysis?
+
+The scanner retrieves functions containing uncovered changed lines.
+
+It provides Gemini with:
+
+- Filename
+- Function name
+- Function source code
+- Missing line numbers
+
+Gemini is asked to suggest two to three relevant edge cases.
+
+The current scanner limits the bundled request to five functions.
+
+Gemini generates suggestions independently of the mathematical risk calculation.
+
+##### Q216. Is your risk-scoring algorithm a Machine Learning model?
+
+No.
+
+It is a deterministic weighted heuristic algorithm.
+
+| Current risk scoring | Trained ML model |
+|---|---|
+| Manually selected weights | Learns weights or decision rules |
+| Requires no training dataset | Requires relevant historical data |
+| Fixed formula | Learned prediction function |
+| Easily explainable | Explainability depends on model |
+| Produces a risk indicator | Can predict defect likelihood after evaluation |
+
+The current score should not be described as an experimentally calibrated defect probability.
+
+---
+
+### 12. GitHub Actions and CI/CD
+
+##### Q217. What is CI/CD?
+
+**CI — Continuous Integration**
+
+Automatically builds and tests code whenever changes are integrated into a shared repository.
+
+**CD — Continuous Delivery or Continuous Deployment**
+
+Automates preparation or deployment of application changes.
+
+TestForge AI's supplied workflow implements continuous integration and automated quality reporting.
+
+##### Q218. What is GitHub Actions?
+
+GitHub Actions is an automation platform integrated with GitHub.
+
+It allows workflows to run when events occur, such as:
+
+- Code pushes
+- Pull requests
+- Scheduled events
+- Manual triggers
+
+Workflows are commonly written in YAML files under `.github/workflows/`.
+
+##### Q219. What is the difference between Workflow, Job, Step and Runner?
+
+| Component | Meaning |
+|---|---|
+| Workflow | Complete automation process |
+| Event | Trigger that starts the workflow |
+| Job | Group of related execution steps |
+| Step | Individual command or action |
+| Runner | Machine executing the job |
+| Artifact | File produced and retained by the workflow |
+| Secret | Protected configuration value |
+
+##### Q220. Explain your actual GitHub Actions workflow.
+
+The file is:
+
+```text
+.github/workflows/testforge_ci.yml
+```
+
+It runs on pushes to `main` and pull requests targeting `main`.
+
+```mermaid
+flowchart TD
+    A["Push or pull request to main"] --> B["Checkout source and Git history"]
+    B --> C["Set up Python 3.10"]
+    C --> D["Install backend dependencies"]
+    D --> E["Run pytest and generate coverage"]
+    E --> F["Execute standalone scanner"]
+    F --> G["Calculate coverage gaps and risk"]
+    G --> H["Generate Markdown report"]
+    H --> I["Publish PR comment when available"]
+    H --> J["Upload report artifacts"]
+```
+
+##### Q221. Why do you use `fetch-depth: 0`?
+
+The checkout configuration retrieves the complete available Git history.
+
+The scanner requires repository history for:
+
+- Comparing changes with the target branch.
+- Identifying modified lines.
+- Counting file modification frequency.
+- Following historical filename changes.
+
+A shallow checkout may produce incomplete historical information.
+
+##### Q222. What is the exact pytest command used in your CI workflow?
+
+```bash
+pytest backend/app \
+  --cov=backend/app \
+  --cov-report=json:coverage.json \
+  --cov-report=term-missing
+```
+
+It generates coverage information for `backend/app`.
+
+An important limitation is that the command targets `backend/app` and excludes the separate `backend/tests/test_gemini.py` suite.
+
+During local verification, the equivalent application-directory test collection ran only one configuration test.
+
+The CI workflow should also collect the dedicated backend tests.
+
+##### Q223. How does the scanner run through GitHub Actions?
+
+The workflow executes:
+
+```bash
+python scripts/testforge_scanner.py \
+  --coverage coverage.json \
+  --diff origin/main \
+  --output testforge_report.md \
+  --publish
+```
+
+| Argument | Purpose |
+|---|---|
+| `--coverage` | Location of coverage data |
+| `--diff` | Branch used for comparison |
+| `--output` | Generated Markdown report location |
+| `--publish` | Enables GitHub comment publishing |
+
+##### Q224. How does your project publish pull-request comments?
+
+The scanner obtains:
+
+- GitHub token
+- Repository identifier
+- Pull-request number
+- Generated Markdown report
+
+It uses the GitHub REST API to check for an existing TestForge report comment.
+
+If an existing matching comment is found, it attempts to update it. Otherwise, it creates a new comment.
+
+##### Q225. What information is included in the automated pull-request report?
+
+- Overall project coverage
+- Change impact score
+- Coverage-gap status
+- Changed filenames
+- Number of changed lines
+- Cyclomatic complexity
+- Changed-code coverage
+- Individual risk scores
+- Missing function coverage
+- Gemini-generated edge cases, when available
+- Merge recommendation
+
+##### Q226. What GitHub permissions are configured?
+
+The workflow declares:
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: write
+```
+
+These permissions support source checkout and pull-request commenting, subject to the repository and event's effective permissions.
+
+##### Q227. What are the limitations of your current CI workflow?
+
+- It does not collect the separate Gemini test suite.
+- It measures coverage only for a particular backend directory.
+- A failed pytest step can prevent subsequent report-generation steps.
+- The scanner does not enforce the coverage threshold through its exit status.
+- A comparison against `origin/main` can produce an empty diff after a push to `main`.
+- Gemini suggestions depend on provider configuration and availability.
+- No application deployment step is demonstrated.
+
+---
+
+### 13. Security, Error Handling and Project Limitations
+
+##### Q228. What is the biggest security concern in TestForge AI?
+
+Executing user-uploaded Python code is the most significant security concern.
+
+Uploaded source code and generated test files are executable programs. They could access resources available to their execution process or consume excessive system resources.
+
+The existing temporary-directory and timeout implementation provides limited execution safeguards.
+
+A production testing service handling untrusted code requires stronger isolation.
+
+##### Q229. Is your temporary execution directory a secure sandbox?
+
+A temporary directory separates files belonging to different runs.
+
+However, a subprocess can inherit the operating-system permissions, environment and resource access of its parent.
+
+Therefore, I would describe the existing implementation as a temporary working-directory-based runner with a timeout.
+
+A production-grade sandbox would require additional isolation and resource controls.
+
+##### Q230. How would you improve execution security?
+
+I would introduce:
+
+- Isolated disposable execution workers.
+- Restricted filesystem permissions.
+- Non-root execution.
+- CPU and memory limits.
+- Process-count limits.
+- Network restrictions.
+- Separate execution and application credentials.
+- Read-only base filesystems where appropriate.
+- Automatic cleanup after execution.
+- Strong isolation for untrusted workloads.
+
+These measures align with established container security guidance.[2]
+
+##### Q231. How would you improve source-file upload validation?
+
+- Restrict supported file extensions.
+- Validate file content and encoding.
+- Enforce maximum file sizes.
+- Restrict filenames and paths.
+- Reject unsafe directory references.
+- Limit the number of uploaded files.
+- Verify project ownership.
+- Store files in controlled locations.
+
+The current route performs ownership and UTF-8 validation, but additional upload restrictions would improve protection.[3]
+
+##### Q232. What is prompt injection in an AI application?
+
+Prompt injection occurs when untrusted input contains instructions that attempt to influence an AI model against the application's intended task.
+
+In TestForge AI, uploaded source-code comments or manual test descriptions could contain unrelated instructions.
+
+Mitigation includes:
+
+- Treating uploaded content as untrusted data.
+- Separating application instructions from source content.
+- Restricting available actions.
+- Validating generated output.
+- Requiring review before executing generated code.
+
+##### Q233. What are the privacy concerns when sending source code to Gemini?
+
+Source files may contain:
+
+- Proprietary business logic
+- Internal service URLs
+- Credentials
+- Personal information
+- Confidential implementation details
+
+Before sending source code externally, I would minimize the supplied context, remove sensitive information and follow the organization's data-handling requirements.
+
+The current recommendation endpoint sends the complete stored source file.
+
+##### Q234. What happens when multiple users simultaneously execute tests?
+
+Each execution receives a separate UUID-based directory.
+
+However, the current execution function waits synchronously for the subprocess to complete.
+
+Large numbers of simultaneous requests can consume backend workers, CPU and memory.
+
+A scalable design would introduce a task queue, dedicated execution workers, concurrency limits and asynchronous result retrieval.
+
+##### Q235. How would you improve the scalability of TestForge AI?
+
+| Current approach | Proposed improvement |
+|---|---|
+| Synchronous execution | Background job queue |
+| Local temporary directories | Disposable execution workers |
+| Local SQLite default | PostgreSQL for concurrent workloads |
+| Repeated AST parsing | Cache results using source hashes |
+| Full-file Gemini context | Retrieve relevant source segments |
+| Direct provider calls | Controlled retries and rate limiting |
+| Large requests handled directly | File-size and workload limits |
+| Immediate response requirement | Job status polling or notifications |
+
+##### Q236. What are the most important limitations of your project?
+
+1. Generated assertions can be weak.
+2. AST analysis cannot determine every runtime behaviour.
+3. Asynchronous test generation requires correction.
+4. Complex dependencies may produce incorrect fixtures.
+5. AI-generated code can contain hallucinations.
+6. Playwright selectors may require manual correction.
+7. The existing execution environment requires stronger isolation.
+8. Risk weights are manually defined.
+9. The coverage threshold is not fully enforced in CI.
+10. Empty test runs may be incorrectly marked as passed.
+11. Overall coverage may include generated test code.
+12. The project has no demonstrated custom defect-prediction model.
+
+##### Q237. What functionality was verified directly from the supplied project?
+
+The following checks were performed locally using the supplied project source.
+
+| Verification | Result |
+|---|---|
+| User registration | Passed |
+| User login | Passed |
+| Project creation | Passed |
+| Python source upload | Passed |
+| AST function extraction | Passed |
+| pytest template generation | Passed |
+| Edited test saving | Passed |
+| pytest execution | Passed |
+| Test-run history retrieval | Passed |
+| Gemini integration unit tests | 10 passed using mocks |
+| Risk-scoring calculations | Verified |
+| Standalone Playwright practice example | Passed |
+| Weak generated assertion | Reproduced limitation |
+| Asynchronous template generation | Reproduced syntax issue |
+| Empty test execution | Reproduced false-success issue |
+
+Live Gemini requests, deployed application behaviour and GitHub comment publication were not exercised during these checks.
+
+---
+
+### 14. Machine Learning Improvements for TestForge AI
+
+##### Q238. How would you introduce traditional Machine Learning into TestForge AI?
+
+I would develop a defect-prediction model using historical repository and pull-request information.
+
+The model would estimate whether a modification is likely to introduce a defect.
+
+Potential input features include:
+
+- Changed lines
+- Added lines
+- Deleted lines
+- Cyclomatic complexity
+- Coverage gap
+- Previous defects
+- Modification frequency
+- Number of changed files
+- Recent test failures
+
+##### Q239. What type of Machine Learning problem would defect prediction be?
+
+If the output is whether a code change introduces a defect, it is a **supervised binary classification problem**.
+
+Possible labels are:
+
+| Label | Meaning |
+|---|---|
+| 0 | No identified defect |
+| 1 | Defect associated with the change |
+
+If the objective is predicting the number of future defects, it becomes a regression problem.
+
+##### Q240. How would you prepare a defect-prediction dataset?
+
+Each historical change could become one dataset row.
+
+| Changed lines | Complexity | Coverage gap | Previous bugs | Commits | Defect |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 3 | 5 | 0 | 2 | 0 |
+| 100 | 25 | 70 | 4 | 18 | 1 |
+| 20 | 5 | 15 | 1 | 3 | 0 |
+| 150 | 40 | 80 | 6 | 25 | 1 |
+
+This is an illustrative dataset.
+
+Real labels would need to be established using historical bug reports, verified corrective changes and a consistent observation period.
+
+##### Q241. Which ML algorithms would you use?
+
+| Algorithm | Reason |
+|---|---|
+| Logistic Regression | Simple and interpretable baseline |
+| Decision Tree | Understandable decision rules |
+| Random Forest | Handles nonlinear relationships |
+| Gradient Boosting | Effective for many structured datasets |
+| XGBoost | Candidate for complex tabular relationships |
+
+I would begin with Logistic Regression and compare it against tree-based models.
+
+##### Q242. Why might Random Forest be suitable?
+
+- Handles nonlinear feature relationships.
+- Captures interactions between different risk factors.
+- Reduces individual decision-tree overfitting.
+- Requires relatively little feature scaling.
+- Supports feature-importance analysis.
+
+Its performance would need to be verified using historical data.
+
+##### Q243. What is data leakage in defect prediction?
+
+Data leakage occurs when training features contain information that would be unavailable when a real prediction is made.
+
+For example, predicting whether a pull request introduces a defect while using the number of bug-fix commits created after merging it.
+
+The model would receive future information and show misleading evaluation results.
+
+##### Q244. Why would you prefer a time-based train-test split?
+
+Software projects change over time.
+
+I would train using older changes and evaluate the model using newer changes.
+
+Example:
+
+| Dataset | Period |
+|---|---|
+| Training | January–September |
+| Validation | October |
+| Testing | November–December |
+
+This better represents how a deployed model would predict future changes.
+
+##### Q245. What is class imbalance in defect prediction?
+
+Suppose historical data contains:
+
+- 950 defect-free changes
+- 50 defective changes
+
+A model predicting every change as defect-free would achieve:
+
+\[
+Accuracy=\frac{950}{1000}\times100=95\%
+\]
+
+However, it would detect zero defective changes.
+
+Therefore, accuracy alone is insufficient.
+
+##### Q246. Which evaluation metrics would you use?
+
+| Metric | Importance |
+|---|---|
+| Precision | Measures how many flagged changes were actually defective |
+| Recall | Measures how many actual defective changes were detected |
+| F1-score | Balances precision and recall |
+| PR-AUC | Useful for imbalanced defect data |
+| ROC-AUC | Measures ranking ability across thresholds |
+| Confusion matrix | Shows correct and incorrect classifications |
+| Calibration | Measures whether predicted probabilities match observed frequencies |
+
+##### Q247. Which is more important in defect prediction, precision or recall?
+
+Recall is important when missing a serious defect is expensive.
+
+Precision is important because excessive false alarms waste developer time.
+
+I would select a threshold based on the cost of missed defects and the available review capacity.
+
+##### Q248. Calculate precision, recall and F1-score for a defect-prediction model.
+
+Given:
+
+- TP = 40
+- FP = 10
+- FN = 20
+- TN = 130
+
+**Precision**
+
+\[
+Precision=\frac{TP}{TP+FP}
+\]
+
+\[
+=\frac{40}{40+10}=0.80
+\]
+
+**Recall**
+
+\[
+Recall=\frac{TP}{TP+FN}
+\]
+
+\[
+=\frac{40}{40+20}=0.6667
+\]
+
+**F1-score**
+
+\[
+F1=\frac{2TP}{2TP+FP+FN}
+\]
+
+\[
+=\frac{80}{80+10+20}
+\]
+
+\[
+=\frac{80}{110}=0.7273
+\]
+
+| Metric | Answer |
+|---|---:|
+| Precision | 80% |
+| Recall | 66.67% |
+| F1-score | 72.73% |
+| Accuracy | 85% |
+
+##### Q249. How would you compare the ML model with your existing heuristic formula?
+
+I would:
+
+1. Collect historical pull requests with verified defect labels.
+2. Calculate the existing heuristic risk scores.
+3. Train ML models on historical training data.
+4. Evaluate both approaches on the same future test period.
+5. Compare precision, recall, F1-score and PR-AUC.
+6. Compare the number of defects detected within a fixed review budget.
+7. Retain the simpler approach if the ML model provides no meaningful improvement.
+
+##### Q250. How would embeddings improve TestForge AI?
+
+Embeddings could support:
+
+- Finding similar functions.
+- Retrieving relevant existing tests.
+- Detecting semantically duplicate test cases.
+- Searching manual test requirements.
+- Identifying related documentation.
+- Providing relevant cross-file context to Gemini.
+
+These capabilities could reduce unnecessary token usage and improve contextual relevance.
+
+##### Q251. How would you evaluate the quality of AI-generated test cases?
+
+I would measure several independent properties.
+
+| Metric | Meaning |
+|---|---|
+| Syntax validity | Percentage of generated tests containing valid Python |
+| Execution success rate | Percentage that execute in the intended environment |
+| Assertion quality | Whether meaningful behaviour is verified |
+| Coverage improvement | Additional source covered |
+| Mutation score | Ability to detect deliberately introduced defects |
+| Duplicate rate | Repetition of existing tests |
+| Hallucination rate | References to unsupported classes or methods |
+| Human acceptance rate | Suggestions accepted after review |
+| Generation latency | Time required to produce suggestions |
+| Cost per useful test | API cost relative to useful output |
+
+##### Q252. What is mutation testing?
+
+Mutation testing evaluates the effectiveness of test cases by introducing small intentional changes into source code.
+
+Original implementation:
+
+```python
+def add(a, b):
+    return a + b
+```
+
+Modified implementation:
+
+```python
+def add(a, b):
+    return a - b
+```
+
+If a test detects the change, the mutant is killed.
+
+If the test still passes, the mutant survives.
+
+\[
+Mutation\ Score=
+\frac{Killed\ Mutants}
+{Total\ NonEquivalent\ Mutants}
+\times100
+\]
+
+This technique would directly address the weak-assertion limitation identified in TestForge AI.
+
+---
+
+### 15. Resume-Based Technical Interview Defence
+
+Your TestForge AI résumé contains three major technical claims.
+
+#### Resume Bullet 1 — Developed a Python-based testing platform using AST analysis to identify source-code functions and generate editable PyTest test cases.
+
+##### Q253. Explain how you implemented AST-based test generation.
+
+I used Python's built-in `ast` module to parse uploaded source files without executing them.
+
+The parser extracts function names, parameters, type annotations, default values, class methods, return expressions and explicit exceptions.
+
+I then pass this structured information into a rule-based generator that constructs pytest imports, fixtures, input values, function calls and initial assertions.
+
+The generated code is returned as an editable template and can be saved before execution.
+
+##### Q254. Why did you combine AST and AI instead of using only AI?
+
+AST provides consistent structural information without requiring an external AI request.
+
+It can reliably identify syntax-level information such as function signatures and class definitions.
+
+Gemini is useful for suggesting additional scenarios involving business logic, unusual inputs and exception cases.
+
+Combining both approaches improves predictability and reduces dependence on AI for simple generation tasks.
+
+##### Q255. How do you determine the correct expected output of a function?
+
+This is a challenging part of automated test generation, often called the **test oracle problem**.
+
+For straightforward literal returns, my generator can construct an expected-value assertion.
+
+For complex business logic, identifying the correct output requires requirements, domain knowledge or independently verified expected results.
+
+The current generator uses initial heuristics and allows manual editing. Stronger specification-based generation would be an improvement.
+
+##### Q256. If you execute the original function to obtain the expected output, what problem can occur?
+
+The function itself may contain a defect.
+
+Using its existing output as the expected output can create a test that preserves incorrect behaviour.
+
+Such tests can help characterize existing behaviour, but their expected values need independent verification against requirements.
+
+##### Q257. What was challenging about generating tests for classes?
+
+Classes may require:
+
+- Constructor arguments
+- Other class instances
+- External dependencies
+- Default factories
+- Special initialization methods
+- Custom exceptions
+
+I addressed part of this problem using a project-wide class registry, type annotations and pytest fixtures to construct reusable objects.
+
+Complex dependencies still require developer review.
+
+---
+
+#### Resume Bullet 2 — Integrated the Gemini API for AI-assisted edge-case suggestions and natural-language test generation.
+
+##### Q258. Explain your Gemini integration in an interview.
+
+I integrated Gemini in the FastAPI backend.
+
+When a user requests edge-case suggestions, the backend retrieves the selected source file, verifies ownership and constructs a prompt containing the source code, target name and testing instructions.
+
+Gemini returns a structured response containing the suggestion title, explanation and pytest code.
+
+The backend parses the JSON, performs basic code cleanup and returns the suggestions.
+
+I also implemented a separate workflow that converts manual test descriptions into Python Playwright scripts.
+
+##### Q259. What is your contribution if Gemini generates the code?
+
+My contribution is the software engineering around the model.
+
+This includes:
+
+- Source-code parsing
+- Context preparation
+- Prompt construction
+- API integration
+- Response parsing
+- Code post-processing
+- Fallback handling
+- Test management
+- Test execution
+- Coverage reporting
+
+Gemini provides the generative capability, while the application manages the complete testing workflow.
+
+##### Q260. How do you ensure the AI does not generate incorrect test cases?
+
+I cannot guarantee that every AI-generated test is correct.
+
+The application reduces mistakes through source-code context, explicit prompting rules, structured responses and basic post-processing.
+
+Generated tests should then be reviewed and executed against verified requirements.
+
+I would further improve this using schema validation, compilation checks, mutation testing and isolated execution.
+
+##### Q261. What would happen if Gemini became unavailable?
+
+The AST-based analysis, initial pytest template generation, test saving, execution and mathematical risk scoring could continue functioning.
+
+AI-dependent features such as edge-case generation and natural-language automation generation would be unavailable until the provider or a configured fallback became accessible.
+
+##### Q262. Did you use AI tools while developing TestForge AI?
+
+**Interview answer:**
+
+Yes, I used AI assistance during development as a learning and productivity tool.
+
+The project helped me understand Python AST processing, FastAPI, automated testing, Gemini integration and coverage analysis.
+
+I distinguish between the code-generation assistance I used during development and the Gemini-powered functionality integrated into the application.
+
+I would explain the modules and decisions I understand directly and be transparent about areas where I relied on assistance.
+
+---
+
+#### Resume Bullet 3 — Automated code-quality and pull-request risk analysis through GitHub Actions.
+
+##### Q263. Explain your pull-request risk analysis in an interview.
+
+I developed a standalone Python scanner integrated with GitHub Actions.
+
+It identifies modified Python lines using Git diff, estimates cyclomatic complexity through AST traversal, reads historical modification frequency from Git and calculates changed-code coverage from pytest-cov reports.
+
+It combines these factors using a weighted scoring formula to classify files as LOW, MEDIUM or HIGH risk.
+
+The scanner then generates a Markdown report and can publish it as a pull-request comment.
+
+##### Q264. Why did you choose a weighted formula instead of training an ML model?
+
+I did not have a sufficiently large, reliable and labeled dataset of historical code changes and associated defects.
+
+A weighted formula provided a simple and explainable initial approach.
+
+It also enabled me to implement the risk-analysis workflow without making unsupported claims about prediction accuracy.
+
+With sufficient historical data, I would compare this baseline against supervised learning models.
+
+##### Q265. How accurate is your risk prediction?
+
+The current implementation has no verified predictive accuracy measurement.
+
+The score is a review-prioritization indicator calculated from predefined factors.
+
+To measure predictive performance, I would require historical defect labels and evaluate how well the scores distinguish defective and non-defective changes.
+
+##### Q266. What is the most important technical lesson from TestForge AI?
+
+One important lesson is that generating and executing a test are different from proving that the test is effective.
+
+For example, a test can achieve complete code coverage while still accepting an incorrect result.
+
+A useful automation platform therefore needs meaningful assertions, reliable expected outputs, representative inputs and proper evaluation of generated tests.
+
+##### Q267. How is TestForge AI relevant to an AI/ML internship at Matrix Comsec?
+
+TestForge AI demonstrates my experience with Python programming, structured data extraction, algorithm implementation, Generative AI integration, backend development and evaluation-driven testing.
+
+These skills can also be applied to computer vision applications.
+
+For example, automated tests could verify:
+
+- Image preprocessing dimensions.
+- Handling of empty or corrupted images.
+- Face detection output structure.
+- Recognition threshold decisions.
+- Behaviour when no face is detected.
+- Model inference response formats.
+- Changes in evaluation metrics after model updates.
+
+##### Q268. How would you use TestForge AI to test a face recognition system?
+
+I would divide testing into three levels.
+
+**Unit testing**
+
+- Verify grayscale conversion.
+- Check image resizing.
+- Validate bounding-box coordinates.
+- Test recognition threshold calculations.
+- Verify unknown-face handling.
+
+**Integration testing**
+
+- Verify communication between the frontend and backend.
+- Check image transfer to the recognition service.
+- Confirm successful model loading.
+- Verify recognition log creation.
+
+**Model evaluation**
+
+- Measure false acceptance rate.
+- Measure false rejection rate.
+- Evaluate recognition under different lighting conditions.
+- Test different face orientations and distances.
+- Measure inference latency.
+
+The first two levels can use conventional software testing, while model evaluation requires representative labeled image datasets.
+
+##### Q269. Explain TestForge AI in approximately 60 seconds.
+
+TestForge AI is a Python-based AI-assisted testing platform that combines static source-code analysis, Generative AI and automated test execution.
+
+I used FastAPI and SQLAlchemy for the backend and Next.js for the frontend. When a user uploads Python source code, the application uses Python's AST module to extract functions, classes, methods and parameters. A rule-based generator then creates editable pytest test templates.
+
+I integrated Google Gemini to suggest additional edge cases and convert natural-language manual test cases into Playwright automation scripts.
+
+The platform executes saved pytest tests and generates detailed results and coverage reports. I also integrated a standalone scanner with GitHub Actions to analyze changed lines, complexity, modification frequency and coverage gaps using a weighted risk-scoring algorithm.
+
+The project helped me develop practical knowledge of Python, software testing, Generative AI integration and automated code-quality analysis.
+
+**Sources:**
+
+1. [Exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html?utm_source=chatgpt.com) (pytest documentation)
+2. [Docker Security](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html?utm_source=chatgpt.com) (OWASP Cheat Sheet Series)
+3. [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html?utm_source=chatgpt.com) (OWASP Cheat Sheet Series)
+
+---
+
+## #21 · User · 12/21/2026, 10:40:33 PM
+
+Start Next Phase
+
+---
+
+## #22 · ChatGPT · 12/21/2026, 10:42:52 PM · gpt-6.3-astra-wm
+
+### Phase 11 — Complete Resume Technical Skills Revision
+
+#### 1. Backend Development and REST APIs
+
+##### Q1. What is backend development?
+
+Backend development involves implementing the server-side functionality of an application.
+
+Its responsibilities include:
+
+- Processing client requests.
+- Implementing business logic.
+- Managing databases.
+- Authenticating users.
+- Validating input.
+- Providing APIs.
+- Handling errors.
+- Integrating external services.
+
+**Project example:** In TestForge AI, the FastAPI backend handles source-code parsing, test generation, Gemini integration and test execution.
+
+##### Q2. What is an API?
+
+API stands for **Application Programming Interface**.
+
+It defines how two software applications communicate with each other.
+
+For example, a frontend sends a request containing an image to a face recognition API. The backend processes the image and returns recognition results.
+
+##### Q3. What is a REST API?
+
+REST stands for **Representational State Transfer**.
+
+It is an architectural style for developing web services around resources and standard HTTP operations.
+
+Important principles include:
+
+- Client-server separation.
+- Stateless communication.
+- Uniform interfaces.
+- Cacheability.
+- Layered architecture.
+
+REST APIs commonly exchange data using JSON.
+
+##### Q4. What does stateless mean in REST?
+
+Every request must contain the information required to process it.
+
+For example, authenticated requests can carry a JWT access token in their authorization header.
+
+The server can maintain persistent application data in a database while processing requests independently.
+
+##### Q5. What are the important HTTP methods?
+
+| Method | Purpose | Example |
+|---|---|---|
+| GET | Retrieve information | Get all users |
+| POST | Create or process information | Register user |
+| PUT | Replace a resource | Replace user information |
+| PATCH | Partially update a resource | Update email |
+| DELETE | Remove a resource | Delete project |
+| HEAD | Retrieve response headers | Check resource metadata |
+| OPTIONS | Discover communication options | CORS preflight |
+
+##### Q6. What is the difference between PUT and PATCH?
+
+Suppose a user record contains:
+
+```json
+{
+  "name": "Chirag",
+  "city": "Vadodara",
+  "age": 21
+}
+```
+
+**PUT** generally supplies the complete replacement representation.
+
+```json
+{
+  "name": "Chirag",
+  "city": "Ahmedabad",
+  "age": 21
+}
+```
+
+**PATCH** supplies the required modifications.
+
+```json
+{
+  "city": "Ahmedabad"
+}
+```
+
+##### Q7. What is idempotency?
+
+An operation is idempotent when performing the same request multiple times produces the same intended server-side state as performing it once.
+
+| Method | Idempotent by definition |
+|---|---|
+| GET | Yes |
+| PUT | Yes |
+| DELETE | Yes |
+| POST | No |
+| PATCH | No, although particular operations can be |
+
+For example, deleting the same user twice still leaves the user deleted, even if the second request produces a different response.
+
+##### Q8. What are the important HTTP status codes?
+
+| Code | Meaning | Example |
+|---|---|---|
+| 200 | OK | Data retrieved |
+| 201 | Created | User registered |
+| 202 | Accepted | Background task accepted |
+| 204 | No Content | Successful deletion |
+| 301 | Moved Permanently | Permanent redirect |
+| 304 | Not Modified | Cached resource remains valid |
+| 400 | Bad Request | Invalid request |
+| 401 | Unauthorized | Missing or invalid authentication |
+| 403 | Forbidden | Insufficient permission |
+| 404 | Not Found | Project does not exist |
+| 405 | Method Not Allowed | Unsupported HTTP method |
+| 409 | Conflict | Duplicate resource |
+| 422 | Unprocessable Content | Input validation failure |
+| 429 | Too Many Requests | Rate limit exceeded |
+| 500 | Internal Server Error | Unexpected backend failure |
+| 502 | Bad Gateway | Invalid upstream response |
+| 503 | Service Unavailable | Service temporarily unavailable |
+| 504 | Gateway Timeout | Upstream response timeout |
+
+##### Q9. What is the difference between 401 and 403?
+
+- **401:** Authentication is missing or invalid.
+- **403:** The server refuses the requested operation because the necessary permission is unavailable.
+
+Example:
+
+- A user accesses a protected API without logging in — 401.
+- A logged-in employee tries to perform an administrator-only operation — 403.
+
+##### Q10. What is the difference between path parameters, query parameters and request bodies?
+
+| Type | Example | Purpose |
+|---|---|---|
+| Path parameter | `/users/10` | Identify a resource |
+| Query parameter | `/users?limit=10` | Filtering or pagination |
+| Request body | JSON object | Send structured data |
+| Header | Authorization token | Request metadata |
+
+##### Q11. Explain the complete request-response lifecycle.
+
+```mermaid
+flowchart TD
+    A["Client request"] --> B["Middleware"]
+    B --> C["Authentication and authorization"]
+    C --> D["Input validation"]
+    D --> E["Controller or route handler"]
+    E --> F["Service and business logic"]
+    F --> G["Database or ML model"]
+    G --> H["Response preparation"]
+    H --> I["HTTP response"]
+```
+
+The exact execution order depends on the framework.
+
+##### Q12. What is middleware?
+
+Middleware is a function or component that processes requests or responses within the application pipeline.
+
+Common uses include:
+
+- Request logging
+- Authentication
+- CORS handling
+- Rate limiting
+- Response timing
+- Error handling
+
+For example, middleware can calculate the time required to complete each prediction request.
+
+##### Q13. What is CORS?
+
+CORS stands for **Cross-Origin Resource Sharing**.
+
+It is a browser security mechanism that controls access to resources from different origins.
+
+An origin consists of:
+
+- Protocol
+- Hostname
+- Port
+
+For example:
+
+```text
+http://localhost:3000
+http://localhost:8000
+```
+
+These are different origins because their ports are different.
+
+##### Q14. What is a CORS preflight request?
+
+A browser may send an HTTP `OPTIONS` request before sending certain cross-origin requests.
+
+It checks whether the server permits:
+
+- The requesting origin.
+- The required HTTP method.
+- The required request headers.
+
+The actual request proceeds if the browser's CORS requirements are satisfied.
+
+##### Q15. What is API pagination?
+
+Pagination divides a large result into smaller groups.
+
+Example:
+
+```text
+GET /users?page=2&limit=10
+```
+
+For page-based pagination:
+
+\[
+Offset=(Page-1)\times Limit
+\]
+
+For page 2 and limit 10:
+
+\[
+Offset=(2-1)\times10=10
+\]
+
+The database skips the first 10 records and retrieves the next 10.
+
+Cursor-based pagination is another useful approach for large or frequently changing datasets.
+
+---
+
+#### 2. FastAPI and ML Model Deployment
+
+##### Q16. What is FastAPI?
+
+FastAPI is a Python web framework used to develop APIs using Python type annotations.
+
+Important features include:
+
+- Automatic request validation
+- Pydantic integration
+- Dependency injection
+- Automatic API documentation
+- Asynchronous programming support
+- Response serialization
+
+##### Q17. Why is FastAPI useful for Machine Learning applications?
+
+- ML models are frequently developed in Python.
+- Easy integration with NumPy, OpenCV and scikit-learn.
+- Supports structured prediction requests.
+- Provides automatic input validation.
+- Simplifies model inference endpoints.
+- Provides interactive API documentation.
+
+##### Q18. What is the difference between FastAPI, Flask and Django?
+
+| Feature | FastAPI | Flask | Django |
+|---|---|---|---|
+| Main focus | APIs | Lightweight web applications | Full-stack applications |
+| Input validation | Integrated through Pydantic | Usually added separately | Forms and other framework tools |
+| Async support | Strong | Supported with limitations | Supported through ASGI |
+| ORM | External | External | Built-in |
+| Automatic API documentation | Yes | Additional tools | Additional tools |
+| Typical use | ML APIs and microservices | Smaller applications | Large web applications |
+
+##### Q19. What is Pydantic?
+
+Pydantic validates and converts incoming data using Python type annotations.
+
+```python
+from pydantic import BaseModel, Field
+
+class Student(BaseModel):
+    name: str
+    age: int = Field(gt=0)
+    cgpa: float = Field(ge=0, le=10)
+```
+
+Here:
+
+- `gt` means greater than.
+- `ge` means greater than or equal to.
+- `lt` means less than.
+- `le` means less than or equal to.
+
+An age of `-5` or CGPA of `12` fails validation.
+
+##### Q20. What is the difference between request and response models?
+
+| Request model | Response model |
+|---|---|
+| Validates incoming information | Defines outgoing information |
+| Protects application input | Controls returned fields |
+| Describes expected client data | Describes API output |
+| Example — Login credentials | Example — User profile |
+
+A separate response model can prevent a password hash from accidentally appearing in a user profile response.
+
+##### Q21. What is dependency injection?
+
+Dependency injection is a design technique in which required objects or services are provided to a function or class externally.
+
+FastAPI commonly uses `Depends()` for:
+
+- Database sessions
+- Current authenticated user
+- Permission checks
+- Shared application services
+
+Benefits include reusability, maintainability and easier testing.
+
+##### Q22. What is the difference between synchronous and asynchronous programming?
+
+| Synchronous | Asynchronous |
+|---|---|
+| Waits for an operation before continuing the current flow | Can suspend work while waiting |
+| Simpler execution flow | Supports concurrent operations |
+| Commonly uses `def` | Commonly uses `async def` |
+| Suitable for synchronous libraries | Useful for asynchronous I/O |
+
+##### Q23. What are `async` and `await`?
+
+- `async` defines a coroutine function.
+- `await` suspends the coroutine until an awaitable operation completes.
+- Other scheduled operations can execute while it is waiting.
+
+Example:
+
+```python
+import asyncio
+
+async def fetch_data():
+    await asyncio.sleep(1)
+    return "Data received"
+
+async def main():
+    result = await fetch_data()
+    print(result)
+
+asyncio.run(main())
+```
+
+**Output**
+
+```text
+Data received
+```
+
+##### Q24. What is the difference between concurrency and parallelism?
+
+| Concurrency | Parallelism |
+|---|---|
+| Multiple tasks make progress during overlapping periods | Multiple tasks execute simultaneously |
+| Can work on a single CPU core | Requires simultaneous execution resources |
+| Useful for I/O-bound operations | Useful for CPU-intensive operations |
+| Example — Async API requests | Example — Multiprocessing |
+
+##### Q25. Can adding `async` automatically make ML inference faster?
+
+No.
+
+CPU-intensive operations such as image preprocessing and model inference can still block an asynchronous execution thread.
+
+Possible improvements include:
+
+- Separate inference workers.
+- Multiprocessing.
+- GPU acceleration.
+- Batch inference.
+- Background job queues.
+- Optimized model formats.
+
+##### Q26. What is exception handling in FastAPI?
+
+Exception handling allows an application to return controlled error responses.
+
+Example:
+
+```python
+from fastapi import FastAPI, HTTPException
+
+app = FastAPI()
+
+users = {1: "Chirag"}
+
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    if user_id not in users:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
+    return {"name": users[user_id]}
+```
+
+**Input**
+
+```text
+GET /users/1
+```
+
+**Output**
+
+```json
+{"name": "Chirag"}
+```
+
+**Input**
+
+```text
+GET /users/5
+```
+
+**Output — HTTP 404**
+
+```json
+{"detail": "User not found"}
+```
+
+##### Q27. What is Swagger?
+
+Swagger is a collection of tools used to describe, document and interact with APIs.
+
+FastAPI provides interactive Swagger UI documentation, normally accessible at:
+
+```text
+/docs
+```
+
+Developers can inspect endpoint requirements, send requests and examine responses.
+
+##### Q28. What is the difference between Swagger and OpenAPI?
+
+| OpenAPI | Swagger |
+|---|---|
+| Specification for describing APIs | Collection of API-related tools |
+| Defines endpoints and schemas | Displays and interacts with API descriptions |
+| Machine-readable specification | Includes interactive documentation tools |
+
+FastAPI normally exposes its OpenAPI specification at `/openapi.json`.
+
+##### Q29. What is Uvicorn?
+
+Uvicorn is an ASGI web server commonly used to run FastAPI applications.
+
+```bash
+uvicorn main:app --reload
+```
+
+- `main` refers to `main.py`.
+- `app` refers to the FastAPI application object.
+- `--reload` restarts the server when source files change during development.
+
+##### Q30. What is model deployment?
+
+Model deployment is the process of making a trained ML model available for application use.
+
+A common deployment workflow is:
+
+```mermaid
+flowchart TD
+    A["Training dataset"] --> B["Model training"]
+    B --> C["Model evaluation"]
+    C --> D["Save model and preprocessing"]
+    D --> E["Load model in FastAPI"]
+    F["Prediction request"] --> G["Validate input"]
+    G --> H["Apply preprocessing"]
+    E --> I["Model inference"]
+    H --> I
+    I --> J["Return prediction"]
+```
+
+##### Q31. What is model inference?
+
+Model inference is the process of using a trained model to generate predictions for new inputs.
+
+Example:
+
+```python
+prediction = model.predict([[5.1, 3.5, 1.4, 0.2]])
+```
+
+The trained model uses its existing learned parameters to produce a result.
+
+##### Q32. Write a complete FastAPI program to deploy a classification model.
+
+**Problem:** Create an API that receives four Iris flower measurements and predicts the flower species.
+
+**Approach:** Train a Logistic Regression pipeline using the built-in Iris dataset. Validate incoming measurements using Pydantic and return the predicted species.
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+app = FastAPI()
+
+iris = load_iris()
+
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(max_iter=500)
+)
+
+model.fit(iris.data, iris.target)
+
+
+class Flower(BaseModel):
+    sepal_length: float = Field(gt=0, allow_inf_nan=False)
+    sepal_width: float = Field(gt=0, allow_inf_nan=False)
+    petal_length: float = Field(gt=0, allow_inf_nan=False)
+    petal_width: float = Field(gt=0, allow_inf_nan=False)
+
+
+class Prediction(BaseModel):
+    species: str
+
+
+@app.post("/predict", response_model=Prediction)
+def predict(f: Flower):
+    row = [
+        f.sepal_length,
+        f.sepal_width,
+        f.petal_length,
+        f.petal_width
+    ]
+
+    index = int(model.predict([row])[0])
+
+    return {"species": str(iris.target_names[index])}
+```
+
+**Run command**
+
+```bash
+uvicorn main:app --reload
+```
+
+**Sample input**
+
+```json
+{
+  "sepal_length": 5.1,
+  "sepal_width": 3.5,
+  "petal_length": 1.4,
+  "petal_width": 0.2
+}
+```
+
+**Verified output**
+
+```json
+{
+  "species": "setosa"
+}
+```
+
+Zero and negative measurements were also tested successfully and returned HTTP 422.
+
+The example trains the model at startup for convenience. A production application would normally load an independently evaluated, saved model.
+
+##### Q33. Where can I find the runnable programming examples for this phase?
+
+[Phase11_Interview_Practice.zip](files/Phase11_Interview_Practice.zip)
+
+The practice package contains:
+
+- FastAPI Iris prediction application
+- pytest API tests
+- Nine solved SQL queries with sample data
+- JavaScript output-prediction examples
+- TypeScript generics example
+- Express, Jest and Supertest example
+- Dockerfile and Docker Compose configuration
+- GitHub Actions workflow
+- Setup instructions
+
+The Python, SQL, JavaScript, TypeScript and API testing examples were executed successfully. Docker and GitHub Actions configuration files were checked for YAML validity, but container builds and hosted workflow execution were not performed.
+
+##### Q34. Why should preprocessing remain consistent during deployment?
+
+Suppose a model was trained on standardized input:
+
+\[
+x'=\frac{x-\mu}{\sigma}
+\]
+
+During prediction, the same training mean and standard deviation must be used.
+
+Different preprocessing changes the input distribution and can produce incorrect predictions.
+
+A scikit-learn `Pipeline` helps preserve preprocessing and prediction together.
+
+##### Q35. What is the difference between latency and throughput?
+
+| Latency | Throughput |
+|---|---|
+| Time required for one prediction | Number of predictions processed per unit time |
+| Measured in milliseconds or seconds | Measured in requests or frames per second |
+| Important for real-time response | Important for system capacity |
+
+For a face recognition application, both low latency and sufficient throughput are important.
+
+---
+
+#### 3. Node.js, Express.js and NestJS
+
+##### Q36. What is Node.js?
+
+Node.js is a JavaScript runtime environment that allows JavaScript to execute outside a web browser.
+
+It uses the V8 JavaScript engine and supports event-driven, asynchronous programming.
+
+Common applications include:
+
+- REST APIs
+- Real-time applications
+- Backend services
+- WebSocket servers
+- File-processing applications
+
+##### Q37. Why is Node.js suitable for backend development?
+
+- Non-blocking I/O.
+- Supports many concurrent connections.
+- Large npm ecosystem.
+- Shared programming language across frontend and backend.
+- Suitable for network-intensive applications.
+
+##### Q38. Is Node.js single-threaded?
+
+JavaScript callbacks normally execute on a single event-loop thread within a Node.js process.
+
+However, Node.js also uses operating-system facilities, a worker pool and optional worker threads.
+
+This allows background operations and parallel execution of selected workloads.[1]
+
+##### Q39. What is the event loop?
+
+The event loop manages the execution of asynchronous callbacks.
+
+```mermaid
+flowchart TD
+    A["JavaScript execution"] --> B["Asynchronous operation"]
+    B --> C["Operating system or worker pool"]
+    C --> D["Operation completes"]
+    D --> E["Callback becomes ready"]
+    E --> F["Event loop schedules callback"]
+    F --> G["JavaScript executes callback"]
+    G --> A
+```
+
+This allows Node.js to process other requests while waiting for many I/O operations.
+
+##### Q40. What happens if a heavy CPU operation runs on the event loop?
+
+It delays the execution of other JavaScript callbacks.
+
+Consequences include:
+
+- Increased response time.
+- Delayed API requests.
+- Reduced application responsiveness.
+- Lower throughput.
+
+Heavy image processing or ML computation can be moved to worker threads, separate processes or a Python inference service.
+
+##### Q41. What is Express.js?
+
+Express.js is a lightweight Node.js framework used to build web applications and APIs.
+
+It provides:
+
+- Routing
+- Middleware
+- HTTP request handling
+- Response handling
+- Error handling
+
+##### Q42. Write a basic Express.js API.
+
+```javascript
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "Running"
+  });
+});
+
+app.listen(3000);
+```
+
+**Input**
+
+```text
+GET /health
+```
+
+**Expected output**
+
+```json
+{
+  "status": "Running"
+}
+```
+
+##### Q43. What are `req`, `res` and `next` in Express?
+
+| Parameter | Purpose |
+|---|---|
+| `req` | Incoming request information |
+| `res` | Sends the response |
+| `next` | Transfers control to the next middleware |
+
+Important request properties include:
+
+- `req.body`
+- `req.params`
+- `req.query`
+- `req.headers`
+
+##### Q44. What is NestJS?
+
+NestJS is a structured Node.js framework commonly used with TypeScript to develop scalable backend applications.
+
+It organizes application functionality into:
+
+- Modules
+- Controllers
+- Services
+- Providers
+- Guards
+- Pipes
+- Interceptors
+- Exception filters
+
+##### Q45. What is the difference between Express.js and NestJS?
+
+| Feature | Express.js | NestJS |
+|---|---|---|
+| Architecture | Flexible | Structured and modular |
+| Language | JavaScript or TypeScript | TypeScript-oriented |
+| Dependency injection | Requires custom implementation or additional tools | Built-in |
+| Routing | Route functions | Decorated controllers |
+| Validation | Manually configured | Pipes and DTOs |
+| Suitable for | Small or flexible applications | Structured enterprise applications |
+
+NestJS can use Express as its underlying HTTP platform.
+
+##### Q46. Explain the architecture of NestJS.
+
+```mermaid
+flowchart TD
+    A["Incoming request"] --> B["Middleware"]
+    B --> C["Guards"]
+    C --> D["Interceptors before handler"]
+    D --> E["Pipes and validation"]
+    E --> F["Controller"]
+    F --> G["Service"]
+    G --> H["Prisma or database"]
+    H --> G
+    G --> F
+    F --> I["Interceptors after handler"]
+    I --> J["Response"]
+```
+
+Exception filters can handle exceptions arising in the request-processing flow.
+
+##### Q47. What is a Module in NestJS?
+
+A module groups related functionality.
+
+For example, a `UsersModule` may contain:
+
+- `UsersController`
+- `UsersService`
+- Related providers
+- Imported database services
+
+The `@Module()` decorator defines the module's configuration.
+
+##### Q48. What is a Controller in NestJS?
+
+A controller receives HTTP requests and returns responses.
+
+Its responsibilities include:
+
+- Defining API routes.
+- Receiving request data.
+- Calling appropriate services.
+- Returning results.
+
+Business logic should generally remain in services.
+
+##### Q49. What is a Service in NestJS?
+
+A service contains reusable business logic.
+
+For example, a `UsersService` might:
+
+- Create a user.
+- Retrieve user information.
+- Validate business rules.
+- Communicate with Prisma.
+- Update user details.
+
+Services are commonly registered using `@Injectable()`.
+
+##### Q50. How does dependency injection work in NestJS?
+
+NestJS creates and provides registered dependencies through its dependency injection container.
+
+```typescript
+constructor(
+  private readonly usersService: UsersService
+) {}
+```
+
+When creating the controller, NestJS resolves and supplies the required `UsersService` instance.
+
+This also makes dependencies easier to replace with mocks during testing.
+
+##### Q51. What is a DTO?
+
+DTO stands for **Data Transfer Object**.
+
+It defines the expected structure of data transferred between application layers.
+
+Example:
+
+```typescript
+import { IsEmail, IsString } from "class-validator";
+
+export class CreateUserDto {
+  @IsString()
+  name!: string;
+
+  @IsEmail()
+  email!: string;
+}
+```
+
+With an appropriately configured validation pipe, invalid input is rejected before business logic executes.
+
+##### Q52. What is the difference between Guards, Pipes, Middleware and Interceptors?
+
+| Component | Main purpose |
+|---|---|
+| Middleware | General request processing |
+| Guard | Decides whether access is permitted |
+| Pipe | Validates or transforms input |
+| Interceptor | Adds behaviour around handler execution |
+| Exception filter | Handles exceptions and formats error responses |
+
+##### Q53. What is the difference between authentication and authorization?
+
+| Authentication | Authorization |
+|---|---|
+| Verifies user identity | Verifies permitted actions |
+| Login and token verification | Role and permission checks |
+| Who are you? | What can you access? |
+
+##### Q54. What is JWT and how does it work?
+
+JWT stands for JSON Web Token.
+
+A signed JWT contains:
+
+- Header
+- Payload
+- Signature
+
+Workflow:
+
+1. User submits login credentials.
+2. Backend verifies the credentials.
+3. Backend generates a signed token.
+4. Client sends the token with protected requests.
+5. Backend validates the token.
+6. Backend checks the user's permissions.
+
+A typical authorization header is:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+##### Q55. Is JWT encrypted?
+
+A standard signed JWT provides integrity protection. Its payload can usually be decoded and read.
+
+Therefore:
+
+- Avoid placing confidential information in the payload.
+- Verify the signature using trusted configuration.
+- Validate expiration and applicable issuer and audience claims.
+- Transmit tokens over HTTPS.
+
+Encrypted JWT formats also exist.[2]
+
+##### Q56. What is the difference between access tokens and refresh tokens?
+
+| Access token | Refresh token |
+|---|---|
+| Used for protected API requests | Used to obtain new access tokens |
+| Usually shorter lifetime | Usually longer lifetime |
+| Frequently presented to APIs | Presented to the refresh service |
+| Represents current access | Supports session continuation |
+
+##### Q57. What is RBAC?
+
+RBAC stands for **Role-Based Access Control**.
+
+Permissions are assigned to roles, and users are assigned appropriate roles.
+
+| Role | Example permissions |
+|---|---|
+| Administrator | Manage users and settings |
+| Manager | Manage assigned business records |
+| Employee | Access permitted records |
+| Viewer | Read-only access |
+
+##### Q58. What is a multi-tenant SaaS application?
+
+A multi-tenant SaaS application serves multiple independent business accounts using shared application infrastructure.
+
+Each business account is called a tenant.
+
+For example, Company A and Company B may use the same application while maintaining separate employees, customers, permissions and records.
+
+This concept is particularly important for your Saprix Infomedia internship.
+
+##### Q59. How would you ensure secure data access in a multi-tenant application?
+
+I would:
+
+1. Authenticate the user.
+2. Establish the authorized tenant context.
+3. Verify membership in the selected business account.
+4. Apply role-based permission checks.
+5. Scope database operations to the authorized tenant.
+6. Test cross-tenant access restrictions.
+
+A user-supplied tenant ID must be verified against the user's authorized memberships.[3]
+
+##### Q60. What is the difference between FastAPI, Node.js and NestJS?
+
+| Technology | Category | Primary use |
+|---|---|---|
+| FastAPI | Python web framework | Python APIs and ML services |
+| Node.js | JavaScript runtime | Server-side JavaScript execution |
+| Express.js | Node.js framework | Lightweight API development |
+| NestJS | Node.js framework | Structured TypeScript backend development |
+
+In your face recognition project, Node.js handles application-level communication, while FastAPI provides the Python computer vision service.
+
+---
+
+### 4. SQL and PostgreSQL
+
+##### Q61. What is a database?
+
+A database is an organized collection of information that supports storage, retrieval, modification and management of data.
+
+##### Q62. What is the difference between DBMS and RDBMS?
+
+| DBMS | RDBMS |
+|---|---|
+| General database management system | Uses the relational data model |
+| Supports different data models | Organizes data into relations or tables |
+| Relationships depend on the system | Supports relational operations and constraints |
+| Examples include document databases | PostgreSQL, MySQL, Oracle |
+
+##### Q63. What is PostgreSQL?
+
+PostgreSQL is an open-source object-relational database management system.
+
+Important features include:
+
+- ACID transactions
+- Foreign keys
+- Indexes
+- Complex SQL queries
+- Views
+- JSON and JSONB support
+- Concurrent transactions
+- Extensibility
+
+##### Q64. Why did you use PostgreSQL in your projects?
+
+PostgreSQL supports structured and related information such as users, projects, attendance records and business accounts.
+
+Its transaction support, constraints, indexing capabilities and relational querying make it suitable for backend applications requiring reliable data management.
+
+##### Q65. What is the difference between a database, schema, table, row and column?
+
+| Term | Meaning |
+|---|---|
+| Database | Collection of database objects |
+| Schema | Logical namespace containing objects |
+| Table | Collection of related records |
+| Row | Individual record |
+| Column | Attribute of a record |
+
+##### Q66. What are the different categories of SQL commands?
+
+| Category | Purpose | Commands |
+|---|---|---|
+| DDL | Define database structures | CREATE, ALTER, DROP |
+| DML | Manipulate stored data | INSERT, UPDATE, DELETE |
+| DQL | Retrieve data | SELECT |
+| DCL | Manage permissions | GRANT, REVOKE |
+| TCL | Manage transactions | COMMIT, ROLLBACK, SAVEPOINT |
+
+##### Q67. What is a primary key?
+
+A primary key uniquely identifies each record in a table.
+
+Properties:
+
+- Unique.
+- Cannot contain NULL.
+- One primary key constraint per table.
+- Can consist of multiple columns.
+
+Example:
+
+```sql
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    name VARCHAR(100)
+);
+```
+
+##### Q68. What is a foreign key?
+
+A foreign key establishes a relationship between tables and enforces referential integrity.
+
+```sql
+CREATE TABLE projects (
+    id INT PRIMARY KEY,
+    user_id INT REFERENCES users(id)
+);
+```
+
+A non-null `user_id` must refer to an existing user.
+
+##### Q69. Explain the different types of keys.
+
+| Key | Purpose |
+|---|---|
+| Super key | Any set of attributes uniquely identifying a row |
+| Candidate key | Minimal super key |
+| Primary key | Selected candidate key |
+| Alternate key | Candidate key that was not selected |
+| Foreign key | References a key in another or the same table |
+| Composite key | Key consisting of multiple columns |
+
+##### Q70. What are SQL constraints?
+
+Constraints enforce rules on stored information.
+
+| Constraint | Purpose |
+|---|---|
+| PRIMARY KEY | Unique row identification |
+| FOREIGN KEY | Referential integrity |
+| UNIQUE | Prevent duplicate values |
+| NOT NULL | Prevent missing values |
+| CHECK | Enforce a condition |
+| DEFAULT | Supply a default value when omitted |
+
+Example:
+
+```sql
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    age INT CHECK (age >= 18),
+    active BOOLEAN DEFAULT TRUE
+);
+```
+
+##### Q71. What are the different types of database relationships?
+
+| Relationship | Example |
+|---|---|
+| One-to-one | User and unique profile |
+| One-to-many | User and projects |
+| Many-to-one | Multiple projects belonging to one user |
+| Many-to-many | Students and courses |
+
+A many-to-many relationship is usually implemented using a junction table.
+
+##### Q72. What is an index?
+
+An index is a database structure that improves the speed of data retrieval for suitable queries.
+
+```sql
+CREATE INDEX idx_users_email
+ON users(email);
+```
+
+It can help PostgreSQL locate matching records without scanning every table row.
+
+##### Q73. What are the advantages and disadvantages of indexes?
+
+| Advantages | Disadvantages |
+|---|---|
+| Faster searches | Additional storage |
+| Faster suitable joins | Maintenance during insertion |
+| Can improve sorting | Additional update overhead |
+| Can enforce uniqueness | Unnecessary indexes waste resources |
+
+##### Q74. What is a B-tree index?
+
+A B-tree index stores indexed keys in a balanced tree structure.
+
+It is suitable for:
+
+- Equality searches
+- Range searches
+- Ordered retrieval
+- Minimum and maximum operations
+
+A typical indexed lookup requires approximately:
+
+\[
+O(\log n)
+\]
+
+The actual query cost also depends on matching rows, caching and data distribution.
+
+##### Q75. What is a composite index?
+
+A composite index contains multiple columns.
+
+```sql
+CREATE INDEX idx_tenant_status
+ON orders(tenant_id, status);
+```
+
+It is particularly useful for queries such as:
+
+```sql
+SELECT *
+FROM orders
+WHERE tenant_id = 10
+AND status = 'pending';
+```
+
+Column order affects which query patterns can use the index efficiently.
+
+##### Q76. How would you optimize a slow SQL query?
+
+- Examine the execution plan.
+- Use `EXPLAIN ANALYZE` when execution is appropriate.
+- Add indexes for frequently used filters and joins.
+- Retrieve only required columns.
+- Avoid unnecessary repeated queries.
+- Use pagination.
+- Evaluate join conditions.
+- Avoid unnecessary full-table scans.
+- Update database statistics when required.
+
+##### Q77. What is the difference between DELETE, TRUNCATE and DROP?
+
+| DELETE | TRUNCATE | DROP |
+|---|---|---|
+| Removes selected rows | Removes all rows | Removes the database object |
+| Supports WHERE | No WHERE | No WHERE |
+| Table remains | Table remains | Table is removed |
+| Row-level deletion | Bulk table operation | Schema operation |
+
+PostgreSQL supports transactional rollback for these operations when they are executed within an appropriate transaction.
+
+##### Q78. What is NULL in SQL?
+
+NULL represents missing or unknown information.
+
+Correct comparison:
+
+```sql
+SELECT *
+FROM users
+WHERE email IS NULL;
+```
+
+Incorrect comparison:
+
+```sql
+WHERE email = NULL
+```
+
+Ordinary equality with NULL produces an unknown result.
+
+##### Q79. What is the difference between `COUNT(*)` and `COUNT(column)`?
+
+- `COUNT(*)` counts all rows.
+- `COUNT(column)` counts non-null values in that column.
+- `COUNT(DISTINCT column)` counts distinct non-null values.
+
+For values:
+
+```text
+10, 20, NULL, 20
+```
+
+| Expression | Result |
+|---|---:|
+| `COUNT(*)` | 4 |
+| `COUNT(value)` | 3 |
+| `COUNT(DISTINCT value)` | 2 |
+
+##### Q80. What are aggregate functions?
+
+Aggregate functions summarize multiple rows.
+
+| Function | Purpose |
+|---|---|
+| COUNT | Number of records |
+| SUM | Total |
+| AVG | Average |
+| MAX | Maximum |
+| MIN | Minimum |
+
+##### Q81. What is GROUP BY?
+
+`GROUP BY` groups rows having common values so aggregate functions can be applied to each group.
+
+```sql
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department;
+```
+
+This calculates the number of employees in each department.
+
+##### Q82. What is the difference between WHERE and HAVING?
+
+| WHERE | HAVING |
+|---|---|
+| Filters individual rows | Filters groups |
+| Applied before grouping | Applied after grouping |
+| Uses row-level conditions | Can use aggregate conditions |
+
+Example:
+
+```sql
+SELECT department, AVG(salary)
+FROM employees
+WHERE active = TRUE
+GROUP BY department
+HAVING AVG(salary) > 50000;
+```
+
+##### Q83. What is the logical execution order of an SQL query?
+
+The simplified logical order is:
+
+1. FROM and JOIN
+2. WHERE
+3. GROUP BY
+4. HAVING
+5. SELECT
+6. DISTINCT
+7. ORDER BY
+8. LIMIT and OFFSET
+
+The database optimizer may implement a different physical execution plan.
+
+##### Q84. What are SQL joins?
+
+Joins combine records from related tables.
+
+| Join | Result |
+|---|---|
+| INNER JOIN | Matching records from both tables |
+| LEFT JOIN | All left-table records and matching right records |
+| RIGHT JOIN | All right-table records and matching left records |
+| FULL OUTER JOIN | Matching and unmatched records from both tables |
+| CROSS JOIN | Every possible row combination |
+| SELF JOIN | A table joined with itself |
+
+##### Q85. If Table A contains 4 rows and Table B contains 5 rows, how many rows are produced by CROSS JOIN?
+
+\[
+Rows=4\times5=20
+\]
+
+**Answer:** 20 rows.
+
+##### Q86. What is a subquery?
+
+A subquery is an SQL query placed inside another query.
+
+Example:
+
+```sql
+SELECT name, salary
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+);
+```
+
+The inner query calculates the average salary. The outer query retrieves employees earning more than that average.
+
+##### Q87. What is a correlated subquery?
+
+A correlated subquery references a column from its outer query.
+
+```sql
+SELECT e.name, e.salary
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.department = e.department
+);
+```
+
+This retrieves employees earning more than their respective department averages.
+
+##### Q88. What is a CTE?
+
+CTE stands for **Common Table Expression**.
+
+It creates a named query result for use within a SQL statement.
+
+```sql
+WITH high_salary AS (
+    SELECT *
+    FROM employees
+    WHERE salary > 50000
+)
+SELECT COUNT(*)
+FROM high_salary;
+```
+
+CTEs are useful for organizing complex queries.
+
+##### Q89. What is a window function?
+
+A window function calculates a value across related rows while preserving the individual rows.
+
+Important window functions include:
+
+- `ROW_NUMBER()`
+- `RANK()`
+- `DENSE_RANK()`
+- `LAG()`
+- `LEAD()`
+
+##### Q90. What is the difference between ROW_NUMBER, RANK and DENSE_RANK?
+
+Suppose salaries are ordered in descending order.
+
+| Salary | ROW_NUMBER | RANK | DENSE_RANK |
+|---:|---:|---:|---:|
+| 90,000 | 1 | 1 | 1 |
+| 80,000 | 2 | 2 | 2 |
+| 80,000 | 3 | 2 | 2 |
+| 70,000 | 4 | 4 | 3 |
+
+- `ROW_NUMBER()` gives a unique sequential number.
+- `RANK()` assigns equal ranks and leaves gaps.
+- `DENSE_RANK()` assigns equal ranks without gaps.
+
+The order between tied rows requires an additional ordering condition when deterministic numbering is required.
+
+---
+
+### 5. Important Solved SQL Interview Questions
+
+##### Q91. Create a sample project and test execution database.
+
+The following sample data represents a testing application used by multiple business accounts.
+
+```sql
+CREATE TABLE projects (
+    id INT PRIMARY KEY,
+    tenant_id INT NOT NULL,
+    name TEXT NOT NULL,
+    UNIQUE (tenant_id, name)
+);
+
+CREATE TABLE runs (
+    id INT PRIMARY KEY,
+    project_id INT NOT NULL REFERENCES projects(id),
+    status TEXT NOT NULL
+        CHECK (status IN ('passed', 'failed')),
+    coverage INT NOT NULL
+        CHECK (coverage BETWEEN 0 AND 100)
+);
+
+INSERT INTO projects VALUES
+(1, 10, 'Vision'),
+(2, 10, 'API'),
+(3, 10, 'Web'),
+(4, 20, 'Vision');
+
+INSERT INTO runs VALUES
+(1, 1, 'passed', 90),
+(2, 1, 'failed', 60),
+(3, 2, 'passed', 80),
+(4, 2, 'passed', 90),
+(5, 4, 'failed', 20);
+```
+
+**Projects table**
+
+| id | tenant_id | name |
+|---:|---:|---|
+| 1 | 10 | Vision |
+| 2 | 10 | API |
+| 3 | 10 | Web |
+| 4 | 20 | Vision |
+
+**Runs table**
+
+| id | project_id | status | coverage |
+|---:|---:|---|---:|
+| 1 | 1 | passed | 90 |
+| 2 | 1 | failed | 60 |
+| 3 | 2 | passed | 80 |
+| 4 | 2 | passed | 90 |
+| 5 | 4 | failed | 20 |
+
+The following nine SQL queries were executed using an embedded PostgreSQL engine. Each query restricts results to tenant 10.
+
+##### Q92. Find all failed test executions along with their project names.
+
+**Approach:** Join projects and runs using their relationship and filter failed executions.
+
+```sql
+SELECT p.name, r.coverage
+FROM projects p
+INNER JOIN runs r
+ON r.project_id = p.id
+WHERE p.tenant_id = 10
+AND r.status = 'failed';
+```
+
+**Output**
+
+| name | coverage |
+|---|---:|
+| Vision | 60 |
+
+##### Q93. Find the total number of executions for each project, including projects without executions.
+
+**Approach:** Use `LEFT JOIN` and count non-null execution IDs.
+
+```sql
+SELECT p.name, COUNT(r.id) AS total
+FROM projects p
+LEFT JOIN runs r
+ON r.project_id = p.id
+WHERE p.tenant_id = 10
+GROUP BY p.id, p.name
+ORDER BY p.id;
+```
+
+**Output**
+
+| name | total |
+|---|---:|
+| Vision | 2 |
+| API | 2 |
+| Web | 0 |
+
+**Important:** Using `COUNT(*)` here would incorrectly produce 1 for Web because the left join preserves its unmatched row.
+
+##### Q94. Find projects that have never executed a test.
+
+```sql
+SELECT p.name
+FROM projects p
+WHERE p.tenant_id = 10
+AND NOT EXISTS (
+    SELECT 1
+    FROM runs r
+    WHERE r.project_id = p.id
+);
+```
+
+**Output**
+
+| name |
+|---|
+| Web |
+
+`NOT EXISTS` checks whether the corresponding subquery returns no matching rows.
+
+##### Q95. Find projects having average coverage greater than or equal to 80%.
+
+```sql
+SELECT p.name, AVG(r.coverage) AS avg_coverage
+FROM projects p
+JOIN runs r
+ON r.project_id = p.id
+WHERE p.tenant_id = 10
+GROUP BY p.id, p.name
+HAVING AVG(r.coverage) >= 80;
+```
+
+Calculation:
+
+\[
+Vision=\frac{90+60}{2}=75
+\]
+
+\[
+API=\frac{80+90}{2}=85
+\]
+
+**Output**
+
+| name | avg_coverage |
+|---|---:|
+| API | 85 |
+
+##### Q96. Find executions having coverage above the tenant's average coverage.
+
+```sql
+WITH scoped AS (
+    SELECT r.*
+    FROM runs r
+    JOIN projects p
+    ON p.id = r.project_id
+    WHERE p.tenant_id = 10
+)
+SELECT id, coverage
+FROM scoped
+WHERE coverage > (
+    SELECT AVG(coverage)
+    FROM scoped
+)
+ORDER BY id;
+```
+
+\[
+Average=\frac{90+60+80+90}{4}=80
+\]
+
+**Output**
+
+| id | coverage |
+|---:|---:|
+| 1 | 90 |
+| 4 | 90 |
+
+##### Q97. Find the second-highest distinct coverage.
+
+```sql
+SELECT DISTINCT r.coverage
+FROM runs r
+JOIN projects p
+ON p.id = r.project_id
+WHERE p.tenant_id = 10
+ORDER BY r.coverage DESC
+LIMIT 1 OFFSET 1;
+```
+
+Distinct descending values:
+
+```text
+90, 80, 60
+```
+
+**Answer:** 80.
+
+##### Q98. Calculate the overall test pass percentage.
+
+```sql
+SELECT ROUND(
+    100.0 * COUNT(*) FILTER (
+        WHERE r.status = 'passed'
+    ) / NULLIF(COUNT(*), 0),
+    2
+) AS pass_rate
+FROM runs r
+JOIN projects p
+ON p.id = r.project_id
+WHERE p.tenant_id = 10;
+```
+
+\[
+PassRate=\frac34\times100
+\]
+
+**Output**
+
+| pass_rate |
+|---:|
+| 75.00 |
+
+`NULLIF()` prevents division by zero when no executions exist.
+
+##### Q99. Find the most recent execution of each project.
+
+Assume higher execution IDs represent newer executions in this sample dataset.
+
+```sql
+WITH ranked AS (
+    SELECT
+        p.name,
+        r.id,
+        r.status,
+        ROW_NUMBER() OVER (
+            PARTITION BY p.id
+            ORDER BY r.id DESC
+        ) AS rn
+    FROM projects p
+    JOIN runs r
+    ON r.project_id = p.id
+    WHERE p.tenant_id = 10
+)
+SELECT name, id, status
+FROM ranked
+WHERE rn = 1
+ORDER BY id;
+```
+
+**Output**
+
+| name | id | status |
+|---|---:|---|
+| Vision | 2 | failed |
+| API | 4 | passed |
+
+In a real application, an execution timestamp with an ID tie-breaker would be preferable.
+
+##### Q100. Find the number of failed executions per project, including projects with zero failures.
+
+```sql
+SELECT p.name, COUNT(r.id) AS failures
+FROM projects p
+LEFT JOIN runs r
+ON r.project_id = p.id
+AND r.status = 'failed'
+WHERE p.tenant_id = 10
+GROUP BY p.id, p.name
+ORDER BY p.id;
+```
+
+**Output**
+
+| name | failures |
+|---|---:|
+| Vision | 1 |
+| API | 0 |
+| Web | 0 |
+
+The status condition is placed inside `ON` to preserve projects without matching failed runs.
+
+---
+
+### 6. Transactions, Normalization and ORM
+
+##### Q101. What is a database transaction?
+
+A transaction is a group of database operations treated as one logical unit of work.
+
+For example, a money transfer requires:
+
+1. Deducting money from Account A.
+2. Adding money to Account B.
+
+Both operations should complete successfully together.
+
+##### Q102. What are ACID properties?
+
+| Property | Meaning |
+|---|---|
+| Atomicity | All operations succeed together or are rolled back |
+| Consistency | Transactions preserve valid database rules |
+| Isolation | Concurrent transactions follow defined visibility and interaction rules |
+| Durability | Committed changes survive failures within the database's durability guarantees |
+
+##### Q103. Explain COMMIT, ROLLBACK and SAVEPOINT.
+
+| Command | Purpose |
+|---|---|
+| BEGIN | Starts a transaction |
+| COMMIT | Permanently confirms transaction changes |
+| ROLLBACK | Cancels uncommitted changes |
+| SAVEPOINT | Creates an intermediate rollback point |
+
+##### Q104. What are transaction isolation levels?
+
+| Isolation level | Basic behaviour |
+|---|---|
+| Read Uncommitted | SQL standard permits dirty reads |
+| Read Committed | Reads committed information |
+| Repeatable Read | Provides a stable transaction view in PostgreSQL |
+| Serializable | Ensures successful transactions behave like a serial execution |
+
+PostgreSQL uses **Read Committed** by default and treats Read Uncommitted as Read Committed.[4]
+
+##### Q105. What is a race condition?
+
+A race condition occurs when the result depends on the timing of concurrent operations.
+
+Example:
+
+- User A checks whether a seat is available.
+- User B checks the same seat.
+- Both see it as available.
+- Both attempt to book it.
+
+Possible solutions include atomic conditional updates, unique constraints and suitable transaction locking.
+
+##### Q106. What is normalization?
+
+Normalization is the process of organizing relational data to reduce unnecessary duplication and prevent inconsistent updates.
+
+##### Q107. Explain 1NF, 2NF, 3NF and BCNF.
+
+| Normal form | Requirement |
+|---|---|
+| 1NF | Each attribute contains a single value from its domain |
+| 2NF | 1NF and no partial dependency of a non-prime attribute on a candidate key |
+| 3NF | Removes problematic transitive dependencies of non-key information |
+| BCNF | Every determinant of a nontrivial functional dependency is a super key |
+
+##### Q108. Explain normalization using an example.
+
+Consider:
+
+| StudentID | StudentName | DeptID | DeptName |
+|---:|---|---:|---|
+| 1 | Chirag | 10 | CSE |
+| 2 | Aakash | 10 | CSE |
+
+Department information is repeated.
+
+The dependency is:
+
+\[
+StudentID\rightarrow DeptID\rightarrow DeptName
+\]
+
+Split the data into two tables.
+
+**Students**
+
+| StudentID | StudentName | DeptID |
+|---:|---|---:|
+| 1 | Chirag | 10 |
+| 2 | Aakash | 10 |
+
+**Departments**
+
+| DeptID | DeptName |
+|---:|---|
+| 10 | CSE |
+
+The department name now needs to be updated in only one place.
+
+##### Q109. What is denormalization?
+
+Denormalization intentionally introduces selected duplicated or precomputed information to improve read performance.
+
+For example, storing a precomputed order total can reduce repeated calculations.
+
+The disadvantage is additional consistency maintenance when underlying information changes.
+
+##### Q110. What is ORM?
+
+ORM stands for Object Relational Mapping.
+
+It connects programming-language objects with relational database tables.
+
+| Programming concept | Database concept |
+|---|---|
+| Class or model | Table |
+| Object | Row |
+| Property | Column |
+| Relationship | Foreign-key association |
+
+##### Q111. What is SQLAlchemy?
+
+SQLAlchemy is a Python SQL toolkit and ORM.
+
+In TestForge AI, it manages models such as:
+
+- User
+- Project
+- ProjectFile
+- GeneratedTest
+- TestRun
+- TestCase
+- TestData
+
+It manages sessions, relationships, queries and transactions.
+
+##### Q112. What is Prisma ORM?
+
+Prisma is a database toolkit commonly used in TypeScript and Node.js applications.
+
+Important components include:
+
+- Prisma Schema
+- Prisma Client
+- Prisma Migrate
+
+It provides generated, type-safe database queries based on the defined data models.
+
+##### Q113. What is a Prisma schema?
+
+A Prisma schema describes database models, fields, types and relationships.
+
+Example:
+
+```prisma
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  projects Project[]
+}
+
+model Project {
+  id      Int    @id @default(autoincrement())
+  name    String
+  ownerId Int
+
+  owner User @relation(
+    fields: [ownerId],
+    references: [id]
+  )
+}
+```
+
+This represents a one-to-many relationship between users and projects.
+
+##### Q114. What is the difference between SQLAlchemy and Prisma?
+
+| SQLAlchemy | Prisma |
+|---|---|
+| Python ecosystem | TypeScript and JavaScript ecosystem |
+| Python-based models or mappings | Declarative Prisma schema |
+| Session-based ORM operations | Generated Prisma Client |
+| Commonly paired with Alembic | Uses Prisma Migrate |
+| Used in TestForge AI | Relevant to your NestJS internship work |
+
+##### Q115. What is a database migration?
+
+A migration is a version-controlled change to the database structure.
+
+Examples include:
+
+- Creating a table.
+- Adding a column.
+- Adding an index.
+- Changing a constraint.
+- Creating a relationship.
+
+Migrations allow development and production environments to maintain consistent database structures.
+
+##### Q116. What is the difference between ORM and raw SQL?
+
+| ORM | Raw SQL |
+|---|---|
+| Works through language objects | Uses SQL directly |
+| Reduces repetitive query code | Provides direct query control |
+| Can provide generated type safety | Requires explicit result handling |
+| Useful for routine CRUD | Useful for complex or optimized queries |
+| Can hide inefficient query patterns | Requires more database knowledge |
+
+##### Q117. What is connection pooling?
+
+Connection pooling maintains reusable database connections.
+
+Instead of establishing a completely new connection for every request, an application borrows a connection and returns it after use.
+
+Benefits include:
+
+- Reduced connection overhead.
+- Improved response time.
+- Controlled database concurrency.
+- Better resource utilization.
+
+##### Q118. What is the N+1 query problem?
+
+Suppose an application retrieves 100 users.
+
+It first executes one query to retrieve users and then executes one additional query for each user's projects.
+
+\[
+TotalQueries=1+100=101
+\]
+
+Possible solutions include:
+
+- Eager loading
+- Joins
+- Batched relationship loading
+- Explicitly selecting required relationships
+
+##### Q119. What is SQL injection and how is it prevented?
+
+SQL injection occurs when untrusted input changes the intended structure of an SQL query.
+
+Preventive techniques include:
+
+- Parameterized queries.
+- Safe ORM query methods.
+- Input validation.
+- Restricted database privileges.
+- Avoiding direct concatenation of untrusted input into SQL.
+
+Using an ORM still requires care when writing custom raw SQL.
+
+---
+
+### 7. JavaScript Fundamentals
+
+##### Q120. What is JavaScript?
+
+JavaScript is a dynamically typed, high-level programming language used for browser applications, backend development and asynchronous programming.
+
+It supports:
+
+- Object-oriented programming
+- Functional programming
+- Event-driven programming
+- Asynchronous operations
+
+##### Q121. What is the difference between var, let and const?
+
+| Feature | var | let | const |
+|---|---|---|---|
+| Scope | Function | Block | Block |
+| Redeclaration in same scope | Allowed in typical cases | No | No |
+| Reassignment | Yes | Yes | No |
+| Initialization required at declaration | No | No | Yes |
+| Access before declaration | Usually `undefined` | ReferenceError | ReferenceError |
+
+##### Q122. What is hoisting?
+
+Hoisting describes how JavaScript processes declarations before executing statements.
+
+```javascript
+console.log(x);
+var x = 10;
+```
+
+**Output**
+
+```text
+undefined
+```
+
+The `var` declaration is initialized with `undefined` before execution reaches the assignment.
+
+##### Q123. What is the Temporal Dead Zone?
+
+The Temporal Dead Zone is the period between entering a scope and initializing a `let` or `const` variable.
+
+```javascript
+console.log(x);
+let x = 10;
+```
+
+**Error**
+
+```text
+ReferenceError: Cannot access 'x' before initialization
+```
+
+##### Q124. What are JavaScript data types?
+
+**Primitive types**
+
+- Number
+- String
+- Boolean
+- Undefined
+- Null
+- BigInt
+- Symbol
+
+**Object types**
+
+- Objects
+- Arrays
+- Functions
+- Dates
+- Maps
+- Sets
+
+##### Q125. What is the difference between `==` and `===`?
+
+| `==` | `===` |
+|---|---|
+| Performs type coercion where applicable | Uses strict equality |
+| Can compare converted values | Requires matching types |
+
+```javascript
+console.log(5 == "5");
+console.log(5 === "5");
+console.log(null == undefined);
+console.log(null === undefined);
+```
+
+**Output**
+
+```text
+true
+false
+true
+false
+```
+
+##### Q126. What is the difference between null and undefined?
+
+| null | undefined |
+|---|---|
+| Explicit absence of a value | Missing or uninitialized value |
+| Commonly assigned intentionally | Common default for missing information |
+| `typeof null` returns `"object"` | `typeof undefined` returns `"undefined"` |
+
+##### Q127. Can we modify an array declared using const?
+
+Yes. `const` prevents reassignment of the variable binding.
+
+```javascript
+const numbers = [1, 2, 3];
+
+numbers.push(4);
+
+console.log(numbers);
+```
+
+**Output**
+
+```text
+[1, 2, 3, 4]
+```
+
+The following reassignment is invalid:
+
+```javascript
+numbers = [5, 6];
+```
+
+##### Q128. What is the difference between normal functions and arrow functions?
+
+| Normal function | Arrow function |
+|---|---|
+| Has its own dynamic `this` binding | Uses surrounding `this` |
+| Can generally be used as a constructor when constructible | Cannot be used with `new` |
+| Has its own `arguments` object | No own `arguments` object |
+| Function declarations are hoisted | Depends on variable declaration |
+
+Example:
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+
+const multiply = (a, b) => a * b;
+
+console.log(add(2, 3));
+console.log(multiply(2, 3));
+```
+
+**Output**
+
+```text
+5
+6
+```
+
+##### Q129. What is a closure?
+
+A closure allows a function to retain access to variables from its surrounding lexical scope.
+
+```javascript
+function createCounter() {
+  let count = 0;
+
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const counter = createCounter();
+
+console.log(counter());
+console.log(counter());
+console.log(counter());
+```
+
+**Output**
+
+```text
+1
+2
+3
+```
+
+The returned function retains access to `count` even after `createCounter()` finishes.
+
+##### Q130. What is destructuring?
+
+Destructuring extracts values from arrays or properties from objects into variables.
+
+```javascript
+const user = {
+  name: "Chirag",
+  city: "Vadodara"
+};
+
+const { name, city } = user;
+
+const numbers = [10, 20, 30];
+const [a, b] = numbers;
+
+console.log(name, city);
+console.log(a, b);
+```
+
+**Output**
+
+```text
+Chirag Vadodara
+10 20
+```
+
+##### Q131. What is the difference between spread and rest operators?
+
+Both use `...`.
+
+**Spread** expands values.
+
+```javascript
+const a = [1, 2];
+const b = [...a, 3];
+
+console.log(b);
+```
+
+Output:
+
+```text
+[1, 2, 3]
+```
+
+**Rest** collects values.
+
+```javascript
+function total(...values) {
+  return values.reduce((sum, x) => sum + x, 0);
+}
+
+console.log(total(1, 2, 3));
+```
+
+Output:
+
+```text
+6
+```
+
+##### Q132. Explain map(), filter(), reduce() and forEach().
+
+| Function | Purpose | Return value |
+|---|---|---|
+| `map()` | Transform elements | New array |
+| `filter()` | Select matching elements | New array |
+| `reduce()` | Combine elements | Accumulated result |
+| `forEach()` | Perform operations on elements | `undefined` |
+| `find()` | Find first matching element | Element or `undefined` |
+| `some()` | Check whether any element matches | Boolean |
+| `every()` | Check whether all elements match | Boolean |
+
+##### Q133. Given test execution data, find the IDs with coverage of at least 80% and calculate average coverage.
+
+```javascript
+const runs = [
+  { id: 1, score: 60 },
+  { id: 2, score: 90 }
+];
+
+const ids = runs
+  .filter(r => r.score >= 80)
+  .map(({ id }) => id);
+
+const sum = runs.reduce(
+  (s, r) => s + r.score,
+  0
+);
+
+console.log(ids, sum / runs.length);
+```
+
+**Verified output**
+
+```text
+[2] 75
+```
+
+**Time complexity:** O(n).
+
+**Auxiliary space:** O(n) for the filtered and mapped arrays.
+
+##### Q134. What is a Promise?
+
+A Promise represents the eventual result of an asynchronous operation.
+
+It has three states:
+
+| State | Meaning |
+|---|---|
+| Pending | Operation is incomplete |
+| Fulfilled | Operation succeeded |
+| Rejected | Operation failed |
+
+##### Q135. What is async/await in JavaScript?
+
+`async/await` provides a readable way to work with Promises.
+
+```javascript
+async function getData() {
+  try {
+    const result = await Promise.resolve("Success");
+    console.log(result);
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+getData();
+```
+
+**Output**
+
+```text
+Success
+```
+
+An `async` function returns a Promise.
+
+##### Q136. What is the difference between Promise.all and Promise.allSettled?
+
+| `Promise.all()` | `Promise.allSettled()` |
+|---|---|
+| Rejects when one input rejects | Waits for every input to settle |
+| Returns fulfillment values on success | Returns outcome objects for each input |
+| Useful when every result is required | Useful for independent operations |
+
+##### Q137. Predict the output of the following JavaScript code.
+
+```javascript
+console.log("A");
+
+setTimeout(() => console.log("B"), 0);
+
+Promise.resolve().then(() => console.log("C"));
+
+console.log("D");
+```
+
+**Verified output**
+
+```text
+A
+D
+C
+B
+```
+
+**Reasoning**
+
+1. Synchronous operations print A and D.
+2. The Promise callback executes through the microtask queue.
+3. The timer callback executes afterward.
+
+##### Q138. Predict the output of async/await execution.
+
+```javascript
+async function run() {
+  console.log(1);
+
+  await Promise.resolve();
+
+  console.log(2);
+}
+
+console.log(3);
+run();
+console.log(4);
+```
+
+**Verified output**
+
+```text
+3
+1
+4
+2
+```
+
+Execution continues synchronously until `await`. The remaining part of the asynchronous function resumes through a microtask.
+
+##### Q139. Predict the output of a loop using var.
+
+```javascript
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+```
+
+**Verified output**
+
+```text
+3
+3
+3
+```
+
+All callbacks refer to the same function-scoped variable. The loop finishes with `i = 3` before the callbacks execute.
+
+##### Q140. What happens if var is replaced with let?
+
+```javascript
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+```
+
+**Verified output**
+
+```text
+0
+1
+2
+```
+
+`let` creates a separate binding for each loop iteration.
+
+---
+
+### 8. TypeScript
+
+##### Q141. What is TypeScript?
+
+TypeScript is a programming language built on JavaScript that adds static type checking and additional development features.
+
+TypeScript is commonly compiled into JavaScript.
+
+##### Q142. What is the difference between JavaScript and TypeScript?
+
+| JavaScript | TypeScript |
+|---|---|
+| Dynamically typed | Supports static type checking |
+| Type errors often appear during execution | Detects many type errors before execution |
+| No native interface declarations | Supports interfaces |
+| No native generic type declarations | Supports generics |
+| Direct JavaScript execution | Commonly requires compilation or type stripping |
+
+##### Q143. Why did you use TypeScript in backend development?
+
+- Detects many programming mistakes early.
+- Improves autocomplete and navigation.
+- Defines API data structures.
+- Simplifies refactoring.
+- Improves maintainability.
+- Integrates effectively with NestJS and Prisma.
+
+##### Q144. What are interfaces in TypeScript?
+
+An interface defines the expected structure of an object.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+  email?: string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Chirag"
+};
+
+console.log(user.name);
+```
+
+**Output**
+
+```text
+Chirag
+```
+
+The `?` symbol makes `email` optional.
+
+##### Q145. What is the difference between type and interface?
+
+| Interface | Type |
+|---|---|
+| Commonly used for object structures | Supports objects, unions, tuples and aliases |
+| Supports declaration merging | Generally cannot be redeclared |
+| Supports `extends` | Supports intersections using `&` |
+
+Example:
+
+```typescript
+type Role = "admin" | "employee";
+
+interface User {
+  name: string;
+  role: Role;
+}
+```
+
+##### Q146. What is the difference between any, unknown and never?
+
+| Type | Meaning |
+|---|---|
+| `any` | Disables many type checks |
+| `unknown` | Can hold any value but requires narrowing before use |
+| `never` | Represents values that cannot occur normally |
+| `void` | Commonly used when a function has no meaningful return value |
+
+##### Q147. What is a union type?
+
+A union type allows a value to belong to one of several permitted types.
+
+```typescript
+let id: number | string;
+
+id = 101;
+id = "USR101";
+```
+
+Both assignments are valid.
+
+##### Q148. What are generics?
+
+Generics allow functions and classes to work with different types while preserving type information.
+
+```typescript
+function identity<T>(value: T): T {
+  return value;
+}
+
+console.log(identity<number>(10));
+console.log(identity<string>("Chirag"));
+```
+
+**Output**
+
+```text
+10
+Chirag
+```
+
+##### Q149. Write a TypeScript program using interfaces, classes and generics.
+
+**Problem:** Create a reusable store that finds records by ID.
+
+```typescript
+interface Run {
+  id: number;
+  status: "passed" | "failed";
+}
+
+class Store<T extends { id: number }> {
+  constructor(private items: T[]) {}
+
+  find(id: number): T | undefined {
+    return this.items.find(
+      item => item.id === id
+    );
+  }
+}
+
+const runs = new Store<Run>([
+  { id: 1, status: "passed" }
+]);
+
+console.log(runs.find(1)?.status);
+
+console.log(
+  runs.find(2)?.status ?? "Missing"
+);
+```
+
+**Verified output**
+
+```text
+passed
+Missing
+```
+
+**Explanation**
+
+- `Run` defines the record structure.
+- `T` allows reuse with different record types.
+- `extends` requires every record to contain an ID.
+- `?.` safely accesses a possibly missing object.
+- `??` supplies a fallback for null or undefined.
+
+**Time complexity:** O(n) for each search.
+
+**Auxiliary space:** O(1) per search.
+
+##### Q150. What are public, private and protected access modifiers?
+
+| Modifier | Accessibility |
+|---|---|
+| public | Accessible from anywhere |
+| private | Accessible within the declaring class |
+| protected | Accessible within the class and subclasses |
+| readonly | Restricts reassignment after initialization |
+
+TypeScript's ordinary `private` modifier is primarily enforced by type checking. JavaScript `#privateField` provides runtime private-field semantics.
+
+##### Q151. What is the difference between compile-time and runtime errors?
+
+| Compile-time error | Runtime error |
+|---|---|
+| Detected during checking or compilation | Occurs during execution |
+| Incorrect type assignment | Invalid runtime input |
+| Missing required property | Failed network request |
+| Invalid syntax | Accessing an unavailable object |
+
+##### Q152. Does TypeScript automatically validate incoming API data?
+
+No.
+
+TypeScript's type annotations are generally removed during compilation.
+
+External JSON can still contain incorrect values.
+
+Runtime validation is performed using mechanisms such as:
+
+- NestJS validation pipes
+- `class-validator`
+- Zod
+- Pydantic in Python applications
+
+---
+
+### 9. Git and GitHub
+
+##### Q153. What is Git?
+
+Git is a distributed version control system used to track source-code changes.
+
+It supports:
+
+- Change history
+- Branching
+- Merging
+- Collaboration
+- Version recovery
+- Distributed development
+
+##### Q154. What is the difference between Git and GitHub?
+
+| Git | GitHub |
+|---|---|
+| Version control software | Repository hosting and collaboration platform |
+| Can operate locally | Provides remote repository services |
+| Manages commits and branches | Provides pull requests, issues and Actions |
+| Command-line and GUI support | Web interface and APIs |
+
+##### Q155. Explain working directory, staging area and repository.
+
+```mermaid
+flowchart TD
+    A["Working directory"] -->|"git add"| B["Staging area"]
+    B -->|"git commit"| C["Local repository"]
+    C -->|"git push"| D["Remote repository"]
+    D -->|"git fetch"| E["Remote-tracking references"]
+    E -->|"Merge or rebase"| C
+```
+
+- **Working directory:** Current project files.
+- **Staging area:** Changes selected for the next commit.
+- **Local repository:** Local commit history.
+- **Remote repository:** Shared repository hosted on a server.
+
+##### Q156. What is a commit?
+
+A commit records a snapshot of the staged project state.
+
+It includes information such as:
+
+- Commit identifier
+- Author
+- Commit message
+- Timestamp
+- Parent commit reference
+- Project snapshot
+
+##### Q157. What is a branch?
+
+A branch is a movable reference to a commit.
+
+It allows developers to work on features, fixes or experiments independently.
+
+Example:
+
+```bash
+git switch -c feature/login
+```
+
+This creates and switches to a new branch.
+
+##### Q158. What are the most important Git commands?
+
+| Command | Purpose |
+|---|---|
+| `git init` | Initialize repository |
+| `git clone URL` | Copy remote repository |
+| `git status` | Check current changes |
+| `git add file.py` | Stage a file |
+| `git add.` | Stage changes under the current directory |
+| `git commit -m "message"` | Create commit |
+| `git log --oneline` | View compact history |
+| `git diff` | View unstaged changes |
+| `git diff --staged` | View staged changes |
+| `git branch` | List local branches |
+| `git switch branch` | Switch branch |
+| `git switch -c name` | Create and switch branch |
+| `git fetch` | Download remote changes |
+| `git pull` | Fetch and integrate changes |
+| `git push` | Publish local commits |
+| `git merge branch` | Merge branches |
+| `git stash` | Temporarily store tracked changes |
+| `git stash pop` | Restore stashed changes and remove a successfully applied entry |
+
+##### Q159. What is the difference between Git fetch and pull?
+
+| Fetch | Pull |
+|---|---|
+| Downloads remote information | Downloads and integrates changes |
+| Leaves the current branch unchanged | Can change the current branch |
+| Useful for inspecting remote changes | Useful for updating local work |
+
+##### Q160. What is the difference between merge and rebase?
+
+| Merge | Rebase |
+|---|---|
+| Combines development histories | Reapplies commits onto a new base |
+| Can create a merge commit | Creates rewritten commits |
+| Preserves existing commit identities | Changes identities of replayed commits |
+| Often preferred for shared history | Useful for cleaning private development history |
+
+##### Q161. What is a merge conflict?
+
+A merge conflict occurs when Git cannot automatically combine competing changes.
+
+For example, two branches modify the same part of a function differently.
+
+Resolution involves:
+
+1. Inspecting conflicting files.
+2. Selecting or combining the correct changes.
+3. Removing conflict markers.
+4. Testing the result.
+5. Staging resolved files.
+6. Completing the merge or rebase.
+
+##### Q162. What is the difference between reset and revert?
+
+| Reset | Revert |
+|---|---|
+| Moves a branch reference to another commit | Creates a new commit reversing earlier changes |
+| Can rewrite local branch history | Preserves existing history |
+| Can affect staged and working changes | Generally safer for shared branches |
+
+##### Q163. Explain soft, mixed and hard reset.
+
+| Reset mode | Branch reference | Staging area | Working files |
+|---|---|---|---|
+| Soft | Moves | Preserved | Preserved |
+| Mixed | Moves | Reset | Preserved |
+| Hard | Moves | Reset | Reset to target commit |
+
+Hard reset can discard uncommitted tracked changes.
+
+##### Q164. What is a pull request?
+
+A pull request proposes integrating changes from one branch into another.
+
+It supports:
+
+- Code review
+- Automated checks
+- Technical discussion
+- Approval
+- Controlled merging
+
+##### Q165. Why do development teams use separate dev, staging and main branches?
+
+| Branch | Typical responsibility |
+|---|---|
+| dev | Active development and integration |
+| staging | Pre-release testing |
+| main | Stable production-ready code |
+
+A typical workflow is:
+
+\[
+Development\rightarrow Staging\rightarrow Production
+\]
+
+Pull requests and automated checks help validate changes between environments.
+
+##### Q166. What is GitHub Actions?
+
+GitHub Actions automates repository workflows using YAML configuration files.
+
+Important terms include:
+
+| Term | Meaning |
+|---|---|
+| Workflow | Complete automation process |
+| Trigger | Event starting the workflow |
+| Job | Group of execution steps |
+| Step | Individual operation |
+| Runner | Machine executing the job |
+| Artifact | Generated file retained by the workflow |
+| Secret | Protected configuration value |
+
+##### Q167. What is the difference between CI and CD?
+
+| Continuous Integration | Continuous Delivery | Continuous Deployment |
+|---|---|---|
+| Automatically builds and tests changes | Prepares validated releases | Automatically releases validated changes |
+| Detects integration problems | Production release can require approval | Production release occurs automatically |
+| Example — Run pytest | Example — Prepare deployment image | Example — Deploy approved build automatically |
+
+##### Q168. Write a basic GitHub Actions workflow for Python automated testing.
+
+```yaml
+name: API tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: python -m pip install -r requirements-dev.txt
+
+      - run: python -m pytest -q
+```
+
+This workflow:
+
+1. Starts on a push or pull request.
+2. Checks out the repository.
+3. Configures Python.
+4. Installs dependencies.
+5. Executes automated tests.
+
+A test failure normally causes the job to fail.
+
+---
+
+### 10. Docker and Containerization
+
+##### Q169. What is Docker?
+
+Docker is a containerization platform used to package applications with their dependencies into portable execution environments.
+
+It helps maintain consistent application behaviour across development, testing and deployment environments.
+
+##### Q170. What is the difference between containers and virtual machines?
+
+| Container | Virtual machine |
+|---|---|
+| Shares the host kernel | Runs a separate guest OS and kernel |
+| Generally lightweight | Generally heavier |
+| Usually starts quickly | Usually takes longer to start |
+| Lower resource overhead | Higher resource overhead |
+| Process-level isolation | Virtualized hardware and OS isolation |
+
+##### Q171. What is the difference between a Docker image and a container?
+
+| Image | Container |
+|---|---|
+| Packaged application template | Created instance of an image |
+| Contains read-only image layers | Adds a writable container layer |
+| Built using Dockerfile instructions | Created using Docker commands |
+| Can create multiple containers | Has its own lifecycle |
+
+A useful analogy is that an image is similar to a class and a container is similar to an object.
+
+##### Q172. What is a Dockerfile?
+
+A Dockerfile contains instructions for building a Docker image.
+
+Important instructions include:
+
+| Instruction | Purpose |
+|---|---|
+| FROM | Select base image |
+| WORKDIR | Set working directory |
+| COPY | Copy files into image |
+| RUN | Execute a build-time command |
+| ENV | Define environment variables |
+| USER | Set execution user |
+| EXPOSE | Document an intended container port |
+| CMD | Define default startup command |
+| ENTRYPOINT | Define the main executable |
+
+##### Q173. Write a Dockerfile for an ML application using FastAPI.
+
+```dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY main.py .
+
+USER 10001
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+**Explanation**
+
+1. Select a Python base image.
+2. Create the application working directory.
+3. Copy dependency requirements.
+4. Install required packages.
+5. Copy the application.
+6. Run using a non-root user.
+7. Start Uvicorn on port 8000.
+
+##### Q174. What is the difference between RUN, CMD and ENTRYPOINT?
+
+| Instruction | Execution time | Purpose |
+|---|---|---|
+| RUN | Image build | Install dependencies or prepare files |
+| CMD | Container startup | Default command or arguments |
+| ENTRYPOINT | Container startup | Main executable |
+
+##### Q175. What is Docker port mapping?
+
+Port mapping connects a host port to a container port.
+
+```bash
+docker run -p 8080:8000 prediction-api
+```
+
+| Port | Meaning |
+|---|---|
+| 8080 | Host port |
+| 8000 | Container port |
+
+The application can be accessed locally through:
+
+```text
+http://localhost:8080
+```
+
+`EXPOSE` alone does not publish a host port.
+
+##### Q176. What is a Docker volume?
+
+A Docker volume stores persistent information outside a container's writable layer.
+
+Examples include:
+
+- PostgreSQL database files
+- Uploaded images
+- Trained model files
+- Generated reports
+
+A named volume can preserve information when an application container is replaced.
+
+##### Q177. What is the difference between a volume and a bind mount?
+
+| Volume | Bind mount |
+|---|---|
+| Managed by Docker | Uses a specified host path |
+| Convenient for persistent application data | Useful for local source-code development |
+| Independent of a specific project directory | Depends on host directory structure |
+
+##### Q178. What is a Docker network?
+
+A Docker network allows containers to communicate.
+
+For example, a backend and PostgreSQL service connected through Docker Compose can communicate using the database service name.
+
+```text
+postgresql://user:password@db:5432/app
+```
+
+Here, `db` represents the database service hostname within the Compose network.
+
+##### Q179. What is Docker Compose?
+
+Docker Compose defines and manages containerized services using a YAML file.
+
+It can configure:
+
+- Application services
+- Databases
+- Workers
+- Networks
+- Volumes
+- Environment variables
+- Port mappings
+
+##### Q180. Write a basic Docker Compose configuration for the FastAPI prediction service.
+
+```yaml
+services:
+  api:
+    build: .
+
+    ports:
+      - "127.0.0.1:8080:8000"
+
+    environment:
+      OMP_NUM_THREADS: "1"
+```
+
+Start the service using:
+
+```bash
+docker compose up --build
+```
+
+The application is intended to become available at:
+
+```text
+http://127.0.0.1:8080/docs
+```
+
+##### Q181. What are the important Docker commands?
+
+| Command | Purpose |
+|---|---|
+| `docker build -t app.` | Build image |
+| `docker images` | List images |
+| `docker run app` | Create and start container |
+| `docker ps` | List running containers |
+| `docker ps -a` | List all containers |
+| `docker logs container` | Display application logs |
+| `docker exec -it container sh` | Open a shell in a running container |
+| `docker stop container` | Stop container |
+| `docker start container` | Start an existing container |
+| `docker rm container` | Remove a container |
+| `docker volume ls` | List volumes |
+| `docker network ls` | List networks |
+| `docker compose up -d` | Start services in background |
+| `docker compose down` | Stop and remove Compose containers and associated default networks |
+
+##### Q182. What is Docker layer caching?
+
+Docker can reuse previously built layers when their instructions and relevant inputs remain unchanged.
+
+For Python applications, dependency files are commonly copied before frequently changing application code.
+
+```dockerfile
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY main.py .
+```
+
+Changing only `main.py` can allow the dependency installation layer to be reused.
+
+##### Q183. Why is Docker useful for ML applications?
+
+ML applications frequently depend on specific versions of:
+
+- Python
+- NumPy
+- OpenCV
+- scikit-learn
+- Deep learning frameworks
+- System libraries
+
+Docker helps reproduce these dependencies, simplify deployment and reduce environment-related failures.
+
+##### Q184. What is the difference between Docker and a Python virtual environment?
+
+| Python virtual environment | Docker |
+|---|---|
+| Isolates Python packages | Isolates application processes and filesystem environment |
+| Uses host operating-system environment | Packages user-space system dependencies |
+| Mainly Python-specific | Supports different languages and applications |
+| Lightweight development setup | Useful for consistent deployment |
+
+---
+
+### 11. Software Testing and API Testing
+
+##### Q185. What is the difference between unit, integration and end-to-end testing?
+
+| Unit testing | Integration testing | End-to-end testing |
+|---|---|---|
+| Tests individual functions | Tests interaction between components | Tests complete application workflows |
+| Usually fast | Moderate execution time | Generally slower |
+| Dependencies can be mocked | Often uses multiple real components | Exercises the complete user flow |
+| Example — Risk formula | API with database | Login through browser and access dashboard |
+
+##### Q186. What is a test case?
+
+A test case describes a condition or scenario used to verify application behaviour.
+
+Important components include:
+
+- Test case ID
+- Objective
+- Preconditions
+- Input data
+- Execution steps
+- Expected result
+- Actual result
+- Pass or fail status
+
+##### Q187. What is the difference between verification and validation?
+
+| Verification | Validation |
+|---|---|
+| Checks whether implementation follows the specification | Checks whether the solution satisfies intended requirements |
+| Reviews, inspections and static checks are common | Execution and acceptance testing are common |
+| Are we building the product correctly? | Are we building the right product? |
+
+##### Q188. What is regression testing?
+
+Regression testing checks whether existing functionality continues to work after modifications.
+
+For example, changing the face recognition threshold should not break image upload, face detection or recognition logging.
+
+##### Q189. What is the difference between black-box and white-box testing?
+
+| Black-box testing | White-box testing |
+|---|---|
+| Based on external behaviour | Based on implementation details |
+| Internal code knowledge is unnecessary | Uses source-code knowledge |
+| Input and output focused | Statements, conditions and branches |
+| Example — Login API testing | Example — Testing every validation branch |
+
+##### Q190. What is an assertion?
+
+An assertion checks whether actual behaviour matches expected behaviour.
+
+```python
+assert calculate_total(100, 2) == 200
+```
+
+A failed assertion produces a test failure.
+
+##### Q191. What is a pytest fixture?
+
+A fixture provides reusable setup, objects or test information.
+
+For example:
+
+```python
+import pytest
+
+@pytest.fixture
+def sample_data():
+    return [10, 20, 30]
+
+def test_average(sample_data):
+    assert sum(sample_data) / len(sample_data) == 20
+```
+
+Fixtures are commonly used for database sessions, test clients and reusable model inputs.
+
+##### Q192. What is parameterization?
+
+Parameterization executes one test function against multiple input combinations.
+
+```python
+import pytest
+
+@pytest.mark.parametrize("value, expected", [
+    (2, 4),
+    (3, 9),
+    (-4, 16)
+])
+def test_square(value, expected):
+    assert value ** 2 == expected
+```
+
+This produces three test executions.
+
+##### Q193. What is mocking?
+
+Mocking replaces a real dependency with a controlled test substitute.
+
+Examples include:
+
+- Mock Gemini responses.
+- Mock database calls.
+- Mock email delivery.
+- Mock prediction services.
+
+This allows testing application behaviour without depending on external availability or incurring API costs.
+
+##### Q194. What is the difference between a mock, stub and spy?
+
+| Test double | Purpose |
+|---|---|
+| Stub | Returns predefined information |
+| Mock | Simulates behaviour and can verify expected interactions |
+| Spy | Records interactions with a function, sometimes while retaining real behaviour |
+| Fake | Provides a simplified working implementation |
+
+##### Q195. Write an automated test for the FastAPI prediction endpoint.
+
+**Problem:** Verify a valid flower measurement and reject zero or negative measurements.
+
+**Approach:** Use FastAPI's `TestClient`, a pytest fixture and parameterized inputs with the application from Q32.
+
+```python
+import pytest
+from fastapi.testclient import TestClient
+from main import app
+
+
+@pytest.fixture
+def client():
+    return TestClient(app)
+
+
+@pytest.mark.parametrize("length, expected", [
+    (5.1, 200),
+    (0, 422),
+    (-1, 422)
+])
+def test_prediction(client, length, expected):
+    data = {
+        "sepal_length": length,
+        "sepal_width": 3.5,
+        "petal_length": 1.4,
+        "petal_width": 0.2
+    }
+
+    response = client.post(
+        "/predict",
+        json=data
+    )
+
+    assert response.status_code == expected
+
+    if expected == 200:
+        assert response.json() == {
+            "species": "setosa"
+        }
+```
+
+**Verified execution**
+
+```text
+3 passed
+```
+
+The test checks both input validation and a known prediction result.
+
+##### Q196. What is Playwright?
+
+Playwright is a browser automation framework used for testing web applications.
+
+It supports:
+
+- Browser navigation
+- Form submission
+- Button clicks
+- UI assertions
+- Browser contexts
+- Multiple browser engines
+- Automatic waiting
+
+In TestForge AI, Gemini generates Playwright scripts from manual testing descriptions.
+
+##### Q197. What is Jest?
+
+Jest is a JavaScript testing framework commonly used with JavaScript, TypeScript, Node.js and NestJS applications.
+
+Features include:
+
+- Test suites
+- Assertions
+- Mock functions
+- Setup and cleanup hooks
+- Coverage measurement
+- Asynchronous testing
+
+##### Q198. Explain important Jest functions.
+
+| Function | Purpose |
+|---|---|
+| `describe()` | Group related tests |
+| `test()` or `it()` | Define individual tests |
+| `expect()` | Create an assertion |
+| `toBe()` | Compare using `Object.is` semantics |
+| `toEqual()` | Compare object structures |
+| `beforeEach()` | Run setup before each test |
+| `afterEach()` | Run cleanup after each test |
+| `beforeAll()` | Run setup once |
+| `afterAll()` | Run final cleanup |
+| `jest.fn()` | Create a mock function |
+| `jest.spyOn()` | Observe or replace an existing method |
+
+##### Q199. What is the difference between `toBe()` and `toEqual()`?
+
+```javascript
+const a = { name: "Chirag" };
+const b = { name: "Chirag" };
+```
+
+```javascript
+expect(a).toBe(b);
+```
+
+This fails because the objects have different references.
+
+```javascript
+expect(a).toEqual(b);
+```
+
+This passes because their object structures and values match.
+
+##### Q200. What is Supertest?
+
+Supertest is a Node.js library used to send HTTP requests to an application and verify its responses during automated testing.
+
+It can check:
+
+- HTTP status codes
+- Response bodies
+- Headers
+- Authentication behaviour
+- Validation errors
+- API permissions
+
+##### Q201. What is the difference between Jest, Supertest, pytest and Playwright?
+
+| Tool | Main purpose | Ecosystem |
+|---|---|---|
+| Jest | Automated testing and assertions | JavaScript/TypeScript |
+| Supertest | HTTP API testing | Node.js |
+| pytest | Automated Python testing | Python |
+| Playwright | Browser and UI automation | Multiple languages |
+
+##### Q202. Write an API test using Express, Jest and Supertest.
+
+**Problem:** Create an API that verifies whether test coverage meets an 80% target. Reject invalid coverage values.
+
+```javascript
+const express = require("express");
+const request = require("supertest");
+
+const app = express();
+
+app.use(express.json());
+
+app.post("/runs", (req, res) => {
+  const score = req.body?.coverage;
+
+  if (
+    !Number.isInteger(score) ||
+    score < 0 ||
+    score > 100
+  ) {
+    return res.status(400).json({
+      error: "Invalid coverage"
+    });
+  }
+
+  return res.status(200).json({
+    meetsTarget: score >= 80
+  });
+});
+
+test.each([
+  [79, false],
+  [80, true]
+])("coverage %i", async (score, ok) => {
+  await request(app)
+    .post("/runs")
+    .send({ coverage: score })
+    .expect(200, { meetsTarget: ok });
+});
+
+test("rejects invalid coverage", async () => {
+  await request(app)
+    .post("/runs")
+    .send({ coverage: 101 })
+    .expect(400, {
+      error: "Invalid coverage"
+    });
+});
+```
+
+**Verified output**
+
+```text
+Test Suites: 1 passed
+Tests:       3 passed
+```
+
+| Input | Expected HTTP status | Result |
+|---:|---:|---|
+| 79 | 200 | Target not achieved |
+| 80 | 200 | Target achieved |
+| 101 | 400 | Invalid coverage |
+
+##### Q203. How would you test a protected NestJS API?
+
+I would prepare test cases for:
+
+| Scenario | Expected behaviour |
+|---|---|
+| Valid authenticated user | Successful response |
+| Missing access token | 401 |
+| Invalid access token | 401 |
+| Expired access token | 401 |
+| Insufficient permissions | 403 |
+| Invalid request body | 400 or configured validation status |
+| Nonexistent resource | 404 |
+| Duplicate unique record | 409 or documented conflict response |
+| Cross-tenant resource request | Access denied without disclosing protected information |
+
+Jest can organize the tests, while Supertest sends the HTTP requests.
+
+##### Q204. How would you test database operations during integration testing?
+
+I would:
+
+1. Use a separate testing database.
+2. Apply the required migrations.
+3. Insert controlled test information.
+4. Execute API requests.
+5. Verify response data.
+6. Verify stored database changes.
+7. Clean up or roll back test information.
+8. Close database connections.
+
+##### Q205. What is test coverage?
+
+Test coverage measures the extent to which tests execute application code.
+
+\[
+Coverage=\frac{Executed\ Statements}{Total\ Executable\ Statements}\times100
+\]
+
+For 240 executed statements out of 300:
+
+\[
+Coverage=\frac{240}{300}\times100=80\%
+\]
+
+Coverage is useful for identifying untested areas. Meaningful assertions are still required to detect incorrect behaviour.
+
+---
+
+### 12. Resume AI/ML Skills — Interview Connections
+
+##### Q206. How would you briefly explain your AI and Machine Learning skills?
+
+| Skill | Interview-ready explanation |
+|---|---|
+| Supervised learning | Learning from labeled examples to predict outputs |
+| Unsupervised learning | Discovering patterns in unlabeled data |
+| Classification | Predicting discrete categories |
+| Clustering | Grouping similar observations |
+| Data preprocessing | Preparing raw data for training and inference |
+| Model evaluation | Measuring how effectively a model performs |
+| Computer vision | Extracting useful information from images and videos |
+| Haar Cascade | Feature-based object detection using cascaded classifiers |
+| LBPH | Face recognition using local texture histograms |
+
+##### Q207. How would you explain your Python and ML libraries?
+
+| Library | Purpose | Important functions |
+|---|---|---|
+| NumPy | Numerical and array computation | `array()`, `reshape()`, `mean()` |
+| Pandas | Data manipulation and analysis | `read_csv()`, `groupby()`, `fillna()` |
+| Scikit-learn | ML training and evaluation | `fit()`, `predict()`, `train_test_split()` |
+| OpenCV | Image processing and computer vision | `imread()`, `resize()`, `cvtColor()` |
+| Matplotlib | General visualization | `plot()`, `scatter()`, `hist()` |
+| Seaborn | Statistical visualization | `heatmap()`, `boxplot()`, `pairplot()` |
+
+##### Q208. How do NumPy and OpenCV work together?
+
+OpenCV commonly represents images as NumPy arrays.
+
+For example, an image with shape:
+
+```python
+(480, 640, 3)
+```
+
+represents:
+
+- Height = 480 pixels
+- Width = 640 pixels
+- Channels = 3
+
+NumPy supports slicing and numerical operations, while OpenCV provides specialized image-processing algorithms.
+
+##### Q209. What is the difference between Pandas and NumPy?
+
+| NumPy | Pandas |
+|---|---|
+| Multidimensional arrays | Series and DataFrames |
+| Efficient numerical operations | Structured data manipulation |
+| Arrays commonly have one dtype | Different columns can have different dtypes |
+| Index-based array operations | Label-based and index-based operations |
+| Useful for image matrices | Useful for tabular datasets |
+
+##### Q210. What is the difference between Matplotlib and Seaborn?
+
+| Matplotlib | Seaborn |
+|---|---|
+| General plotting library | Statistical visualization library |
+| Detailed customization | Convenient high-level plotting |
+| Requires more configuration for some plots | Provides statistical defaults |
+| Line, bar and scatter plots | Heatmaps, pair plots and distribution plots |
+
+##### Q211. What is the difference between Haar Cascade and LBPH?
+
+| Haar Cascade | LBPH |
+|---|---|
+| Detects face regions | Recognizes face identity |
+| Uses Haar-like features | Uses local binary patterns |
+| Produces face bounding boxes | Produces predicted identity and distance |
+| Usually uses a pretrained detector | Trained using labeled face samples |
+| Answers where the face is | Answers which enrolled identity is closest |
+
+##### Q212. How would you explain your Generative AI skills?
+
+My Generative AI experience mainly involves integrating pretrained language models into practical software applications.
+
+In TestForge AI, I used Gemini for edge-case recommendations and natural-language automation generation.
+
+I worked with source-code context, prompt construction, structured JSON responses, generated-code cleanup and provider error handling.
+
+##### Q213. What is the difference between traditional software testing and ML model testing?
+
+| Traditional software testing | ML model testing |
+|---|---|
+| Verifies explicitly programmed behaviour | Evaluates learned behaviour |
+| Often has exact expected outputs | Often requires statistical evaluation |
+| Uses functional test cases | Uses representative labeled datasets |
+| Focuses on application correctness | Also evaluates generalization and model quality |
+| Example — Login validation | Example — Face recognition performance |
+
+##### Q214. How would you automate testing for an ML system?
+
+I would divide testing into several categories.
+
+| Testing category | Example |
+|---|---|
+| Data validation | Missing features, incorrect dimensions |
+| Preprocessing testing | Correct scaling and resizing |
+| Model loading | Model artifact loads successfully |
+| Inference testing | Valid input produces an expected output structure |
+| Performance evaluation | Accuracy, precision, recall and F1-score |
+| Regression testing | New model compared with the existing version |
+| API testing | Valid and invalid prediction requests |
+| Performance testing | Latency and throughput |
+| Monitoring | Changes in incoming data and model performance |
+
+##### Q215. How would you detect data drift in a deployed ML application?
+
+Data drift occurs when the distribution of incoming data changes compared with the training or reference data.
+
+For a face recognition system, possible causes include:
+
+- Different camera resolutions.
+- Changed lighting conditions.
+- Different camera angles.
+- Changes in the population being recognized.
+
+I would monitor feature distributions, image-quality statistics, recognition distances, unknown-face rates and labeled performance samples.
+
+A change in the input distribution would trigger further investigation and evaluation.
+
+---
+
+### 13. Important Combined Technical Interview Questions
+
+##### Q216. How would you design a complete production ML application using your résumé technologies?
+
+```mermaid
+flowchart TD
+    A["Web or mobile client"] --> B["NestJS application API"]
+    B --> C["Authentication and permissions"]
+    C --> D["Business service"]
+    D --> E["Prisma and PostgreSQL"]
+    D --> F["Python FastAPI inference service"]
+    F --> G["Input preprocessing"]
+    G --> H["Trained ML model"]
+    H --> I["Prediction"]
+    I --> D
+    D --> J["Client response"]
+    K["GitHub Actions"] --> L["Automated tests"]
+    L --> M["Docker images"]
+    M --> B
+    M --> F
+```
+
+The architecture separates responsibilities.
+
+- NestJS manages users, authorization and business operations.
+- FastAPI handles model inference.
+- PostgreSQL stores structured information.
+- Prisma manages database operations.
+- Docker packages services.
+- GitHub Actions automates testing and release preparation.
+
+This is a proposed production architecture based on your technical skills.
+
+##### Q217. Why would you use both Node.js and Python in one project?
+
+Python provides a strong ecosystem for machine learning, image processing and numerical computation.
+
+Node.js provides an effective environment for handling web requests, asynchronous communication and application-level business operations.
+
+Separate services allow each language to handle the responsibilities for which it is well suited.
+
+My face recognition project uses this approach by combining a Node.js application backend with a Python computer vision service.
+
+##### Q218. How would you handle a prediction request when the ML service is unavailable?
+
+I would:
+
+- Configure request timeouts.
+- Return an appropriate temporary failure response.
+- Log the failure with a request identifier.
+- Retry eligible transient failures within limits.
+- Avoid recording unsuccessful predictions as valid recognition events.
+- Monitor service availability.
+
+For a temporarily unavailable inference service, HTTP 503 may be appropriate.
+
+##### Q219. How would you prevent duplicate attendance records in a face recognition system?
+
+I would first define the attendance business rule.
+
+If each user should receive only one attendance record per day, I could enforce a unique database constraint on user ID and attendance date.
+
+```sql
+CREATE TABLE attendance (
+    id BIGSERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    attendance_date DATE NOT NULL,
+    UNIQUE (user_id, attendance_date)
+);
+```
+
+An insertion could then handle repeated recognition events using conflict handling.
+
+```sql
+INSERT INTO attendance (
+    user_id,
+    attendance_date
+)
+VALUES (101, CURRENT_DATE)
+ON CONFLICT (user_id, attendance_date)
+DO NOTHING;
+```
+
+This would be an improvement to the recognition logging behaviour in the supplied project.
+
+##### Q220. How would you improve the performance of a face recognition API?
+
+- Load the trained model once and reuse it.
+- Avoid unnecessary image encoding and decoding.
+- Resize images appropriately before processing.
+- Reduce redundant face detection operations.
+- Profile preprocessing and inference separately.
+- Use suitable worker concurrency.
+- Optimize database queries.
+- Introduce hardware acceleration when supported by the selected algorithm.
+- Measure actual latency and recognition quality after every optimization.
+
+##### Q221. What is the difference between a monolithic application and microservices?
+
+| Monolithic application | Microservices |
+|---|---|
+| Application deployed as one major unit | Application divided into independently deployable services |
+| Simpler initial development | Greater operational complexity |
+| Internal function communication | Network-based service communication |
+| Often scaled as a complete application | Individual services can scale independently |
+| Easier local debugging | Requires additional monitoring and coordination |
+
+##### Q222. What is the difference between asynchronous APIs and background jobs?
+
+| Asynchronous API | Background job |
+|---|---|
+| Can wait efficiently for I/O | Performs work outside the immediate request |
+| Client may wait for the final result | Client can receive a task identifier |
+| Useful for concurrent requests | Useful for long-running operations |
+| Example — Awaiting an external API | Example — Training a model or executing a large test suite |
+
+##### Q223. What is the difference between data validation at the frontend, backend and database?
+
+| Layer | Responsibility |
+|---|---|
+| Frontend | Immediate feedback and user experience |
+| Backend | Input validation, permissions and business rules |
+| Database | Persistent data integrity through constraints |
+
+For example, a registration form can check an email format on the frontend, validate it again on the backend and enforce uniqueness in the database.
+
+##### Q224. How would you explain your backend experience during an AI/ML interview?
+
+I have worked with Python and FastAPI for AI-related backend services, including computer vision and AI-assisted testing applications.
+
+I have also used TypeScript, Node.js, NestJS, PostgreSQL and Prisma for structured backend development.
+
+My experience includes creating REST APIs, designing relational databases, implementing validation and authorization, integrating external services and writing automated API tests using pytest, Jest and Supertest.
+
+These skills help me understand how an ML model can be integrated into a complete software application.
+
+##### Q225. How does your software development experience support your AI/ML career?
+
+An ML model becomes useful when it can reliably process real application data and deliver predictions to users.
+
+My software development experience helps me understand the complete process, including data management, preprocessing, API development, model integration, automated testing, containerization and deployment.
+
+For example, in my face recognition project, I worked with Python and OpenCV for recognition, FastAPI for inference requests, Node.js for application integration and PostgreSQL for persistent records.
+
+This combination of machine learning and software engineering allows me to contribute to both model development and practical AI application development.
+
+**Sources:**
+
+1. [Don't Block the Event Loop (or the Worker Pool)](https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop?utm_source=chatgpt.com) (nodejs.org)
+2. [REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html?utm_source=chatgpt.com) (OWASP Cheat Sheet Series)
+3. [Multi Tenant Security](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html?utm_source=chatgpt.com) (OWASP Cheat Sheet Series)
+4. [PostgreSQL: Documentation: 19: 13.2. Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html?utm_source=chatgpt.com) (postgresql.org)
+
+---
+
+## #23 · User · 12/21/2026, 10:50:18 PM
+
+Start Next Phase
+
+---
+
+## #24 · ChatGPT · 12/21/2026, 10:55:09 PM · gpt-6.3-astra-wm
+
+### Phase 12 — Seventh-Semester AI/ML Academic Practical Preparation
+
+##### Q1. Which Machine Learning practical assignments did you perform in your seventh semester?
+
+I performed seven Machine Learning practical assignments covering data preprocessing, visualization, supervised learning, unsupervised learning and association rule mining.
+
+| Assignment | Topic | Dataset |
+|---|---|---|
+| 1 | Data Preprocessing | Titanic |
+| 2 | Data Visualization | Titanic |
+| 3 | K-Means Clustering | Iris |
+| 4 | Clustering Algorithm Comparison | Iris and Wine |
+| 5 | Handwritten Digit Classification | Digits |
+| 6 | Classification and Hierarchical Clustering | Iris and Wine |
+| 7 | Apriori Algorithm | Market Basket Transactions |
+
+##### Q2. Where can I find the complete practical implementations and verified outputs?
+
+[Phase12_ML_Practicals.ipynb](files/Phase12_ML_Practicals.ipynb)
+
+The notebook contains your practical implementations, corrected approaches, evaluation tables, confusion matrices and visualizations.
+
+Assignments 3–7 were rerun using their original datasets and algorithms. Assignments 1–2 use the recorded results from your PDF because the original `titanic.csv` was unavailable. The notebook includes their executable preprocessing and visualization code for use with that CSV.
+
+---
+
+### Assignment 1 — Data Preprocessing
+
+*Original practical — Pages 7–10*
+
+#### 1.1 Dataset and Objective
+
+##### Q3. Explain your first Machine Learning practical.
+
+**Interview answer:**
+
+In my first practical, I performed data preprocessing on the Titanic dataset using Pandas, NumPy and scikit-learn.
+
+I analyzed dataset dimensions, attributes, data types and missing values. I handled missing numerical values using median imputation and categorical values using mode imputation.
+
+I encoded categorical features, applied Min-Max normalization and standardization, and generated descriptive statistics and a correlation matrix to understand relationships between attributes.
+
+##### Q4. What was the objective of this practical?
+
+- Understand the dataset structure.
+- Identify missing values.
+- Handle incomplete information.
+- Convert categorical attributes into numerical representations.
+- Scale numerical features.
+- Generate descriptive statistics.
+- Analyze feature relationships.
+
+##### Q5. Why did you select the Titanic dataset?
+
+The Titanic dataset contains:
+
+- Numerical attributes.
+- Categorical attributes.
+- Missing values.
+- Different feature ranges.
+- Outliers.
+- A binary target variable.
+
+These characteristics make it suitable for learning fundamental preprocessing techniques.
+
+##### Q6. What was the actual size of your Titanic dataset?
+
+| Property | Value |
+|---|---:|
+| Rows | 891 |
+| Columns | 12 |
+| Input columns before feature selection | 11 |
+| Target column | Survived |
+| Target classes | 2 |
+
+##### Q7. Explain all 12 attributes of your Titanic dataset.
+
+| Attribute | Description | Data type |
+|---|---|---|
+| PassengerId | Unique passenger identifier | Integer |
+| Survived | Survival status | Integer |
+| Pclass | Passenger ticket class | Integer |
+| Name | Passenger name | Object |
+| Sex | Passenger gender | Object |
+| Age | Passenger age | Float |
+| SibSp | Siblings or spouses aboard | Integer |
+| Parch | Parents or children aboard | Integer |
+| Ticket | Ticket identifier | Object |
+| Fare | Ticket fare | Float |
+| Cabin | Cabin number | Object |
+| Embarked | Boarding port | Object |
+
+##### Q8. What is the target variable?
+
+The target variable is `Survived`.
+
+| Value | Meaning |
+|---:|---|
+| 0 | Did not survive |
+| 1 | Survived |
+
+Predicting survival would be a supervised binary classification problem.
+
+The first practical focused on preprocessing and exploratory analysis.
+
+##### Q9. What do Pclass and Embarked represent?
+
+**Pclass**
+
+| Value | Meaning |
+|---:|---|
+| 1 | First class |
+| 2 | Second class |
+| 3 | Third class |
+
+**Embarked**
+
+| Value | Meaning |
+|---|---|
+| C | Cherbourg |
+| Q | Queenstown |
+| S | Southampton |
+
+##### Q10. Which functions did you use to understand the dataset?
+
+```python
+import pandas as pd
+
+df = pd.read_csv("titanic.csv")
+
+print(df.head(10))
+print(df.shape)
+print(df.dtypes)
+print(df.isnull().sum())
+print(df.describe())
+```
+
+| Function | Purpose |
+|---|---|
+| `read_csv()` | Load CSV into a DataFrame |
+| `head(10)` | Display first 10 records |
+| `shape` | Return number of rows and columns |
+| `dtypes` | Display column data types |
+| `isnull()` | Detect missing values |
+| `sum()` | Count missing values |
+| `describe()` | Generate descriptive statistics |
+
+---
+
+#### 1.2 Missing Value Handling
+
+##### Q11. Which attributes contained missing values in your dataset?
+
+**Actual recorded results**
+
+| Attribute | Missing values | Percentage |
+|---|---:|---:|
+| Age | 177 | 19.87% |
+| Cabin | 687 | 77.10% |
+| Embarked | 2 | 0.22% |
+| Remaining attributes | 0 | 0% |
+
+##### Q12. How did you calculate missing-value percentages?
+
+```python
+missing_percentage = (
+    df.isnull().sum() / len(df) * 100
+).round(2)
+```
+
+Formula:
+
+\[
+Missing\ Percentage=
+\frac{Missing\ Values}{Total\ Records}\times100
+\]
+
+For Age:
+
+\[
+\frac{177}{891}\times100=19.87\%
+\]
+
+##### Q13. How did you handle missing values in your actual practical?
+
+| Attribute | Technique | Replacement |
+|---|---|---|
+| Age | Median imputation | 28 |
+| Embarked | Mode imputation | S |
+| Cabin | Constant replacement | Unknown |
+
+```python
+df["Age"] = df["Age"].fillna(
+    df["Age"].median()
+)
+
+df["Embarked"] = df["Embarked"].fillna(
+    df["Embarked"].mode()[0]
+)
+
+df["Cabin"] = df["Cabin"].fillna(
+    "Unknown"
+)
+```
+
+**Recorded output**
+
+```text
+Age         0
+Embarked    0
+Cabin       0
+```
+
+##### Q14. Why did you use median instead of mean for Age?
+
+Median is less sensitive to extreme values.
+
+Consider:
+
+```text
+20, 22, 24, 26, 80
+```
+
+\[
+Mean=\frac{172}{5}=34.4
+\]
+
+\[
+Median=24
+\]
+
+The extreme value of 80 increases the mean considerably. Median provides a more robust central value in this example.
+
+##### Q15. Why did you use mode for Embarked?
+
+Embarked is a nominal categorical attribute.
+
+Calculating the mean or median of port names has no useful interpretation.
+
+The mode represents the most frequently occurring category.
+
+In my dataset, the mode was **S — Southampton**.
+
+##### Q16. Why did you use `mode()[0]`?
+
+Pandas `mode()` returns a Series because multiple values can share the highest frequency.
+
+Using `[0]` selects the first mode in the returned result.
+
+##### Q17. Why did you replace missing Cabin values with Unknown?
+
+Approximately 77.10% of Cabin values were missing.
+
+Using `"Unknown"` preserved the passenger records while explicitly identifying missing cabin information.
+
+With such extensive missingness, it would also be reasonable to evaluate:
+
+- Removing the Cabin feature.
+- Extracting deck information from available cabin numbers.
+- Creating a `Cabin_Known` binary feature.
+
+##### Q18. What would happen if you removed every row containing a missing value?
+
+At most 204 records would remain because only 204 passengers have recorded Cabin information.
+
+\[
+891-687=204
+\]
+
+Additional missing values in Age and Embarked could reduce the dataset further.
+
+This would cause substantial information loss.
+
+##### Q19. What are the disadvantages of median imputation?
+
+- Reduces variation in the feature.
+- Creates an artificial concentration around the median.
+- Can weaken relationships between variables.
+- Ignores differences between passenger groups.
+- Can introduce bias when missingness is systematic.
+
+An improvement would be to evaluate group-wise median imputation, KNN imputation or model-based imputation.
+
+---
+
+#### 1.3 Encoding Categorical Features
+
+##### Q20. What is categorical encoding?
+
+Categorical encoding converts categorical information into numerical representations suitable for machine learning algorithms.
+
+Example:
+
+```text
+female → 0
+male   → 1
+```
+
+##### Q21. Which encoding technique did you use?
+
+I used scikit-learn's `LabelEncoder`.
+
+```python
+from sklearn.preprocessing import LabelEncoder
+
+le_sex = LabelEncoder()
+
+df["Sex_Encoded"] = le_sex.fit_transform(
+    df["Sex"]
+)
+
+le_embarked = LabelEncoder()
+
+df["Embarked_Encoded"] = le_embarked.fit_transform(
+    df["Embarked"]
+)
+```
+
+##### Q22. What were the actual encoded values?
+
+| Original feature | Category | Encoded value |
+|---|---|---:|
+| Sex | female | 0 |
+| Sex | male | 1 |
+| Embarked | C | 0 |
+| Embarked | Q | 1 |
+| Embarked | S | 2 |
+
+##### Q23. Was LabelEncoder appropriate for every feature?
+
+The binary Sex feature can be represented using a single binary indicator.
+
+However, Embarked contains three unordered categories.
+
+Assigning:
+
+```text
+C = 0
+Q = 1
+S = 2
+```
+
+introduces an artificial numerical order and distance.
+
+**Technical improvement:** Use one-hot encoding for Embarked. Scikit-learn's `LabelEncoder` is designed primarily for target labels.
+
+##### Q24. How would you implement one-hot encoding?
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "Embarked": ["C", "Q", "S", "C"]
+})
+
+encoded = pd.get_dummies(
+    df,
+    columns=["Embarked"],
+    dtype=int
+)
+
+print(encoded)
+```
+
+**Output**
+
+| Embarked_C | Embarked_Q | Embarked_S |
+|---:|---:|---:|
+| 1 | 0 | 0 |
+| 0 | 1 | 0 |
+| 0 | 0 | 1 |
+| 1 | 0 | 0 |
+
+Each category receives an independent binary column.
+
+---
+
+#### 1.4 Feature Scaling
+
+##### Q25. Which numerical features did you scale?
+
+I scaled:
+
+- Age
+- Fare
+
+I applied two techniques:
+
+1. Min-Max normalization.
+2. Z-score standardization.
+
+##### Q26. What is Min-Max normalization?
+
+Min-Max normalization transforms a feature into a specified range, usually between 0 and 1 for the fitted dataset.
+
+\[
+X'=\frac{X-X_{min}}{X_{max}-X_{min}}
+\]
+
+```python
+from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+
+df[["Age_MinMax", "Fare_MinMax"]] = (
+    scaler.fit_transform(df[["Age", "Fare"]])
+)
+```
+
+##### Q27. Calculate the normalized age of the first passenger using your actual dataset.
+
+Given:
+
+- Age = 22
+- Minimum age = 0.42
+- Maximum age = 80
+
+\[
+X'=\frac{22-0.42}{80-0.42}
+\]
+
+\[
+=\frac{21.58}{79.58}
+\]
+
+\[
+\boxed{X'=0.271174}
+\]
+
+This matches your recorded result.
+
+##### Q28. What is standardization?
+
+Standardization transforms a feature using its mean and standard deviation.
+
+\[
+Z=\frac{X-\mu}{\sigma}
+\]
+
+After standardization, a nonconstant training feature has approximately zero mean and unit variance.
+
+```python
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+df[["Age_Standardized", "Fare_Standardized"]] = (
+    scaler.fit_transform(df[["Age", "Fare"]])
+)
+```
+
+##### Q29. What were your actual feature-scaling results?
+
+| Age | Normalized age | Standardized age |
+|---:|---:|---:|
+| 22 | 0.271174 | -0.565736 |
+| 38 | 0.472229 | 0.663861 |
+| 26 | 0.321438 | -0.258337 |
+| 35 | 0.434531 | 0.433312 |
+
+| Fare | Normalized fare | Standardized fare |
+|---:|---:|---:|
+| 7.2500 | 0.014151 | -0.502445 |
+| 71.2833 | 0.139136 | 0.786845 |
+| 7.9250 | 0.015469 | -0.488854 |
+| 53.1000 | 0.103644 | 0.420730 |
+
+##### Q30. What does a negative standardized value indicate?
+
+A negative standardized value means that the original value is below the training feature's mean.
+
+For example:
+
+```text
+Age = 22
+Standardized age = -0.565736
+```
+
+The age is approximately 0.566 standard deviations below the mean.
+
+##### Q31. What is the difference between normalization and standardization?
+
+| Normalization | Standardization |
+|---|---|
+| Uses minimum and maximum | Uses mean and standard deviation |
+| Usually produces a 0–1 training range | Has no fixed output range |
+| Sensitive to extreme values | Also affected by outliers |
+| `MinMaxScaler` | `StandardScaler` |
+| Useful for bounded feature representations | Useful for distance-based and margin-based algorithms |
+
+##### Q32. What is the difference between fit, transform and fit_transform?
+
+| Function | Purpose |
+|---|---|
+| `fit()` | Learns required parameters from data |
+| `transform()` | Applies previously learned parameters |
+| `fit_transform()` | Learns and applies parameters in one operation |
+
+Correct predictive-model preprocessing:
+
+```python
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+```
+
+---
+
+#### 1.5 Statistics and Correlation
+
+##### Q33. What were the important summary statistics of your Titanic dataset?
+
+| Statistic | Age | Fare |
+|---|---:|---:|
+| Count | 891 | 891 |
+| Mean | 29.36 | 32.20 |
+| Standard deviation | 13.02 | 49.69 |
+| Minimum | 0.42 | 0.00 |
+| Q1 | 22.00 | 7.91 |
+| Median | 28.00 | 14.45 |
+| Q3 | 35.00 | 31.00 |
+| Maximum | 80.00 | 512.33 |
+
+The age statistics include the imputed values.
+
+##### Q34. What can you conclude from the Fare statistics?
+
+The Fare mean is 32.20, while the median is 14.45.
+
+The maximum fare is approximately 512.33.
+
+This indicates a positively skewed distribution containing a small number of unusually expensive tickets.
+
+##### Q35. What is correlation?
+
+Correlation measures the strength and direction of a relationship between variables.
+
+Pearson correlation ranges from -1 to +1.
+
+| Value | Interpretation |
+|---:|---|
+| +1 | Perfect positive linear relationship |
+| 0 | No linear relationship |
+| -1 | Perfect negative linear relationship |
+
+##### Q36. What were your actual correlations with survival?
+
+| Feature | Correlation with Survived |
+|---|---:|
+| Sex_Encoded | -0.543 |
+| Pclass | -0.338 |
+| Fare | +0.257 |
+| Embarked_Encoded | -0.168 |
+| Parch | +0.082 |
+| Age | -0.065 |
+| SibSp | -0.035 |
+
+##### Q37. Why was the correlation between Sex_Encoded and survival negative?
+
+The encoding was:
+
+```text
+female = 0
+male = 1
+```
+
+The negative correlation indicates that passengers encoded as male had a lower observed survival rate in this dataset.
+
+Reversing the encoding would reverse the correlation sign.
+
+##### Q38. Why was the correlation between Pclass and Fare negative?
+
+The recorded correlation was:
+
+\[
+r=-0.549
+\]
+
+First-class tickets have a lower numerical class value of 1 and generally higher fares.
+
+Third-class tickets have a higher numerical class value of 3 and generally lower fares.
+
+Therefore, increasing the numerical class value is associated with decreasing ticket fare.
+
+##### Q39. What was technically improvable in your first practical?
+
+| Original implementation | Improvement |
+|---|---|
+| Label encoding Embarked | One-hot encoding |
+| Median imputation across all passengers | Evaluate group-specific imputation |
+| Cabin replaced with Unknown | Evaluate missingness indicator or deck extraction |
+| Correlation calculated on encoded ports | Analyze categories using appropriate categorical methods |
+| Scaling the entire dataset | Fit preprocessing on training data for predictive tasks |
+| Multiple scaled copies retained | Select one suitable representation for model training |
+
+Using the complete dataset for this descriptive practical is acceptable. It would create leakage if the learned preprocessing parameters were later used to evaluate a predictive model on a held-out portion of the same data.
+
+---
+
+### Assignment 2 — Data Visualization Using Matplotlib and Seaborn
+
+*Original practical — Pages 11–17*
+
+#### 2.1 Visualization Fundamentals
+
+##### Q40. Explain your second practical.
+
+I performed exploratory data analysis on the Titanic dataset using Matplotlib and Seaborn.
+
+I generated line charts, histograms, scatter plots, pie charts, correlation heatmaps and boxplots.
+
+I also discretized continuous age information into three categories and compared ticket fare distributions across passenger classes and age groups.
+
+##### Q41. Which visualizations did you actually create?
+
+| Figure | Visualization | Purpose |
+|---|---|---|
+| 2.1 | Passenger ID vs Age line chart | Display passenger ages |
+| 2.2 | Correlation heatmap | Analyze numerical relationships |
+| 2.3 | Age histogram | Understand age distribution |
+| 2.4 | Multivariate scatter plot | Compare age, fare and passenger class |
+| 2.5 | Passenger class pie chart | Show class proportions |
+| 2.6 | Fare boxplot | Identify unusual fares |
+| 2.7 | Fare vs Pclass boxplot | Compare ticket classes |
+| 2.8 | Fare vs age-group boxplot | Compare age categories |
+| 2.9 | Age vs Fare scatter plot | Examine the linear trend |
+
+##### Q42. Which version of Matplotlib was recorded?
+
+Your practical recorded:
+
+```text
+Matplotlib Version: 3.10.8
+```
+
+##### Q43. Why did you use `matplotlib.use("Agg")`?
+
+`Agg` is a non-interactive Matplotlib rendering backend.
+
+It allows programs to generate and save plots without requiring a graphical display.
+
+This is useful for automated scripts and headless execution environments.
+
+##### Q44. Explain the important Matplotlib functions used in your practical.
+
+| Function | Purpose |
+|---|---|
+| `plt.figure()` | Create figure |
+| `plt.plot()` | Draw line chart |
+| `plt.hist()` | Draw histogram |
+| `plt.scatter()` | Draw scatter plot |
+| `plt.pie()` | Draw pie chart |
+| `plt.axvline()` | Draw vertical reference line |
+| `plt.xlabel()` | Set X-axis label |
+| `plt.ylabel()` | Set Y-axis label |
+| `plt.legend()` | Show labels |
+| `plt.grid()` | Display grid |
+| `plt.tight_layout()` | Adjust subplot spacing |
+| `plt.savefig()` | Save visualization |
+| `plt.close()` | Release figure resources |
+
+##### Q45. Why did you use `dpi=300`?
+
+DPI stands for dots per inch.
+
+Saving figures at 300 DPI produces relatively high-resolution images suitable for academic reports and printing.
+
+---
+
+#### 2.2 Actual Visualizations and Findings
+
+##### Q46. What did your Passenger ID versus Age line chart show?
+
+I plotted the ages of the first 100 passengers against their passenger IDs.
+
+```python
+plt.plot(
+    df["PassengerId"][:100],
+    df["Age"][:100],
+    marker="o"
+)
+```
+
+The plot showed considerable variation in passenger ages.
+
+Passenger ID is an identifier, so connecting consecutive IDs does not establish a meaningful time-series trend.
+
+##### Q47. What is a correlation heatmap?
+
+A correlation heatmap represents correlation values using different colors.
+
+```python
+import seaborn as sns
+
+columns = [
+    "Survived", "Pclass", "Age",
+    "SibSp", "Parch", "Fare"
+]
+
+sns.heatmap(
+    df[columns].corr(),
+    annot=True,
+    cmap="coolwarm",
+    fmt=".2f"
+)
+```
+
+##### Q48. What do `annot`, `cmap` and `fmt` mean?
+
+| Parameter | Meaning |
+|---|---|
+| `annot=True` | Display numerical values inside cells |
+| `cmap="coolwarm"` | Select color scheme |
+| `fmt=".2f"` | Display two decimal places |
+
+##### Q49. What important relationships did your heatmap reveal?
+
+| Variables | Approximate correlation |
+|---|---:|
+| Pclass and Fare | -0.55 |
+| SibSp and Parch | +0.41 |
+| Pclass and Age | -0.34 |
+| Pclass and Survived | -0.34 |
+| Fare and Survived | +0.26 |
+| Age and Fare | +0.10 |
+
+The strongest negative relationship in this six-feature heatmap was between passenger class and fare.
+
+##### Q50. What is a histogram?
+
+A histogram displays the frequency distribution of numerical data by dividing values into intervals called bins.
+
+```python
+plt.hist(
+    df["Age"],
+    bins=20,
+    edgecolor="black"
+)
+```
+
+Your practical used **20 bins**.
+
+##### Q51. What did your age histogram reveal?
+
+- Many passengers were young or middle-aged adults.
+- The recorded average age was approximately 29.4 years.
+- Relatively few passengers were above 60.
+- There was a noticeable concentration around age 28.
+
+An important reason for the concentration is that 177 missing ages were replaced with 28.
+
+##### Q52. Did your actual histogram display both mean and median?
+
+The figure caption mentions mean and median.
+
+However, the supplied code draws only the mean reference line, and the actual plot displays the mean.
+
+A corrected version would include both:
+
+```python
+plt.axvline(
+    df["Age"].mean(),
+    color="red",
+    label="Mean"
+)
+
+plt.axvline(
+    df["Age"].median(),
+    color="green",
+    linestyle="--",
+    label="Median"
+)
+
+plt.legend()
+```
+
+##### Q53. What is a scatter plot?
+
+A scatter plot represents individual observations using coordinates corresponding to two numerical variables.
+
+It helps identify:
+
+- Relationships
+- Clusters
+- Trends
+- Outliers
+- Nonlinear patterns
+
+##### Q54. How did you create a multivariate scatter plot?
+
+I represented three variables in one graph.
+
+| Visual component | Feature |
+|---|---|
+| X-axis | Age |
+| Y-axis | Fare |
+| Color | Passenger class |
+
+The assigned colors were:
+
+- First class — Red
+- Second class — Green
+- Third class — Blue
+
+##### Q55. What did your multivariate scatter plot reveal?
+
+First-class passengers generally paid higher fares.
+
+Third-class passengers were concentrated around relatively low fare values.
+
+Passenger age showed a comparatively weak relationship with ticket fare.
+
+##### Q56. What was the actual passenger class distribution?
+
+Your pie chart showed:
+
+| Passenger class | Percentage |
+|---|---:|
+| First class | 24.2% |
+| Second class | 20.7% |
+| Third class | 55.1% |
+
+**Conclusion:** Third-class passengers formed the largest group.
+
+##### Q57. What is a boxplot?
+
+A boxplot summarizes numerical data using quartiles and a median.
+
+It normally displays:
+
+- First quartile — Q1
+- Median — Q2
+- Third quartile — Q3
+- Whiskers
+- Potential outliers
+
+##### Q58. What is the Interquartile Range?
+
+The Interquartile Range measures the spread of the middle 50% of observations.
+
+\[
+IQR=Q3-Q1
+\]
+
+Potential outlier boundaries are:
+
+\[
+Lower=Q1-1.5(IQR)
+\]
+
+\[
+Upper=Q3+1.5(IQR)
+\]
+
+##### Q59. Calculate the outlier boundaries for Fare using your recorded statistics.
+
+Given:
+
+\[
+Q1=7.91
+\]
+
+\[
+Q3=31.00
+\]
+
+**Step 1. Calculate IQR**
+
+\[
+IQR=31-7.91=23.09
+\]
+
+**Step 2. Calculate lower boundary**
+
+\[
+Lower=7.91-1.5(23.09)
+\]
+
+\[
+=-26.725
+\]
+
+**Step 3. Calculate upper boundary**
+
+\[
+Upper=31+1.5(23.09)
+\]
+
+\[
+=65.635
+\]
+
+**Answer:** Fares above approximately 65.64 are potential upper outliers using the rounded quartiles.
+
+Your highest fare of approximately 512.33 is well beyond this boundary.
+
+##### Q60. Should every outlier be removed?
+
+No.
+
+An outlier may represent:
+
+- A measurement error.
+- A data-entry error.
+- A genuine rare observation.
+- An important business event.
+
+Expensive first-class tickets can be valid transactions. Their removal requires domain justification.
+
+##### Q61. What did the Fare versus Passenger Class boxplot reveal?
+
+- First class had a higher median fare.
+- First class displayed greater fare variation.
+- Second-class fares were generally lower.
+- Third-class passengers generally paid the lowest fares.
+- Several high-fare observations appeared as potential outliers.
+
+##### Q62. What is discretization?
+
+Discretization converts a continuous numerical feature into discrete categories.
+
+For example:
+
+```text
+Age 15 → Young
+Age 28 → Adult
+Age 65 → Senior
+```
+
+##### Q63. How did you discretize Age?
+
+```python
+import pandas as pd
+
+bins = [0, 18, 50, 100]
+
+labels = [
+    "Young",
+    "Adult",
+    "Senior"
+]
+
+df["Age_Group"] = pd.cut(
+    df["Age"],
+    bins=bins,
+    labels=labels
+)
+```
+
+The actual intervals are:
+
+| Group | Condition |
+|---|---|
+| Young | \(0<Age\leq18\) |
+| Adult | \(18<Age\leq50\) |
+| Senior | \(50<Age\leq100\) |
+
+##### Q64. What were the actual passenger counts after age discretization?
+
+| Age group | Passengers |
+|---|---:|
+| Young | 139 |
+| Adult | 688 |
+| Senior | 64 |
+| **Total** | **891** |
+
+##### Q65. How did missing-value imputation affect your age-group distribution?
+
+All 177 missing ages were replaced with 28.
+
+Age 28 belongs to the Adult category.
+
+Therefore:
+
+\[
+Observed\ Adult\ Ages=688-177
+\]
+
+\[
+=511
+\]
+
+| Age group | Observed ages | After imputation |
+|---|---:|---:|
+| Young | 139 | 139 |
+| Adult | 511 | 688 |
+| Senior | 64 | 64 |
+
+Approximately 25.73% of the final Adult group consists of imputed ages.
+
+This is an important limitation when interpreting the age distribution.
+
+##### Q66. What is the difference between `pd.cut()` and `pd.qcut()`?
+
+| `pd.cut()` | `pd.qcut()` |
+|---|---|
+| Uses specified boundaries or equal-width intervals | Uses quantile-based boundaries |
+| Group sizes can differ | Attempts to create similarly sized groups |
+| Useful for meaningful age categories | Useful for percentile-based grouping |
+
+##### Q67. How did you generate the linear trendline between Age and Fare?
+
+```python
+import numpy as np
+
+m, c = np.polyfit(
+    df["Age"],
+    df["Fare"],
+    1
+)
+```
+
+The fitted line is:
+
+\[
+y=mx+c
+\]
+
+- `m` represents slope.
+- `c` represents intercept.
+- `1` specifies a first-degree polynomial.
+
+The recorded Age–Fare correlation was approximately 0.097, indicating a weak positive linear relationship.
+
+---
+
+### Assignment 3 — K-Means Clustering on Iris Dataset
+
+*Original practical — Pages 18–20*
+
+#### 3.1 Dataset and Algorithm
+
+##### Q68. Explain your third Machine Learning practical.
+
+I implemented K-Means clustering on the Iris dataset using petal length and petal width.
+
+I compared clustering with original and standardized features, calculated WCSS for different K values and used the elbow method to select three clusters.
+
+I then visualized the resulting clusters and their centroids and compared them with the actual Iris species.
+
+##### Q69. What is the Iris dataset?
+
+The Iris dataset contains flower measurements belonging to three species.
+
+| Property | Value |
+|---|---:|
+| Samples | 150 |
+| Original features | 4 |
+| Species | 3 |
+| Samples per species | 50 |
+| Selected features in this practical | 2 |
+
+##### Q70. What are the features and classes of the Iris dataset?
+
+**Features**
+
+- Sepal length
+- Sepal width
+- Petal length
+- Petal width
+
+**Classes**
+
+| Label | Species |
+|---:|---|
+| 0 | Setosa |
+| 1 | Versicolor |
+| 2 | Virginica |
+
+##### Q71. Why did you select only petal length and petal width?
+
+- The practical specifically required petal features.
+- They provide useful separation between Iris species.
+- Two features allow direct two-dimensional visualization.
+- Cluster boundaries and centroids become easier to interpret.
+
+##### Q72. How did you load the dataset?
+
+```python
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+
+X = iris.data[:, 2:]
+y = iris.target
+
+print(X.shape)
+print(y.shape)
+```
+
+**Output**
+
+```text
+(150, 2)
+(150,)
+```
+
+##### Q73. Did you use the target variable to train K-Means?
+
+No.
+
+K-Means uses the feature matrix to identify clusters.
+
+The target labels were available for comparing the resulting clusters against actual species.
+
+##### Q74. What is K-Means clustering?
+
+K-Means is an unsupervised partition-based clustering algorithm that divides observations into K groups.
+
+It attempts to minimize the sum of squared distances between observations and their assigned centroids.
+
+##### Q75. Explain the working of K-Means.
+
+1. Select the number of clusters K.
+2. Initialize K centroids.
+3. Calculate the distance between every observation and each centroid.
+4. Assign each observation to its nearest centroid.
+5. Recalculate each centroid using the mean of its assigned observations.
+6. Repeat assignment and centroid updates until convergence.
+
+##### Q76. Which distance measure is used by standard K-Means?
+
+Euclidean distance determines nearest-centroid assignments.
+
+For two points:
+
+\[
+A=(x_1,y_1)
+\]
+
+\[
+B=(x_2,y_2)
+\]
+
+\[
+d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+\]
+
+The K-Means optimization objective uses squared Euclidean distances.
+
+##### Q77. What is a centroid?
+
+A centroid is the arithmetic mean of all observations assigned to a cluster.
+
+Suppose a cluster contains:
+
+```text
+(2, 4), (4, 6), (6, 8)
+```
+
+\[
+C_x=\frac{2+4+6}{3}=4
+\]
+
+\[
+C_y=\frac{4+6+8}{3}=6
+\]
+
+**Centroid:** \((4,6)\).
+
+##### Q78. Why is feature scaling important for K-Means?
+
+K-Means uses distance calculations.
+
+A feature having a larger numerical spread can contribute disproportionately to the distance.
+
+Standardization gives each nonconstant feature unit variance, allowing petal length and petal width to contribute on a more comparable scale.
+
+##### Q79. Which K-Means hyperparameters did you use?
+
+```python
+KMeans(
+    n_clusters=3,
+    random_state=42,
+    n_init=10
+)
+```
+
+| Parameter | Value | Purpose |
+|---|---:|---|
+| `n_clusters` | 3 | Required number of clusters |
+| `random_state` | 42 | Reproducibility |
+| `n_init` | 10 | Number of initializations |
+| `init` | k-means++ | Default centroid initialization strategy |
+
+##### Q80. What is K-Means++?
+
+K-Means++ is a centroid initialization technique that favors selecting initial centers that are far from existing centers.
+
+It generally improves initialization quality and reduces the chance of poor local solutions.
+
+##### Q81. Why did you use `n_init=10`?
+
+K-Means can converge to different solutions depending on its initial centroids.
+
+Using 10 initializations allows scikit-learn to compare multiple solutions and retain the one with the lowest inertia.
+
+---
+
+#### 3.2 WCSS, Elbow Method and Silhouette Score
+
+##### Q82. What is WCSS?
+
+WCSS stands for **Within-Cluster Sum of Squares**.
+
+\[
+WCSS=\sum_{j=1}^{K}\sum_{x_i\in C_j}
+\|x_i-\mu_j\|^2
+\]
+
+It measures how tightly observations are grouped around their centroids.
+
+In scikit-learn:
+
+```python
+kmeans.inertia_
+```
+
+returns the K-Means WCSS.
+
+##### Q83. Calculate WCSS for the cluster containing 2, 4 and 6.
+
+**Step 1. Calculate centroid**
+
+\[
+\mu=\frac{2+4+6}{3}=4
+\]
+
+**Step 2. Calculate squared distances**
+
+\[
+WCSS=(2-4)^2+(4-4)^2+(6-4)^2
+\]
+
+\[
+=4+0+4
+\]
+
+\[
+\boxed{WCSS=8}
+\]
+
+##### Q84. What is the elbow method?
+
+The elbow method helps select a suitable number of clusters.
+
+1. Run K-Means for different values of K.
+2. Calculate WCSS for every K.
+3. Plot K against WCSS.
+4. Identify where further increases in K provide relatively small improvements.
+
+##### Q85. What were your actual WCSS values?
+
+| K | WCSS |
+|---:|---:|
+| 1 | 300.00 |
+| 2 | 54.17 |
+| **3** | **18.03** |
+| 4 | 12.28 |
+| 5 | 9.15 |
+| 6 | 7.28 |
+| 7 | 6.01 |
+| 8 | 5.13 |
+| 9 | 4.43 |
+| 10 | 3.96 |
+
+These values were reproduced using the original features and hyperparameters.
+
+##### Q86. Why did you select K = 3?
+
+The reduction in WCSS was:
+
+| Transition | WCSS reduction |
+|---|---:|
+| 1 → 2 | 245.83 |
+| 2 → 3 | 36.14 |
+| 3 → 4 | 5.75 |
+| 4 → 5 | 3.13 |
+
+After K = 3, the improvement becomes comparatively small.
+
+Three clusters also allow a meaningful comparison with the three known Iris species.
+
+##### Q87. Why does WCSS generally decrease when K increases?
+
+Increasing K provides more centroids.
+
+Observations can therefore be assigned to closer centers, reducing the best achievable within-cluster squared distance.
+
+If every distinct observation receives its own centroid, WCSS can become zero.
+
+##### Q88. What is silhouette score?
+
+Silhouette score evaluates cluster cohesion and separation.
+
+\[
+S(i)=\frac{b(i)-a(i)}
+{\max(a(i),b(i))}
+\]
+
+Where:
+
+- \(a(i)\) is the average distance to other observations in the same cluster.
+- \(b(i)\) is the smallest average distance to another cluster.
+
+| Score | Interpretation |
+|---:|---|
+| Near +1 | Well separated |
+| Near 0 | Near a cluster boundary |
+| Negative | Potentially assigned to an unsuitable cluster |
+
+##### Q89. Calculate silhouette score if a = 2 and b = 6.
+
+\[
+S=\frac{6-2}{\max(2,6)}
+\]
+
+\[
+=\frac46
+\]
+
+\[
+\boxed{S=0.6667}
+\]
+
+This indicates reasonably good separation for that observation.
+
+##### Q90. What were your actual silhouette scores before and after scaling?
+
+| Dataset representation | Silhouette score |
+|---|---:|
+| Original features | 0.6605 |
+| Standardized features | 0.6741 |
+
+Improvement:
+
+\[
+0.6741-0.6605=0.0136
+\]
+
+The standardized representation produced slightly better separation according to the silhouette metric calculated in its own feature space.
+
+##### Q91. Did K = 3 produce the highest silhouette score?
+
+An additional verification using your original dataset revealed the following:
+
+| K | Silhouette score |
+|---:|---:|
+| 2 | **0.7434** |
+| 3 | 0.6741 |
+| 4 | 0.5988 |
+| 5 | 0.5736 |
+| 6 | 0.5818 |
+| 7 | 0.5728 |
+| 8 | 0.5898 |
+| 9 | 0.4619 |
+| 10 | 0.4681 |
+
+**Important interview finding:** K = 2 produced the highest silhouette score among these values.
+
+Your original practical selected K = 3 using the elbow method and compared its clusters with the three Iris species.
+
+##### Q92. Why can K = 2 produce a higher silhouette score even though Iris has three species?
+
+Setosa is clearly separated from the remaining species.
+
+Versicolor and Virginica have overlapping petal measurements.
+
+Combining the latter two into one broad cluster can produce stronger geometric separation than dividing them into two overlapping clusters.
+
+The number of natural geometric groups can differ from the number of biological classes.
+
+##### Q93. What were your actual final centroids?
+
+| Cluster | Petal length | Petal width |
+|---|---:|---:|
+| 0 | 5.57 cm | 2.06 cm |
+| 1 | 1.46 cm | 0.25 cm |
+| 2 | 4.30 cm | 1.32 cm |
+
+Cluster 1 corresponds approximately to the small-petal Setosa group.
+
+Cluster IDs themselves have no inherent species meaning.
+
+##### Q94. Why did you use `inverse_transform()`?
+
+The K-Means model was trained on standardized features.
+
+Its calculated centroids were therefore expressed in standardized units.
+
+```python
+centroids = scaler.inverse_transform(
+    kmeans.cluster_centers_
+)
+```
+
+This converted them back into centimeters for easier interpretation and visualization.
+
+##### Q95. Write a complete Python program to reproduce your K-Means practical.
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+iris = load_iris()
+
+X = iris.data[:, 2:]
+
+scaler = StandardScaler()
+Z = scaler.fit_transform(X)
+
+for k in range(1, 11):
+    km = KMeans(
+        n_clusters=k,
+        random_state=42,
+        n_init=10
+    )
+
+    km.fit(Z)
+
+    print(k, round(km.inertia_, 2))
+
+model = KMeans(
+    n_clusters=3,
+    random_state=42,
+    n_init=10
+)
+
+labels = model.fit_predict(Z)
+
+centroids = scaler.inverse_transform(
+    model.cluster_centers_
+)
+
+print("Silhouette:",
+      round(silhouette_score(Z, labels), 4))
+
+print(centroids.round(2))
+```
+
+**Verified final output**
+
+```text
+Silhouette: 0.6741
+
+[[5.57 2.06]
+ [1.46 0.25]
+ [4.30 1.32]]
+```
+
+Approximate K-Means time complexity for one initialization:
+
+\[
+O(nkdi)
+\]
+
+Where \(n\) is sample count, \(k\) is cluster count, \(d\) is feature count and \(i\) is iteration count.
+
+---
+
+### Assignment 4 — Comparison of Clustering Algorithms
+
+*Original practical — Pages 21–24*
+
+#### 4.1 Datasets and Algorithms
+
+##### Q96. Explain your fourth practical.
+
+I compared five clustering algorithms using the Iris and Wine datasets.
+
+I standardized the features and applied K-Means, DBSCAN, OPTICS, CLARA and CLARANS.
+
+I evaluated the resulting clusters using silhouette score, Davies-Bouldin index, Calinski-Harabasz index and Adjusted Rand Index.
+
+I also used PCA to visualize the high-dimensional datasets in two dimensions.
+
+##### Q97. What datasets did you use?
+
+| Property | Iris | Wine |
+|---|---:|---:|
+| Samples | 150 | 178 |
+| Features | 4 | 13 |
+| Actual classes | 3 | 3 |
+| Data type | Flower measurements | Chemical measurements |
+| Source | scikit-learn | scikit-learn |
+
+Unlike Assignment 3, this practical used all four Iris features.
+
+##### Q98. What are the 13 features of the Wine dataset?
+
+1. Alcohol
+2. Malic acid
+3. Ash
+4. Alcalinity of ash
+5. Magnesium
+6. Total phenols
+7. Flavanoids
+8. Nonflavanoid phenols
+9. Proanthocyanins
+10. Color intensity
+11. Hue
+12. OD280/OD315 of diluted wines
+13. Proline
+
+The target represents three different wine cultivars.
+
+##### Q99. Why did you use Wine as the second dataset?
+
+Wine provides a higher-dimensional clustering problem.
+
+Its features have significantly different units and numerical ranges.
+
+This allows comparison of algorithms under different conditions involving dimensionality, feature scaling and cluster separation.
+
+##### Q100. Compare the five algorithms you implemented.
+
+| Algorithm | Category | Main concept | Requires K |
+|---|---|---|---|
+| K-Means | Partition-based | Mean centroids | Yes |
+| DBSCAN | Density-based | Dense neighborhoods | No |
+| OPTICS | Density-based | Reachability ordering | No |
+| CLARA | Medoid-based | Sampling and medoid optimization | Yes |
+| CLARANS | Medoid-based | Randomized neighborhood search | Yes |
+
+---
+
+#### 4.2 DBSCAN and OPTICS
+
+##### Q101. What is DBSCAN?
+
+DBSCAN stands for **Density-Based Spatial Clustering of Applications with Noise**.
+
+It identifies dense regions as clusters and marks sufficiently isolated observations as noise.
+
+##### Q102. What are the two important DBSCAN hyperparameters?
+
+| Parameter | Meaning |
+|---|---|
+| `eps` | Maximum neighborhood distance |
+| `min_samples` | Minimum neighborhood population required for a core point, including the point itself in scikit-learn |
+
+##### Q103. What are core, border and noise points?
+
+| Point type | Description |
+|---|---|
+| Core point | Has at least the required number of observations within its neighborhood |
+| Border point | Lies within a core point's neighborhood but does not satisfy the core condition |
+| Noise point | Belongs to no discovered cluster |
+
+Scikit-learn represents noise using label `-1`.
+
+##### Q104. What DBSCAN parameters did you use?
+
+| Dataset | eps | min_samples |
+|---|---:|---:|
+| Iris | 0.7 | 4 |
+| Wine | 2.3 | 4 |
+
+```python
+DBSCAN(
+    eps=0.7,
+    min_samples=4
+)
+```
+
+The Wine experiment used a larger neighborhood radius.
+
+##### Q105. What happens if epsilon is too small or too large?
+
+| Condition | Result |
+|---|---|
+| Very small epsilon | Many noise points and fragmented clusters |
+| Very large epsilon | Different clusters may merge |
+| Very low min_samples | Small or unstable clusters |
+| Very high min_samples | More observations may become noise |
+
+##### Q106. What is OPTICS?
+
+OPTICS stands for **Ordering Points To Identify the Clustering Structure**.
+
+It creates an ordering of observations that describes density-based clustering structure over a range of neighborhood distances.
+
+It is useful when clusters have different densities.
+
+##### Q107. What is the difference between DBSCAN and OPTICS?
+
+| DBSCAN | OPTICS |
+|---|---|
+| Uses a specified neighborhood radius for clustering | Creates a density-based ordering |
+| Sensitive to a single epsilon choice | Can examine structure across multiple density scales |
+| Produces cluster labels directly | Can extract clusters from reachability structure |
+| Simpler configuration | More flexible density analysis |
+
+##### Q108. Which OPTICS parameters did you use?
+
+```python
+OPTICS(
+    min_samples=5,
+    xi=0.05,
+    min_cluster_size=0.1
+)
+```
+
+| Parameter | Purpose |
+|---|---|
+| `min_samples=5` | Neighborhood density requirement |
+| `xi=0.05` | Controls steepness changes during cluster extraction |
+| `min_cluster_size=0.1` | Minimum cluster size expressed as 10% of dataset size |
+
+##### Q109. What is reachability distance in OPTICS?
+
+Reachability distance describes how accessible a point is from a core point considering local density.
+
+\[
+Reachability(p,o)=
+\max(CoreDistance(o),Distance(o,p))
+\]
+
+Lower reachability values generally correspond to denser regions.
+
+---
+
+#### 4.3 CLARA and CLARANS
+
+##### Q110. What is a medoid?
+
+A medoid is an actual observation selected as a representative of a cluster.
+
+It is commonly selected to minimize the sum of distances to other cluster members.
+
+##### Q111. What is the difference between centroid and medoid?
+
+| Centroid | Medoid |
+|---|---|
+| Arithmetic mean | Actual data observation |
+| May lie outside observed samples | Always belongs to the dataset |
+| Used in K-Means | Used in K-Medoids, CLARA and CLARANS |
+| More affected by extreme values | Generally more robust to extreme values |
+
+##### Q112. What is PAM?
+
+PAM stands for **Partitioning Around Medoids**.
+
+It generally works by:
+
+1. Selecting initial medoids.
+2. Assigning observations to their nearest medoid.
+3. Evaluating swaps between medoids and non-medoids.
+4. Accepting improvements that reduce total distance.
+5. Repeating until no suitable improvement remains.
+
+##### Q113. What is CLARA?
+
+CLARA stands for **Clustering Large Applications**.
+
+It reduces the computational cost of medoid-based clustering by applying medoid optimization to samples of the dataset.
+
+##### Q114. How did you implement CLARA in your actual practical?
+
+I implemented a simplified CLARA algorithm using NumPy and SciPy.
+
+Its workflow was:
+
+1. Randomly select a sample.
+2. Select K initial medoids from that sample.
+3. Calculate sample distances using `cdist()`.
+4. Attempt medoid swaps.
+5. Evaluate the selected medoids on the complete dataset.
+6. Repeat with multiple samples.
+7. Retain the medoids with the lowest total cost.
+8. Assign every observation to its nearest medoid.
+
+##### Q115. What were your actual CLARA hyperparameters?
+
+| Parameter | Value |
+|---|---:|
+| `k` | 3 |
+| `num_samples` | 5 |
+| `sample_size` | 46 |
+| Maximum sample optimization iterations | 10 |
+| `random_state` | 42 |
+
+Your code implements a simplified PAM-style optimization with an iteration limit.
+
+##### Q116. What is CLARANS?
+
+CLARANS stands for **Clustering Large Applications based on Randomized Search**.
+
+It searches possible combinations of medoids by randomly exploring neighboring solutions.
+
+##### Q117. How did you implement CLARANS?
+
+1. Randomly select K medoids.
+2. Calculate the current clustering cost.
+3. Replace one randomly selected medoid with a non-medoid.
+4. Calculate the new cost.
+5. Accept the swap if the cost decreases.
+6. Reset the unsuccessful-attempt counter after an improvement.
+7. Stop the local search after the configured number of unsuccessful attempts.
+8. Retain the best solution across multiple searches.
+
+##### Q118. What were your actual CLARANS hyperparameters?
+
+| Parameter | Value |
+|---|---:|
+| `k` | 3 |
+| `numlocal` | 2 |
+| `maxneighbor` | 25 |
+| `random_state` | 42 |
+
+##### Q119. What is the difference between CLARA and CLARANS?
+
+| CLARA | CLARANS |
+|---|---|
+| Samples observations | Samples neighboring medoid solutions |
+| Optimizes medoids within samples | Evaluates randomized swaps on the dataset |
+| May miss groups poorly represented in samples | May miss better solutions because of limited random searches |
+| Main idea is data sampling | Main idea is randomized optimization |
+
+##### Q120. What is `cdist()`?
+
+`cdist()` is a SciPy function that calculates pairwise distances between observations in two collections.
+
+```python
+from scipy.spatial.distance import cdist
+
+A = [[0, 0], [3, 4]]
+B = [[0, 0]]
+
+print(cdist(A, B))
+```
+
+**Output**
+
+```text
+[[0.]
+ [5.]]
+```
+
+The second distance is:
+
+\[
+\sqrt{3^2+4^2}=5
+\]
+
+---
+
+#### 4.4 Clustering Evaluation Metrics
+
+##### Q121. Which clustering evaluation metrics did you use?
+
+| Metric | Preferred value | Requires true labels |
+|---|---|---|
+| Silhouette score | Higher | No |
+| Davies-Bouldin index | Lower | No |
+| Calinski-Harabasz index | Higher | No |
+| Adjusted Rand Index | Higher | Yes |
+| Noise count | Depends on application | No |
+| Cluster count | Depends on expected structure | No |
+
+##### Q122. What is the Davies-Bouldin Index?
+
+The Davies-Bouldin Index compares within-cluster scatter against separation between cluster centers.
+
+\[
+DBI=\frac{1}{K}
+\sum_{i=1}^{K}
+\max_{j\neq i}
+\left(\frac{S_i+S_j}{M_{ij}}\right)
+\]
+
+Where:
+
+- \(S_i\) is the scatter within cluster \(i\).
+- \(M_{ij}\) is the distance between centers \(i\) and \(j\).
+
+Lower values indicate more compact and separated clusters according to this measure.
+
+##### Q123. What is the Calinski-Harabasz Index?
+
+It measures the ratio of between-cluster dispersion to within-cluster dispersion, adjusted for the number of clusters and observations.
+
+\[
+CH=
+\frac{B/(K-1)}
+{W/(N-K)}
+\]
+
+Where:
+
+- \(B\) is between-cluster dispersion.
+- \(W\) is within-cluster dispersion.
+- \(K\) is the number of clusters.
+- \(N\) is the number of observations.
+
+Higher values indicate stronger separation relative to internal dispersion.
+
+##### Q124. What is the Adjusted Rand Index?
+
+ARI measures agreement between two groupings while adjusting for agreement expected by chance.
+
+| ARI | Interpretation |
+|---:|---|
+| 1 | Perfect grouping agreement |
+| Approximately 0 | Chance-level agreement |
+| Negative | Worse than expected by chance |
+
+ARI is independent of arbitrary cluster-label numbering.
+
+##### Q125. What is the difference between internal and external clustering metrics?
+
+| Internal metrics | External metrics |
+|---|---|
+| Use feature values and cluster assignments | Compare assignments with reference labels |
+| Evaluate geometric structure | Evaluate agreement with known categories |
+| Silhouette, DBI, CH | ARI, NMI |
+
+##### Q126. How did your implementation handle noise during evaluation?
+
+Your code creates a mask:
+
+```python
+mask = labels != -1
+```
+
+It excludes noise observations when calculating:
+
+- Silhouette score
+- Davies-Bouldin index
+- Calinski-Harabasz index
+
+However, it calculates ARI using all observations:
+
+```python
+adjusted_rand_score(y_true, labels)
+```
+
+This means the internal metrics and ARI assess different sets of observations for algorithms producing noise.
+
+---
+
+#### 4.5 Actual Recorded Results
+
+##### Q127. What were your actual clustering results for Iris?
+
+| Algorithm | Clusters | Noise | Silhouette ↑ | DBI ↓ | CH ↑ | ARI ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| K-Means | 3 | 0 | 0.4599 | 0.8336 | 241.90 | 0.6201 |
+| DBSCAN | 2 | 5 | 0.6002 | 0.5659 | **280.37** | 0.5503 |
+| OPTICS | 3 | 67 | **0.6255** | **0.4775** | 170.83 | 0.5503 |
+| CLARA | 3 | 0 | 0.4452 | 0.8540 | 232.69 | **0.6807** |
+| CLARANS | 3 | 0 | 0.4498 | 0.8283 | 237.54 | 0.6537 |
+
+These results were reproduced using your supplied algorithm implementations.
+
+##### Q128. Which algorithm performed best on Iris?
+
+The answer depends on the evaluation criterion.
+
+| Criterion | Best algorithm |
+|---|---|
+| Highest silhouette | OPTICS |
+| Lowest Davies-Bouldin | OPTICS |
+| Highest Calinski-Harabasz | DBSCAN |
+| Highest ARI | CLARA |
+
+CLARA produced the strongest agreement with the actual Iris species among the five methods.
+
+##### Q129. Why should you be careful when calling OPTICS the best algorithm?
+
+OPTICS classified 67 out of 150 observations as noise.
+
+\[
+Noise\ Percentage=\frac{67}{150}\times100
+\]
+
+\[
+=44.67\%
+\]
+
+Only:
+
+\[
+150-67=83
+\]
+
+observations contributed to its internal clustering scores.
+
+Its high silhouette score partly reflects evaluation on a reduced group of observations.
+
+##### Q130. What were your actual clustering results for Wine?
+
+| Algorithm | Clusters | Noise | Silhouette ↑ | DBI ↓ | CH ↑ | ARI ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| K-Means | 3 | 0 | 0.2849 | 1.3892 | 70.94 | **0.8975** |
+| DBSCAN | 2 | 36 | **0.3254** | **1.1979** | **71.20** | 0.4100 |
+| OPTICS | 1 | 137 | N/A | N/A | N/A | 0.3744 |
+| CLARA | 3 | 0 | 0.2745 | 1.4537 | 67.28 | 0.8480 |
+| CLARANS | 3 | 0 | 0.2352 | 1.4995 | 61.50 | 0.5491 |
+
+##### Q131. Which algorithm performed best on Wine?
+
+K-Means achieved the highest agreement with the actual classes.
+
+\[
+ARI=0.8975
+\]
+
+It also assigned all 178 observations to three clusters.
+
+DBSCAN obtained better internal scores but identified only two clusters and excluded 36 observations as noise.
+
+For recovering the known wine cultivars, K-Means was the strongest result in this experiment.
+
+##### Q132. Why did OPTICS produce N/A values on Wine?
+
+OPTICS identified:
+
+- One non-noise cluster.
+- 137 noise observations.
+- 41 remaining observations.
+
+\[
+178-137=41
+\]
+
+The internal evaluation functions require at least two valid clusters.
+
+Because only one cluster remained after removing noise, the scores were undefined.
+
+##### Q133. Why was the K-Means silhouette score lower in Assignment 4 than Assignment 3?
+
+| Assignment | Features | Silhouette |
+|---|---|---:|
+| Assignment 3 | Petal length and width | 0.6741 |
+| Assignment 4 | All four Iris features | 0.4599 |
+
+The two petal features provide relatively strong separation.
+
+Adding sepal measurements changes the distance geometry and introduces additional overlapping variation.
+
+More features do not automatically improve clustering quality.
+
+---
+
+#### 4.6 PCA Visualization
+
+##### Q134. What is PCA?
+
+PCA stands for **Principal Component Analysis**.
+
+It is an unsupervised dimensionality reduction technique that creates new orthogonal components capturing directions of maximum variance.
+
+##### Q135. Why did you use PCA in this practical?
+
+Iris contains four features and Wine contains thirteen features.
+
+PCA allowed me to project these datasets into two dimensions and visualize their cluster assignments.
+
+```python
+from sklearn.decomposition import PCA
+
+pca = PCA(
+    n_components=2,
+    random_state=42
+)
+
+X_pca = pca.fit_transform(X_scaled)
+```
+
+##### Q136. Did you perform clustering before or after PCA?
+
+In the original implementation, clustering was performed on the standardized original features.
+
+PCA was subsequently used for visualization.
+
+Therefore:
+
+| Dataset | Dimensions used for clustering | Dimensions used for visualization |
+|---|---:|---:|
+| Iris | 4 | 2 |
+| Wine | 13 | 2 |
+
+##### Q137. Can a two-dimensional PCA plot perfectly represent the original clusters?
+
+No.
+
+Reducing dimensionality can remove information and distort distances.
+
+Clusters that appear overlapping in the PCA plot may be more clearly separated in the original feature space.
+
+##### Q138. What were the main limitations of Assignment 4?
+
+- K was selected using the known number of classes.
+- Density-based algorithm parameters were manually chosen.
+- Internal scores excluded noise observations.
+- Different algorithms retained different numbers of observations.
+- CLARA and CLARANS used limited randomized searches.
+- Results were based on a fixed random seed.
+- PCA plots contain only two components.
+
+An improved comparison would report cluster stability, retained sample percentage, multiple initializations and parameter sensitivity.
+
+---
+
+### Assignment 5 — Handwritten Digits Classification Using KNN
+
+*Original practical — Pages 25–28*
+
+#### 5.1 Dataset and Model
+
+##### Q139. Explain your fifth practical.
+
+I implemented a handwritten digit classification system using K-Nearest Neighbors and the scikit-learn Digits dataset.
+
+The dataset contained 1,797 grayscale images representing digits from 0 to 9.
+
+Each image was represented using 64 numerical pixel features. I divided the dataset into training and testing subsets, compared different K values and applied GridSearchCV to optimize the classifier.
+
+The selected model achieved **98.61% recorded test accuracy**.
+
+##### Q140. What is the Digits dataset?
+
+| Property | Actual value |
+|---|---:|
+| Total images | 1,797 |
+| Image dimensions | 8 × 8 |
+| Input features | 64 |
+| Number of classes | 10 |
+| Classes | 0–9 |
+| Pixel intensity range | 0–16 |
+| Training samples | 1,437 |
+| Testing samples | 360 |
+
+##### Q141. What is the difference between Digits and MNIST?
+
+| Digits | MNIST |
+|---|---|
+| 1,797 images | 70,000 images |
+| 8 × 8 pixels | 28 × 28 pixels |
+| 64 features | 784 features |
+| Intensities from 0–16 | Original intensities from 0–255 |
+| Available through `load_digits()` | Separate dataset |
+
+Your practical used **scikit-learn Digits**.
+
+##### Q142. Why are there 64 input features?
+
+Each image contains:
+
+\[
+8\times8=64
+\]
+
+pixels.
+
+The image is flattened into a one-dimensional vector of 64 numerical values.
+
+```python
+digits.images.shape
+```
+
+```text
+(1797, 8, 8)
+```
+
+```python
+digits.data.shape
+```
+
+```text
+(1797, 64)
+```
+
+##### Q143. Why did you choose KNN for handwritten digit classification?
+
+- Simple implementation.
+- Supports multiclass classification.
+- Requires no explicit parametric model training.
+- Similar handwritten patterns can have similar pixel vectors.
+- Suitable for experimenting with a relatively small dataset.
+
+##### Q144. How does KNN work?
+
+1. Select K.
+2. Calculate distances between the new observation and training observations.
+3. Identify the K nearest neighbors.
+4. Examine their class labels.
+5. Select the class with the highest vote or weighted vote.
+
+##### Q145. Why is KNN called a lazy learning algorithm?
+
+KNN stores training observations and performs most of its computation during prediction.
+
+It does not learn a fixed set of model coefficients in the way Logistic Regression does.
+
+##### Q146. What is the difference between KNN and K-Means?
+
+| KNN | K-Means |
+|---|---|
+| Supervised learning | Unsupervised learning |
+| Classification or regression | Clustering |
+| Requires labeled training examples | Uses feature information |
+| K represents neighbors | K represents clusters |
+| Predicts using nearby observations | Groups observations using centroids |
+
+##### Q147. How did you divide your dataset?
+
+```python
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+```
+
+| Parameter | Purpose |
+|---|---|
+| `test_size=0.2` | Reserve approximately 20% for testing |
+| `random_state=42` | Reproducible split |
+| `stratify=y` | Preserve approximate class proportions |
+
+##### Q148. Why did you use stratified splitting?
+
+Stratification ensures that the relative proportion of each digit remains approximately consistent across training and testing sets.
+
+This reduces the chance of a class being substantially underrepresented in one subset.
+
+##### Q149. Why did you avoid feature scaling in this practical?
+
+All pixel features use the same intensity range of 0–16.
+
+Therefore, there was no major unit mismatch comparable to the Wine dataset.
+
+Alternative preprocessing or scaling strategies could still be tested through cross-validation.
+
+---
+
+#### 5.2 Hyperparameter Tuning
+
+##### Q150. Which K values did you manually evaluate?
+
+The original manual search used:
+
+```python
+range(1, 21)
+```
+
+Therefore, it evaluated K values from 1 to 20.
+
+##### Q151. What were your verified manual search results?
+
+| K | Test accuracy |
+|---:|---:|
+| 1 | **98.61%** |
+| 2 | **98.61%** |
+| 3 | **98.61%** |
+| 4 | 98.33% |
+| 5 | 98.33% |
+| 6 | 98.06% |
+| 7 | 98.33% |
+| 8 | 97.78% |
+| 9 | 98.06% |
+| 10 | 97.78% |
+| 15 | 97.50% |
+| 20 | 96.67% |
+
+Your recorded manual search reported K = 1.
+
+An important detail is that K = 1, 2 and 3 all achieved the same maximum test accuracy.
+
+##### Q152. Why did the code select K = 1 when three values achieved the same accuracy?
+
+The original code used:
+
+```python
+best_k = list(k_range)[np.argmax(test_acc)]
+```
+
+`np.argmax()` returns the index of the first occurrence of the maximum value.
+
+Therefore, K = 1 was selected.
+
+##### Q153. What happens when K is too small or too large?
+
+| Small K | Large K |
+|---|---|
+| Sensitive to noise | Smoother decision boundary |
+| Higher variance | Higher bias |
+| Greater overfitting risk | Greater underfitting risk |
+| More local decisions | More generalized decisions |
+
+##### Q154. Why did K = 1 perform well in your experiment?
+
+The dataset is relatively small, and many handwritten digit examples have distinctive local pixel patterns.
+
+A single nearby training example can provide useful information for classification.
+
+However, K = 1 is sensitive to mislabeled and noisy observations, so its performance should be evaluated across multiple splits.
+
+##### Q155. What is GridSearchCV?
+
+GridSearchCV systematically evaluates combinations of hyperparameters using cross-validation.
+
+It selects the configuration with the best average validation score.
+
+##### Q156. What hyperparameters did you evaluate using GridSearchCV?
+
+Your original configuration was:
+
+```python
+params = {
+    "n_neighbors": list(range(1, 15)),
+    "weights": ["uniform", "distance"],
+    "metric": ["euclidean", "manhattan"]
+}
+```
+
+| Hyperparameter | Values |
+|---|---|
+| Neighbors | 1–14 |
+| Weights | uniform, distance |
+| Distance metric | Euclidean, Manhattan |
+| Cross-validation | 5 folds |
+| Scoring | Accuracy |
+| `n_jobs` | 1 |
+
+##### Q157. How many hyperparameter combinations did GridSearchCV evaluate?
+
+\[
+14\times2\times2=56
+\]
+
+Using five-fold cross-validation:
+
+\[
+56\times5=280
+\]
+
+**Answer:** 280 cross-validation fits, followed by one final refit of the best configuration under the default refit behaviour.
+
+##### Q158. What is the difference between uniform and distance weights?
+
+| Uniform | Distance |
+|---|---|
+| Equal contribution from every neighbor | Closer neighbors receive more importance |
+| Majority voting | Distance-weighted voting |
+
+For K = 1, both weighting approaches normally produce the same prediction because there is only one selected neighbor.
+
+##### Q159. What is the difference between Euclidean and Manhattan distance?
+
+\[
+Euclidean=\sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}
+\]
+
+\[
+Manhattan=\sum_{i=1}^{n}|x_i-y_i|
+\]
+
+For points \((1,2)\) and \((4,6)\):
+
+\[
+Euclidean=\sqrt{3^2+4^2}=5
+\]
+
+\[
+Manhattan=3+4=7
+\]
+
+##### Q160. What were your actual GridSearchCV results?
+
+| Parameter | Best result |
+|---|---|
+| `n_neighbors` | 1 |
+| `metric` | Euclidean |
+| `weights` | Uniform |
+| Best cross-validation accuracy | **99.02%** |
+| Final test accuracy | **98.61%** |
+
+These results were successfully reproduced.
+
+##### Q161. What is the difference between `best_params_`, `best_score_` and `best_estimator_`?
+
+| Attribute | Meaning |
+|---|---|
+| `best_params_` | Selected hyperparameter combination |
+| `best_score_` | Best mean cross-validation score |
+| `best_estimator_` | Refit model using the selected parameters |
+| `cv_results_` | Detailed results for the tested combinations |
+
+---
+
+#### 5.3 Confusion Matrix and Classification Report
+
+##### Q162. What was your actual confusion matrix?
+
+Rows represent actual digits and columns represent predicted digits.
+
+| Actual \ Predicted | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 0 | 0 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 | 37 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | 0 | 0 | 0 | 0 | 36 | 0 | 0 | 0 | 0 | 0 |
+| 5 | 0 | 0 | 0 | 0 | 0 | 37 | 0 | 0 | 0 | 0 |
+| 6 | 0 | 0 | 0 | 0 | 0 | 0 | 36 | 0 | 0 | 0 |
+| 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 36 | 0 | 0 |
+| 8 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
+| 9 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 34 |
+
+##### Q163. How many digits were correctly and incorrectly classified?
+
+Correct predictions:
+
+\[
+36+36+35+37+36+37+36+36+32+34
+\]
+
+\[
+=355
+\]
+
+Incorrect predictions:
+
+\[
+360-355=5
+\]
+
+Accuracy:
+
+\[
+\frac{355}{360}\times100
+\]
+
+\[
+\boxed{98.61\%}
+\]
+
+##### Q164. Which digits were incorrectly classified?
+
+| Actual digit | Predicted digit | Number of errors |
+|---:|---:|---:|
+| 8 | 1 | 3 |
+| 9 | 4 | 1 |
+| 9 | 8 | 1 |
+| **Total** | | **5** |
+
+The reproduced misclassified images are included in the practical notebook.
+
+##### Q165. Why did the model confuse some handwritten digits?
+
+Possible reasons include:
+
+- Different handwriting styles.
+- Similar pixel patterns.
+- Low image resolution.
+- Incomplete strokes.
+- Variations in orientation and alignment.
+- Sensitivity of KNN to individual pixel differences.
+
+The confusion matrix identifies the errors. Establishing their exact causes requires inspecting the corresponding images and neighboring training examples.
+
+##### Q166. What were your actual classification report results?
+
+| Digit | Precision | Recall | F1-score | Support |
+|---:|---:|---:|---:|---:|
+| 0 | 1.0000 | 1.0000 | 1.0000 | 36 |
+| 1 | 0.9231 | 1.0000 | 0.9600 | 36 |
+| 2 | 1.0000 | 1.0000 | 1.0000 | 35 |
+| 3 | 1.0000 | 1.0000 | 1.0000 | 37 |
+| 4 | 0.9730 | 1.0000 | 0.9863 | 36 |
+| 5 | 1.0000 | 1.0000 | 1.0000 | 37 |
+| 6 | 1.0000 | 1.0000 | 1.0000 | 36 |
+| 7 | 1.0000 | 1.0000 | 1.0000 | 36 |
+| 8 | 0.9697 | 0.9143 | 0.9412 | 35 |
+| 9 | 1.0000 | 0.9444 | 0.9714 | 36 |
+| Macro average | 0.9866 | 0.9859 | 0.9859 | 360 |
+| Weighted average | 0.9867 | 0.9861 | 0.9861 | 360 |
+
+##### Q167. Calculate precision, recall and F1-score for digit 8.
+
+From the confusion matrix:
+
+- TP = 32
+- FP = 1
+- FN = 3
+
+**Precision**
+
+\[
+Precision=\frac{32}{32+1}
+\]
+
+\[
+=0.9697
+\]
+
+**Recall**
+
+\[
+Recall=\frac{32}{32+3}
+\]
+
+\[
+=0.9143
+\]
+
+**F1-score**
+
+\[
+F1=\frac{2TP}{2TP+FP+FN}
+\]
+
+\[
+=\frac{64}{64+1+3}
+\]
+
+\[
+=0.9412
+\]
+
+##### Q168. Why does digit 1 have 100% recall but only 92.31% precision?
+
+All 36 actual examples of digit 1 were correctly classified.
+
+However, three examples of digit 8 were incorrectly predicted as digit 1.
+
+\[
+Recall=\frac{36}{36}=1
+\]
+
+\[
+Precision=\frac{36}{36+3}
+\]
+
+\[
+=\frac{36}{39}=0.9231
+\]
+
+##### Q169. What was the major methodological issue in your practical?
+
+The manual search selected K using test-set accuracy.
+
+```python
+test_acc.append(
+    knn.score(X_test, y_test)
+)
+
+best_k = k_range[np.argmax(test_acc)]
+```
+
+This exposes test results during hyperparameter selection.
+
+The test set should be reserved for final evaluation.
+
+The separate GridSearchCV search correctly used the training data, although the test set had already been examined during manual experimentation.
+
+##### Q170. Write the improved implementation of your Digits practical.
+
+```python
+from sklearn.datasets import load_digits
+from sklearn.model_selection import (
+    train_test_split,
+    GridSearchCV
+)
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    classification_report
+)
+
+digits = load_digits()
+
+X = digits.data
+y = digits.target
+
+X_train, X_test, y_train, y_test = (
+    train_test_split(
+        X, y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
+)
+
+params = {
+    "n_neighbors": list(range(1, 15)),
+    "weights": ["uniform", "distance"],
+    "metric": ["euclidean", "manhattan"]
+}
+
+grid = GridSearchCV(
+    KNeighborsClassifier(),
+    params,
+    cv=5,
+    scoring="accuracy",
+    n_jobs=1
+)
+
+grid.fit(X_train, y_train)
+
+pred = grid.predict(X_test)
+
+print(grid.best_params_)
+print(f"CV Accuracy: {grid.best_score_:.2%}")
+print(f"Test Accuracy: {accuracy_score(y_test, pred):.2%}")
+
+print(confusion_matrix(y_test, pred))
+print(classification_report(y_test, pred))
+```
+
+**Verified result**
+
+```text
+Best K: 1
+Metric: euclidean
+Weights: uniform
+CV Accuracy: 99.02%
+Test Accuracy: 98.61%
+```
+
+The improved workflow performs hyperparameter selection using training folds. A genuinely fresh estimate after previous test-set inspection would require additional unseen data or an appropriately designed nested evaluation.
+
+##### Q171. What is the time complexity of KNN?
+
+For brute-force prediction of one observation:
+
+\[
+O(nd)
+\]
+
+Where:
+
+- \(n\) is the number of training observations.
+- \(d\) is the number of features.
+
+Selecting the nearest observations can introduce additional computational cost.
+
+Storage complexity:
+
+\[
+O(nd)
+\]
+
+##### Q172. How would you improve handwritten digit recognition?
+
+- Compare KNN with SVM.
+- Evaluate PCA for dimensionality reduction.
+- Investigate image alignment and preprocessing.
+- Evaluate more training data.
+- Use cross-validation.
+- Analyze misclassified images.
+- Compare against a CNN that learns spatial features.
+
+---
+
+### Assignment 6 — Classification and Hierarchical Clustering
+
+*Original practical — Pages 29–33*
+
+#### 6.1 Algorithm Selection
+
+##### Q173. Explain your sixth practical.
+
+I compared KNN, Gaussian Naive Bayes, SVM, DIANA and AGNES using the Iris and Wine datasets.
+
+I standardized the features and evaluated the supervised classifiers using accuracy, weighted precision, weighted recall, weighted F1-score and confusion matrices.
+
+I also implemented hierarchical clustering, aligned the cluster labels with actual classes and visualized AGNES using dendrograms.
+
+##### Q174. Are all five algorithms classification algorithms?
+
+**No. This is an important correction to the original assignment description.**
+
+| Algorithm | Learning type | Category |
+|---|---|---|
+| KNN | Supervised | Classification |
+| Gaussian Naive Bayes | Supervised | Classification |
+| SVM | Supervised | Classification |
+| DIANA | Unsupervised | Divisive hierarchical clustering |
+| AGNES | Unsupervised | Agglomerative hierarchical clustering |
+
+DIANA and AGNES produce cluster assignments. Their labels were subsequently aligned with the actual classes for comparison.
+
+##### Q175. What preprocessing did you perform?
+
+The original implementation used:
+
+```python
+scaler = StandardScaler()
+
+X_scaled = scaler.fit_transform(X_data)
+```
+
+It then performed an 80/20 stratified train-test split for supervised classification.
+
+| Dataset | Training samples | Testing samples |
+|---|---:|---:|
+| Iris | 120 | 30 |
+| Wine | 142 | 36 |
+
+##### Q176. Which hyperparameters did you use?
+
+| Algorithm | Configuration |
+|---|---|
+| KNN | `n_neighbors=3` |
+| Naive Bayes | `GaussianNB()` |
+| SVM | `kernel="rbf"`, `random_state=42` |
+| DIANA | Three clusters |
+| AGNES | Three clusters, Ward linkage |
+| Train-test split | 80/20 |
+| Stratification | Enabled |
+| Scaling | StandardScaler |
+
+---
+
+#### 6.2 Supervised Classification Algorithms
+
+##### Q177. Why did you use KNN with K = 3?
+
+K = 3 provides a small local neighborhood while allowing multiple observations to participate in the prediction.
+
+It can reduce the influence of an individual noisy neighbor compared with K = 1.
+
+The practical used a fixed K of 3. Hyperparameter tuning was not performed for this particular assignment.
+
+##### Q178. What is Gaussian Naive Bayes?
+
+Gaussian Naive Bayes is a probabilistic classification algorithm based on Bayes' theorem.
+
+It assumes that features are conditionally independent given the class and that each continuous feature follows a class-specific Gaussian distribution.
+
+\[
+P(C|X)=\frac{P(X|C)P(C)}{P(X)}
+\]
+
+The class with the highest calculated posterior probability is selected.
+
+##### Q179. Why did you use Gaussian Naive Bayes for Iris and Wine?
+
+Both datasets contain continuous numerical measurements.
+
+Gaussian Naive Bayes provides a suitable simple baseline for continuous features.
+
+It is computationally efficient and can perform well on relatively small datasets.
+
+##### Q180. What is the difference between Gaussian, Multinomial and Bernoulli Naive Bayes?
+
+| Algorithm | Suitable data |
+|---|---|
+| GaussianNB | Continuous numerical features |
+| MultinomialNB | Nonnegative counts and frequency-based features |
+| BernoulliNB | Binary features |
+
+##### Q181. What is SVM?
+
+Support Vector Machine is a supervised learning algorithm that finds a decision boundary with a large margin between classes.
+
+The observations that influence the decision boundary are called support vectors.
+
+##### Q182. Why did you use the RBF kernel?
+
+The Radial Basis Function kernel allows SVM to learn nonlinear decision boundaries.
+
+\[
+K(x_i,x_j)=
+e^{-\gamma\|x_i-x_j\|^2}
+\]
+
+It measures similarity based on the distance between observations.
+
+This is useful when class boundaries are difficult to separate using a straight line or hyperplane in the original space.
+
+##### Q183. What are C and gamma in SVM?
+
+| Parameter | Low value | High value |
+|---|---|---|
+| C | Allows more training violations and stronger regularization | Penalizes training violations more heavily |
+| Gamma | Broader influence of each observation | More localized influence |
+
+The original practical used the default C and gamma settings of `SVC`.
+
+##### Q184. Why is standardization important for SVM and KNN?
+
+Both algorithms depend on feature distances or geometry.
+
+In the Wine dataset, features such as Proline and Alcohol have very different numerical ranges.
+
+Without scaling, large-scale features can dominate distance calculations.
+
+---
+
+#### 6.3 DIANA and AGNES
+
+##### Q185. What is hierarchical clustering?
+
+Hierarchical clustering creates a hierarchy of nested clusters.
+
+There are two main approaches:
+
+- Agglomerative — Bottom-up.
+- Divisive — Top-down.
+
+##### Q186. What is DIANA?
+
+DIANA stands for **Divisive Analysis**.
+
+It is a top-down hierarchical clustering technique.
+
+It begins with all observations in one cluster and repeatedly divides clusters into smaller groups.
+
+##### Q187. How did you implement DIANA in your practical?
+
+Your custom `diana_clustering()` function:
+
+1. Computes the complete pairwise distance matrix using `cdist()`.
+2. Places all observations in one cluster.
+3. Finds the cluster having the largest diameter.
+4. Identifies the observation with the highest average dissimilarity.
+5. Creates a separate splinter group using that observation.
+6. Moves suitable observations into the splinter group.
+7. Repeats the splitting process until K clusters exist.
+8. Returns the final cluster labels.
+
+##### Q188. What is cluster diameter?
+
+Cluster diameter is the maximum distance between any two observations belonging to the cluster.
+
+\[
+Diameter(C)=\max_{x_i,x_j\in C}d(x_i,x_j)
+\]
+
+A large diameter indicates that some points in the cluster are far apart.
+
+##### Q189. What is a splinter group?
+
+A splinter group is a newly formed group used during divisive clustering.
+
+It begins with an observation that is highly dissimilar to the remaining members.
+
+Other observations are moved into the splinter group when their average distance to that group is smaller than their average distance to the remaining group.
+
+##### Q190. What is AGNES?
+
+AGNES stands for **Agglomerative Nesting**.
+
+It is a bottom-up hierarchical clustering algorithm.
+
+1. Start with each observation in its own cluster.
+2. Find the most suitable pair of clusters to merge.
+3. Merge them.
+4. Recalculate the required cluster relationships.
+5. Continue until the desired number of clusters remains.
+
+##### Q191. How did you implement AGNES?
+
+```python
+from sklearn.cluster import AgglomerativeClustering
+
+agnes = AgglomerativeClustering(
+    n_clusters=3,
+    linkage="ward"
+)
+
+labels = agnes.fit_predict(X_scaled)
+```
+
+##### Q192. What is Ward linkage?
+
+Ward linkage merges the pair of clusters that produces the smallest increase in total within-cluster squared variation.
+
+For clusters A and B:
+
+\[
+\Delta(A,B)=
+\frac{|A||B|}{|A|+|B|}
+\|\mu_A-\mu_B\|^2
+\]
+
+It generally favors compact clusters.
+
+##### Q193. What are the different linkage methods?
+
+| Method | Distance or criterion |
+|---|---|
+| Single linkage | Minimum pairwise distance |
+| Complete linkage | Maximum pairwise distance |
+| Average linkage | Average pairwise distance |
+| Ward linkage | Increase in within-cluster squared variation |
+
+##### Q194. What is the difference between DIANA and AGNES?
+
+| DIANA | AGNES |
+|---|---|
+| Divisive | Agglomerative |
+| Top-down | Bottom-up |
+| Starts with one cluster | Starts with individual observations |
+| Repeatedly splits clusters | Repeatedly merges clusters |
+| Custom implementation in your practical | `AgglomerativeClustering` |
+
+##### Q195. What is a dendrogram?
+
+A dendrogram is a tree diagram representing hierarchical clustering.
+
+It shows:
+
+- Which groups merge.
+- The order of merging.
+- The merge height.
+- The hierarchical relationship between groups.
+
+A horizontal cut through a dendrogram can be used to select a number of clusters.
+
+##### Q196. How did you create dendrograms?
+
+```python
+from scipy.cluster.hierarchy import linkage, dendrogram
+import matplotlib.pyplot as plt
+
+linked = linkage(
+    X_scaled,
+    method="ward"
+)
+
+dendrogram(
+    linked,
+    truncate_mode="lastp",
+    p=25,
+    show_leaf_counts=True
+)
+
+plt.show()
+```
+
+Your practical generated one AGNES dendrogram for Iris and another for Wine.
+
+`p=25` controls the truncated display of the hierarchy, allowing the diagram to remain readable.
+
+##### Q197. What is a limitation of your DIANA implementation?
+
+It computes a complete pairwise distance matrix.
+
+For \(n\) observations, storing this matrix requires:
+
+\[
+O(n^2)
+\]
+
+space.
+
+The repeated dissimilarity calculations are also computationally expensive, limiting scalability to very large datasets.
+
+---
+
+#### 6.4 Cluster-Label Alignment
+
+##### Q198. Why did you perform cluster-label alignment?
+
+Clustering algorithms assign arbitrary numerical labels.
+
+For example:
+
+| Actual species | Assigned cluster |
+|---|---:|
+| Setosa | 2 |
+| Versicolor | 0 |
+| Virginica | 1 |
+
+The grouping can be correct even when the numerical labels differ.
+
+Direct classification accuracy would incorrectly penalize these differences.
+
+##### Q199. Which function did you use for cluster-label alignment?
+
+The original implementation used:
+
+```python
+from scipy.optimize import linear_sum_assignment
+```
+
+It constructed a confusion matrix and solved a maximum-agreement assignment problem.
+
+```python
+row_ind, col_ind = linear_sum_assignment(-cm)
+```
+
+The negative matrix converts the maximum-agreement objective into a minimization problem.
+
+##### Q200. What is the Hungarian algorithm?
+
+The Hungarian algorithm is a classical optimization algorithm for solving assignment problems.
+
+It finds a one-to-one assignment that minimizes total cost.
+
+Your implementation uses SciPy's `linear_sum_assignment()` for this type of optimal matching.
+
+##### Q201. Is cluster-label alignment required for ARI?
+
+No.
+
+ARI evaluates agreement between groupings independently of cluster-label numbering.
+
+It is particularly useful when comparing clustering results with known classes.
+
+---
+
+#### 6.5 Actual Classification Results
+
+##### Q202. What were your actual results on Iris?
+
+| Algorithm | Accuracy / agreement | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| KNN | 93.33% | 0.9444 | 0.9333 | 0.9327 |
+| Naive Bayes | **96.67%** | 0.9697 | 0.9667 | 0.9666 |
+| SVM | **96.67%** | 0.9697 | 0.9667 | 0.9666 |
+| DIANA | 81.33% | 0.8155 | 0.8133 | 0.8127 |
+| AGNES | 82.67% | 0.8587 | 0.8267 | 0.8194 |
+
+The first three rows represent supervised test-set performance. The final two represent aligned clustering agreement across all 150 observations.
+
+##### Q203. Which supervised algorithm performed best on Iris?
+
+Gaussian Naive Bayes and SVM both achieved:
+
+\[
+96.67\%
+\]
+
+Both correctly classified 29 out of 30 test observations.
+
+\[
+Accuracy=\frac{29}{30}\times100=96.67\%
+\]
+
+##### Q204. Explain your Iris KNN confusion matrix.
+
+| Actual \ Predicted | Setosa | Versicolor | Virginica |
+|---|---:|---:|---:|
+| Setosa | 10 | 0 | 0 |
+| Versicolor | 0 | 10 | 0 |
+| Virginica | 0 | 2 | 8 |
+
+Correct predictions:
+
+\[
+10+10+8=28
+\]
+
+\[
+Accuracy=\frac{28}{30}\times100
+\]
+
+\[
+=93.33\%
+\]
+
+Two Virginica observations were incorrectly classified as Versicolor.
+
+##### Q205. Explain your Iris SVM and Naive Bayes confusion matrices.
+
+Both produced the same recorded matrix.
+
+| Actual \ Predicted | Setosa | Versicolor | Virginica |
+|---|---:|---:|---:|
+| Setosa | 10 | 0 | 0 |
+| Versicolor | 0 | 9 | 1 |
+| Virginica | 0 | 0 | 10 |
+
+Only one Versicolor observation was classified as Virginica.
+
+##### Q206. What were your actual results on Wine?
+
+| Algorithm | Accuracy / agreement | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| KNN | **97.22%** | 0.9744 | 0.9722 | 0.9723 |
+| Naive Bayes | **97.22%** | 0.9744 | 0.9722 | 0.9723 |
+| SVM | **97.22%** | 0.9741 | 0.9722 | 0.9720 |
+| DIANA | 81.46% | 0.8779 | 0.8146 | 0.8057 |
+| AGNES | 92.70% | 0.9356 | 0.9270 | 0.9256 |
+
+##### Q207. Why did three classifiers have the same accuracy but slightly different F1-scores?
+
+All three classifiers correctly predicted 35 out of 36 observations.
+
+\[
+Accuracy=\frac{35}{36}\times100=97.22\%
+\]
+
+However, their incorrectly classified observations belonged to different classes.
+
+**KNN and Naive Bayes**
+
+| Actual \ Predicted | Class 0 | Class 1 | Class 2 |
+|---|---:|---:|---:|
+| Class 0 | 12 | 0 | 0 |
+| Class 1 | 1 | 13 | 0 |
+| Class 2 | 0 | 0 | 10 |
+
+**SVM**
+
+| Actual \ Predicted | Class 0 | Class 1 | Class 2 |
+|---|---:|---:|---:|
+| Class 0 | 12 | 0 | 0 |
+| Class 1 | 0 | 14 | 0 |
+| Class 2 | 0 | 1 | 9 |
+
+Because precision, recall and F1-score depend on class-specific errors, their weighted averages differ slightly.
+
+##### Q208. Why did you use `average="weighted"`?
+
+Weighted averaging calculates a metric separately for each class and weights it by the number of true observations belonging to that class.
+
+\[
+Weighted\ F1=
+\frac{\sum_{i=1}^{C}n_iF1_i}
+{\sum_{i=1}^{C}n_i}
+\]
+
+Classes containing more observations receive more influence.
+
+##### Q209. Why is weighted recall equal to accuracy in your results?
+
+For ordinary single-label multiclass classification:
+
+\[
+WeightedRecall=
+\frac{\sum_i n_i\left(\frac{TP_i}{n_i}\right)}
+{N}
+\]
+
+\[
+=\frac{\sum_i TP_i}{N}
+\]
+
+\[
+=Accuracy
+\]
+
+This explains why your weighted recall values correspond directly to overall accuracy.
+
+---
+
+#### 6.6 Critical Review and Improved Implementation
+
+##### Q210. What was the major data leakage issue in Assignment 6?
+
+Your original implementation performed standardization before splitting the dataset.
+
+```python
+X_scaled = scaler.fit_transform(X_data)
+
+X_train, X_test, y_train, y_test = (
+    train_test_split(X_scaled, y_data)
+)
+```
+
+The scaler learned the mean and standard deviation using all observations, including future test observations.
+
+This introduced preprocessing leakage into the supervised evaluation.
+
+##### Q211. How should you correct the data leakage?
+
+Split the original data first.
+
+```python
+X_train, X_test, y_train, y_test = (
+    train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
+)
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+```
+
+The scaler learns parameters exclusively from training data.
+
+##### Q212. Did correcting preprocessing leakage change your actual results?
+
+I reran the six supervised experiments using the same splits and training-only standardization.
+
+| Dataset | Algorithm | Original accuracy | Corrected accuracy |
+|---|---|---:|---:|
+| Iris | KNN | 93.33% | 93.33% |
+| Iris | Naive Bayes | 96.67% | 96.67% |
+| Iris | SVM | 96.67% | 96.67% |
+| Wine | KNN | 97.22% | 97.22% |
+| Wine | Naive Bayes | 97.22% | 97.22% |
+| Wine | SVM | 97.22% | 97.22% |
+
+All six experiments produced identical prediction labels on this particular split.
+
+The corrected methodology remains necessary because other datasets and splits can produce biased results when preprocessing sees the test data.
+
+##### Q213. Why is comparing DIANA and AGNES directly against supervised classifiers misleading?
+
+The evaluation procedures are different.
+
+| Supervised classifiers | DIANA and AGNES |
+|---|---|
+| Use labeled training data | Discover groups without class labels |
+| Evaluated on held-out observations | Evaluated on the complete dataset |
+| Predict actual class labels | Produce arbitrary cluster labels |
+| Test accuracy measures predictive performance | Aligned agreement measures grouping similarity |
+
+The clustering alignment also uses the true labels of the observations being evaluated.
+
+Therefore, the aligned percentages should be presented separately from supervised classification accuracy.
+
+##### Q214. What would be better evaluation metrics for DIANA and AGNES?
+
+Useful metrics include:
+
+- Adjusted Rand Index
+- Normalized Mutual Information
+- Silhouette score
+- Davies-Bouldin index
+- Calinski-Harabasz index
+
+An additional rerun using your actual clustering implementations produced:
+
+| Dataset | Algorithm | Aligned agreement | ARI |
+|---|---|---:|---:|
+| Iris | DIANA | 81.33% | 0.5923 |
+| Iris | AGNES | 82.67% | 0.6153 |
+| Wine | DIANA | 81.46% | 0.5562 |
+| Wine | AGNES | 92.70% | 0.7899 |
+
+These ARI values are additional verification results.
+
+##### Q215. Write an improved Python program comparing KNN, Naive Bayes and SVM.
+
+```python
+from sklearn.datasets import load_iris, load_wine
+from sklearn.model_selection import (
+    train_test_split,
+    cross_val_score
+)
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+datasets = {
+    "Iris": load_iris(),
+    "Wine": load_wine()
+}
+
+models = {
+    "KNN": KNeighborsClassifier(n_neighbors=3),
+    "Naive Bayes": GaussianNB(),
+    "SVM": SVC(kernel="rbf", random_state=42)
+}
+
+for dataset_name, dataset in datasets.items():
+    X = dataset.data
+    y = dataset.target
+
+    X_train, X_test, y_train, y_test = (
+        train_test_split(
+            X,
+            y,
+            test_size=0.2,
+            random_state=42,
+            stratify=y
+        )
+    )
+
+    print(dataset_name)
+
+    for name, model in models.items():
+        pipeline = make_pipeline(
+            StandardScaler(),
+            model
+        )
+
+        pipeline.fit(X_train, y_train)
+
+        pred = pipeline.predict(X_test)
+
+        accuracy = accuracy_score(y_test, pred)
+
+        cv = cross_val_score(
+            pipeline, X, y, cv=5
+        )
+
+        print(
+            name,
+            round(accuracy * 100, 2),
+            round(cv.mean() * 100, 2)
+        )
+```
+
+**Verified results**
+
+| Dataset | Algorithm | Holdout accuracy | Additional five-fold CV mean |
+|---|---|---:|---:|
+| Iris | KNN | 93.33% | 95.33% |
+| Iris | Naive Bayes | 96.67% | 95.33% |
+| Iris | SVM | 96.67% | 96.67% |
+| Wine | KNN | 97.22% | 94.40% |
+| Wine | Naive Bayes | 97.22% | 96.63% |
+| Wine | SVM | 97.22% | 98.33% |
+
+The five-fold results provide an additional evaluation across different partitions. They should remain separate from the original holdout results.
+
+##### Q216. Which algorithm would you select based on your experiments?
+
+For the original Iris holdout, Naive Bayes and SVM achieved equal maximum accuracy.
+
+For Wine, all three supervised classifiers achieved the same holdout accuracy.
+
+The additional five-fold evaluation produced the highest mean accuracy for SVM on both datasets.
+
+I would also consider prediction speed, model complexity, explainability and variation across folds before making a final selection.
+
+---
+
+### Assignment 7 — Apriori Algorithm and Association Rule Mining
+
+*Original practical — Pages 34–36*
+
+#### 7.1 Dataset and Algorithm
+
+##### Q217. Explain your seventh practical.
+
+I implemented the Apriori algorithm for association rule mining using a market basket transaction dataset.
+
+I converted transaction lists into a Boolean transaction matrix using `TransactionEncoder`.
+
+I then extracted frequent itemsets using a minimum support of 25% and generated association rules using a minimum confidence of 60%.
+
+Finally, I interpreted the rules using support, confidence and lift and visualized the results.
+
+##### Q218. What is association rule mining?
+
+Association rule mining discovers relationships between items that frequently occur together in a dataset.
+
+For example:
+
+\[
+\{Bread\}\rightarrow\{Butter\}
+\]
+
+This rule examines how frequently transactions containing Bread also contain Butter.
+
+##### Q219. What is Market Basket Analysis?
+
+Market Basket Analysis identifies items that customers frequently purchase together.
+
+Applications include:
+
+- Product recommendations.
+- Cross-selling.
+- Store layout optimization.
+- Product bundling.
+- Promotional offers.
+- Purchase-pattern analysis.
+
+##### Q220. What was your actual transaction dataset?
+
+| Transaction | Items |
+|---|---|
+| T1 | Milk, Bread, Butter |
+| T2 | Bread, Butter, Jam |
+| T3 | Milk, Bread, Eggs |
+| T4 | Milk, Beer, Diapers |
+| T5 | Bread, Butter, Beer, Diapers |
+| T6 | Milk, Bread, Butter, Eggs |
+| T7 | Beer, Diapers, Cola |
+| T8 | Bread, Butter, Eggs |
+| T9 | Milk, Diapers, Bread, Butter |
+| T10 | Milk, Bread, Beer, Diapers |
+
+##### Q221. What were the dimensions of your transaction dataset?
+
+| Property | Value |
+|---|---:|
+| Transactions | 10 |
+| Unique items | 8 |
+| Encoded rows | 10 |
+| Encoded columns | 8 |
+| Minimum support | 25% |
+| Minimum confidence | 60% |
+
+The eight unique items were Beer, Bread, Butter, Cola, Diapers, Eggs, Jam and Milk.
+
+There was no predefined target variable.
+
+##### Q222. What is TransactionEncoder?
+
+`TransactionEncoder` is a utility provided by the `mlxtend` library.
+
+It transforms transaction lists into a Boolean matrix.
+
+- `True` indicates that an item is present.
+- `False` indicates that an item is absent.
+
+##### Q223. How did you encode your transactions?
+
+```python
+from mlxtend.preprocessing import TransactionEncoder
+import pandas as pd
+
+te = TransactionEncoder()
+
+encoded = te.fit(transactions).transform(
+    transactions
+)
+
+df = pd.DataFrame(
+    encoded,
+    columns=te.columns_
+)
+```
+
+The first five encoded transactions are:
+
+| TID | Beer | Bread | Butter | Cola | Diapers | Eggs | Jam | Milk |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
+| T2 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| T3 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| T4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| T5 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+
+##### Q224. What is an itemset?
+
+An itemset is a collection of one or more items.
+
+Examples:
+
+| Type | Example |
+|---|---|
+| 1-itemset | {Bread} |
+| 2-itemset | {Bread, Milk} |
+| 3-itemset | {Bread, Milk, Butter} |
+
+##### Q225. What is a frequent itemset?
+
+A frequent itemset is an itemset whose support is greater than or equal to the specified minimum support threshold.
+
+##### Q226. What is the Apriori principle?
+
+**Every nonempty subset of a frequent itemset must also be frequent.**
+
+Equivalently, if an itemset is infrequent, every superset containing it must also be infrequent.
+
+Example:
+
+If `{Milk, Jam}` is infrequent, then the following itemset can be eliminated:
+
+```text
+{Milk, Jam, Bread}
+```
+
+This reduces unnecessary candidate evaluation.
+
+##### Q227. Explain the working of Apriori.
+
+```mermaid
+flowchart TD
+    A["Transaction dataset"] --> B["Generate single-item candidates"]
+    B --> C["Calculate support"]
+    C --> D["Remove infrequent itemsets"]
+    D --> E{"Frequent itemsets remain?"}
+    E -->|Yes| F["Join frequent sets into larger candidates"]
+    F --> G["Prune candidates with infrequent subsets"]
+    G --> C
+    E -->|No| H["Generate association rules from saved frequent sets"]
+    H --> I["Filter rules by confidence"]
+    I --> J["Evaluate lift"]
+```
+
+---
+
+#### 7.2 Support, Confidence and Lift
+
+##### Q228. What is support?
+
+Support measures how frequently an itemset occurs in all transactions.
+
+\[
+Support(A)=\frac{Count(A)}{N}
+\]
+
+For an association rule:
+
+\[
+Support(A\rightarrow B)=
+\frac{Count(A\cup B)}{N}
+\]
+
+##### Q229. What is confidence?
+
+Confidence measures the proportion of transactions containing A that also contain B.
+
+\[
+Confidence(A\rightarrow B)=
+\frac{Support(A\cup B)}{Support(A)}
+\]
+
+Equivalent formula:
+
+\[
+Confidence(A\rightarrow B)=
+\frac{Count(A\cup B)}{Count(A)}
+\]
+
+##### Q230. What is lift?
+
+Lift compares the confidence of an association rule with the overall frequency of its consequent.
+
+\[
+Lift(A\rightarrow B)=
+\frac{Confidence(A\rightarrow B)}
+{Support(B)}
+\]
+
+Alternatively:
+
+\[
+Lift(A\rightarrow B)=
+\frac{Support(A\cup B)}
+{Support(A)\times Support(B)}
+\]
+
+##### Q231. How do you interpret lift?
+
+| Lift | Interpretation |
+|---:|---|
+| Greater than 1 | Positive association |
+| Equal to 1 | Observed independence |
+| Less than 1 | Negative association |
+
+High lift indicates a stronger positive association relative to the baseline frequency. It does not establish causation.
+
+##### Q232. What is the difference between support, confidence and lift?
+
+| Metric | Measures |
+|---|---|
+| Support | How frequently the combination occurs |
+| Confidence | How often B occurs when A occurs |
+| Lift | How much knowing A changes the observed likelihood of B |
+
+---
+
+#### 7.3 Complete Numerical Solution Using Your Actual Transactions
+
+##### Q233. What is the minimum support count in your practical?
+
+Given:
+
+- Total transactions = 10
+- Minimum support = 25%
+
+\[
+MinimumCount=0.25\times10=2.5
+\]
+
+Transaction counts must be integers.
+
+\[
+MinimumCount=\lceil2.5\rceil=3
+\]
+
+**Answer:** An itemset must occur in at least three transactions.
+
+##### Q234. Find the frequent 1-itemsets.
+
+| Item | Count | Support | Frequent |
+|---|---:|---:|---|
+| Bread | 8 | 80% | Yes |
+| Butter | 6 | 60% | Yes |
+| Milk | 6 | 60% | Yes |
+| Diapers | 5 | 50% | Yes |
+| Beer | 4 | 40% | Yes |
+| Eggs | 3 | 30% | Yes |
+| Jam | 1 | 10% | No |
+| Cola | 1 | 10% | No |
+
+Therefore:
+
+\[
+L_1=\{
+Bread,Butter,Milk,Diapers,Beer,Eggs
+\}
+\]
+
+Jam and Cola are eliminated.
+
+##### Q235. Find the frequent 2-itemsets.
+
+| Itemset | Count | Support |
+|---|---:|---:|
+| Bread, Butter | 6 | 60% |
+| Bread, Milk | 5 | 50% |
+| Beer, Diapers | 4 | 40% |
+| Bread, Diapers | 3 | 30% |
+| Bread, Eggs | 3 | 30% |
+| Butter, Milk | 3 | 30% |
+| Diapers, Milk | 3 | 30% |
+
+There are seven frequent 2-itemsets.
+
+##### Q236. Find the frequent 3-itemsets.
+
+Consider:
+
+\[
+\{Bread,Butter,Milk\}
+\]
+
+Its subsets are:
+
+- {Bread, Butter}
+- {Bread, Milk}
+- {Butter, Milk}
+
+All three subsets are frequent.
+
+The complete itemset occurs in:
+
+```text
+T1, T6, T9
+```
+
+\[
+Support=\frac{3}{10}=30\%
+\]
+
+Therefore:
+
+| Itemset | Count | Support |
+|---|---:|---:|
+| Bread, Butter, Milk | 3 | 30% |
+
+This is the only frequent 3-itemset.
+
+##### Q237. How many total frequent itemsets were generated?
+
+| Itemset size | Number |
+|---|---:|
+| Frequent 1-itemsets | 6 |
+| Frequent 2-itemsets | 7 |
+| Frequent 3-itemsets | 1 |
+| Frequent 4-itemsets | 0 |
+
+\[
+Total=6+7+1
+\]
+
+\[
+\boxed{14}
+\]
+
+The recorded and reproduced results both contain 14 frequent itemsets.
+
+---
+
+#### 7.4 Association Rule Calculations
+
+##### Q238. Calculate support, confidence and lift for Beer → Diapers.
+
+From the dataset:
+
+- Beer = 4 transactions.
+- Diapers = 5 transactions.
+- Beer and Diapers together = 4 transactions.
+- Total = 10 transactions.
+
+**Support**
+
+\[
+Support=\frac4{10}=0.4
+\]
+
+**Confidence**
+
+\[
+Confidence=\frac44=1
+\]
+
+**Lift**
+
+\[
+Lift=\frac{1}{0.5}=2
+\]
+
+| Metric | Result |
+|---|---:|
+| Support | 40% |
+| Confidence | 100% |
+| Lift | 2.0 |
+
+**Interpretation:** Every transaction containing Beer also contained Diapers. Diapers were twice as frequent among Beer transactions as in the complete sample.
+
+##### Q239. Calculate support, confidence and lift for Diapers → Beer.
+
+**Support**
+
+\[
+\frac4{10}=0.4
+\]
+
+**Confidence**
+
+\[
+\frac45=0.8
+\]
+
+**Lift**
+
+\[
+\frac{0.8}{0.4}=2
+\]
+
+| Metric | Result |
+|---|---:|
+| Support | 40% |
+| Confidence | 80% |
+| Lift | 2.0 |
+
+The forward and reverse rules have equal support and lift but different confidence.
+
+##### Q240. Calculate Butter → Bread.
+
+Given:
+
+- Butter count = 6
+- Bread count = 8
+- Butter and Bread count = 6
+
+\[
+Support=\frac6{10}=0.6
+\]
+
+\[
+Confidence=\frac66=1
+\]
+
+\[
+Lift=\frac1{0.8}=1.25
+\]
+
+**Answer:** Support = 60%, confidence = 100%, lift = 1.25.
+
+##### Q241. Calculate Bread → Butter.
+
+\[
+Support=\frac6{10}=0.6
+\]
+
+\[
+Confidence=\frac68=0.75
+\]
+
+\[
+Lift=\frac{0.75}{0.6}=1.25
+\]
+
+**Answer:** Support = 60%, confidence = 75%, lift = 1.25.
+
+##### Q242. Calculate Milk → Bread.
+
+Given:
+
+- Milk count = 6
+- Bread count = 8
+- Milk and Bread count = 5
+
+\[
+Support=\frac5{10}=0.5
+\]
+
+\[
+Confidence=\frac56=0.8333
+\]
+
+\[
+Lift=\frac{0.8333}{0.8}=1.0417
+\]
+
+**Answer:** Support = 50%, confidence = 83.33%, lift ≈ 1.042.
+
+The high confidence partly reflects how common Bread already is in the dataset.
+
+##### Q243. Calculate Milk and Butter → Bread.
+
+The antecedent contains two items.
+
+\[
+A=\{Milk,Butter\}
+\]
+
+\[
+B=\{Bread\}
+\]
+
+- Milk and Butter occur together three times.
+- All three items occur together three times.
+
+\[
+Support=\frac3{10}=0.3
+\]
+
+\[
+Confidence=\frac33=1
+\]
+
+\[
+Lift=\frac1{0.8}=1.25
+\]
+
+**Answer:** Support = 30%, confidence = 100%, lift = 1.25.
+
+##### Q244. Calculate Diapers → Bread and explain its significance.
+
+Given:
+
+- Diapers = 5
+- Bread = 8
+- Diapers and Bread = 3
+
+\[
+Support=\frac3{10}=0.3
+\]
+
+\[
+Confidence=\frac35=0.6
+\]
+
+\[
+Lift=\frac{0.6}{0.8}=0.75
+\]
+
+The rule satisfies the minimum support and confidence thresholds.
+
+However, its lift is below 1.
+
+Bread occurs in 80% of all transactions and only 60% of Diapers transactions. Therefore, the observed association is negative.
+
+##### Q245. What were all the actual association rules generated in your practical?
+
+| Antecedent | Consequent | Support | Confidence | Lift |
+|---|---|---:|---:|---:|
+| Butter | Bread | 0.60 | 1.000 | 1.250 |
+| Eggs | Bread | 0.30 | 1.000 | 1.250 |
+| Beer | Diapers | 0.40 | 1.000 | **2.000** |
+| Milk, Butter | Bread | 0.30 | 1.000 | 1.250 |
+| Milk | Bread | 0.50 | 0.833 | 1.042 |
+| Diapers | Beer | 0.40 | 0.800 | **2.000** |
+| Bread | Butter | 0.60 | 0.750 | 1.250 |
+| Bread | Milk | 0.50 | 0.625 | 1.042 |
+| Diapers | Bread | 0.30 | 0.600 | 0.750 |
+| Diapers | Milk | 0.30 | 0.600 | 1.000 |
+| Milk, Bread | Butter | 0.30 | 0.600 | 1.000 |
+
+**Total association rules:** 11.
+
+All 11 rules were reproduced using your original transaction dataset and thresholds.
+
+##### Q246. Which was the strongest rule in your experiment?
+
+Beer → Diapers is a particularly strong example.
+
+- Support = 40%.
+- Confidence = 100%.
+- Lift = 2.0.
+
+It combines maximum observed confidence with the highest observed lift.
+
+The reverse rule also achieved lift 2.0, with 80% confidence.
+
+##### Q247. Why is confidence alone insufficient for evaluating association rules?
+
+Consider a product purchased in 95% of all transactions.
+
+A rule predicting that product with 90% confidence may initially appear strong.
+
+However:
+
+\[
+Lift=\frac{0.90}{0.95}=0.947
+\]
+
+The product is actually less frequent among transactions satisfying the antecedent than in the dataset overall.
+
+Lift accounts for this baseline frequency.
+
+##### Q248. How many association rules can be generated from an itemset containing N items?
+
+The maximum number of possible nonempty association rules is:
+
+\[
+2^N-2
+\]
+
+For three items:
+
+\[
+2^3-2=6
+\]
+
+For the itemset {Milk, Bread, Butter}, the possible rules are:
+
+1. Milk → Bread, Butter
+2. Bread → Milk, Butter
+3. Butter → Milk, Bread
+4. Milk, Bread → Butter
+5. Milk, Butter → Bread
+6. Bread, Butter → Milk
+
+Only rules satisfying the specified confidence threshold are retained.
+
+---
+
+#### 7.5 Python Implementation
+
+##### Q249. Write the complete Apriori implementation using your practical dataset.
+
+```python
+import pandas as pd
+
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import (
+    apriori,
+    association_rules
+)
+
+transactions = [
+    ["Milk", "Bread", "Butter"],
+    ["Bread", "Butter", "Jam"],
+    ["Milk", "Bread", "Eggs"],
+    ["Milk", "Beer", "Diapers"],
+    ["Bread", "Butter", "Beer", "Diapers"],
+    ["Milk", "Bread", "Butter", "Eggs"],
+    ["Beer", "Diapers", "Cola"],
+    ["Bread", "Butter", "Eggs"],
+    ["Milk", "Diapers", "Bread", "Butter"],
+    ["Milk", "Bread", "Beer", "Diapers"]
+]
+
+te = TransactionEncoder()
+
+encoded = te.fit_transform(transactions)
+
+df = pd.DataFrame(
+    encoded,
+    columns=te.columns_
+)
+
+frequent = apriori(
+    df,
+    min_support=0.25,
+    use_colnames=True
+)
+
+rules = association_rules(
+    frequent,
+    metric="confidence",
+    min_threshold=0.60
+)
+
+print("Frequent itemsets:", len(frequent))
+print("Association rules:", len(rules))
+
+print(
+    rules[
+        [
+            "antecedents",
+            "consequents",
+            "support",
+            "confidence",
+            "lift"
+        ]
+    ].round(3)
+)
+```
+
+**Verified output**
+
+```text
+Frequent itemsets: 14
+Association rules: 11
+```
+
+##### Q250. Explain the parameters used in the Apriori implementation.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `min_support` | 0.25 | Minimum itemset frequency |
+| `use_colnames` | True | Return original item names |
+| `metric` | confidence | Rule filtering metric |
+| `min_threshold` | 0.60 | Minimum confidence requirement |
+
+##### Q251. What visualizations did you generate in Assignment 7?
+
+**Horizontal bar chart**
+
+- Displayed the eight most frequent itemsets.
+- Bread had the highest support of 0.8.
+- Milk, Butter and the Bread–Butter combination each had support of 0.6.
+
+**Association rule scatter plot**
+
+- X-axis represented support.
+- Y-axis represented confidence.
+- Color represented lift.
+- The Beer–Diapers rules had the highest lift.
+
+Several rules share identical coordinates, so fewer than 11 distinct points may be visually apparent.
+
+##### Q252. What happens if minimum support is increased?
+
+- Fewer itemsets qualify as frequent.
+- Rare relationships may disappear.
+- Fewer candidate rules are generated.
+- Computational requirements generally decrease.
+
+For example, increasing minimum support from 25% to 50% would eliminate every itemset appearing fewer than five times.
+
+##### Q253. What happens if minimum confidence is increased to 90%?
+
+Using your recorded rules, only four remain.
+
+| Rule | Confidence |
+|---|---:|
+| Butter → Bread | 100% |
+| Eggs → Bread | 100% |
+| Beer → Diapers | 100% |
+| Milk, Butter → Bread | 100% |
+
+##### Q254. What is the computational complexity of Apriori?
+
+Apriori can have exponential worst-case complexity because the number of possible nonempty itemsets is:
+
+\[
+2^d-1
+\]
+
+Where \(d\) is the number of unique items.
+
+For your eight items:
+
+\[
+2^8-1=255
+\]
+
+There are 255 possible nonempty itemsets before pruning.
+
+The Apriori principle reduces the number of candidates that require evaluation.
+
+##### Q255. What is the difference between Apriori and FP-Growth?
+
+| Apriori | FP-Growth |
+|---|---|
+| Generates candidate itemsets | Uses a compressed FP-tree |
+| Requires repeated candidate counting | Mines conditional pattern structures |
+| Simpler to understand | More complex implementation |
+| Can be expensive for dense datasets | Often more efficient for large frequent-pattern problems |
+
+##### Q256. What were the limitations of your Apriori practical?
+
+- The dataset contained only 10 transactions.
+- It was a manually defined educational dataset.
+- Small changes can significantly affect support and confidence.
+- A 100% confidence rule may be based on only three or four observations.
+- Item quantities and purchase timestamps were unavailable.
+- No independent transaction dataset was used to validate the rules.
+- The generated associations cannot establish causal relationships.
+
+##### Q257. How would you improve this practical for a real recommendation system?
+
+I would collect a larger transaction dataset containing product identifiers, transaction identifiers and purchase timestamps.
+
+I would evaluate different support and confidence thresholds, filter rules using lift and minimum occurrence counts, and consider FP-Growth for larger datasets.
+
+Finally, I would evaluate the association rules on future transactions and measure recommendation quality using metrics such as precision, recall and coverage.
+
+##### Q258. If the interviewer asks you to explain all seven Machine Learning practicals, what would you answer?
+
+During my seventh semester, I performed seven Machine Learning practical assignments covering the complete workflow from data preprocessing to model evaluation.
+
+I started with the Titanic dataset, where I handled missing values, encoded categorical features, performed feature scaling and created exploratory visualizations.
+
+I then implemented K-Means clustering on the Iris dataset and selected three clusters using the elbow method. I also compared K-Means, DBSCAN, OPTICS, CLARA and CLARANS on Iris and Wine using multiple clustering evaluation metrics.
+
+For supervised learning, I implemented handwritten digit classification using KNN and GridSearchCV, achieving a recorded test accuracy of 98.61%, with 355 correct predictions out of 360.
+
+I also compared KNN, Gaussian Naive Bayes and SVM and explored hierarchical clustering using DIANA and AGNES.
+
+Finally, I implemented Apriori association rule mining, generating 14 frequent itemsets and 11 association rules from a market basket dataset.
+
+These practicals helped me understand feature engineering, algorithm selection, hyperparameter tuning, visualization, model evaluation and the importance of avoiding data leakage during machine learning experiments.
+
+---
+
+## #25 · User · 12/21/2026, 11:15:34 PM
+
+Start Next Phase With Updated Internship Details.
+
+[Saprix_Infomedia(1).docx](files/Saprix_Infomedia%281%29.docx)
+
+---
+
+## #26 · ChatGPT · 12/21/2026, 11:16:50 PM · gpt-6.3-astra-wm
+
+### Phase 13 — Internship Experience, Achievements and AI/ML Career Motivation
+
+#### 1. Saprix Infomedia — Updated Internship Experience
+
+##### Q1. What is your current internship role at Saprix Infomedia?
+
+I am currently working as a **Full Stack Developer Intern at Saprix Infomedia**.
+
+My responsibilities involve backend development, database design, REST API development, frontend integration, authentication, authorization, automated testing and deployment troubleshooting.
+
+I have primarily worked with TypeScript, NestJS, Next.js, PostgreSQL and Prisma ORM.
+
+My recent assignment involves preparing the requirements, application workflows and initial testing plan for a Human Resource Management System.
+
+##### Q2. What is your actual internship duration?
+
+According to your updated internship document:
+
+| Detail | Information |
+|---|---|
+| Company | Saprix Infomedia |
+| Official designation | Full Stack Developer Intern |
+| Mode | Remote |
+| Starting date | 15 December 2026 |
+| Scheduled ending date | 14 March 2027 |
+| Duration | Three months |
+| Current status | Ongoing |
+| Work documented through | 21 December 2026 |
+
+**Important résumé correction:** Your Matrix résumé mentions Software Development Intern from September 2026. Your updated internship record establishes the formal appointment beginning on 15 December 2026. Use the official designation and dates during the interview.
+
+##### Q3. Which projects have you worked on at Saprix Infomedia?
+
+| Project | Period | Actual contribution | Status |
+|---|---|---|---|
+| HMS 360 | 29 November–early December | Hospital dashboard, backend APIs, database isolation and AWS demonstration | Hiring practical completed |
+| Chemical Store ERP | 4–7 December | Requirements analysis and browser prototyping | Pre-internship preparation |
+| RCT-CRM / Rezwell | 14–21 December | Requirements, database, backend, authentication, frontend, testing and preview deployment | Assigned responsibilities completed |
+| HRMS | 21 December onward | Requirements analysis, workflow planning and QA preparation | Planning stage |
+
+The hospital practical and chemical store analysis took place before the formal internship.
+
+For external interviews, describe client projects using their application domains and avoid disclosing private company information.
+
+##### Q4. Explain your internship experience in approximately one minute.
+
+**Interview answer:**
+
+I am currently working as a Full Stack Developer Intern at Saprix Infomedia.
+
+My main engineering assignment involved developing the foundation of a multi-tenant business management application using TypeScript, NestJS, Next.js, PostgreSQL and Prisma ORM.
+
+I contributed to database design, REST APIs, account registration, email verification, password recovery, session management and role-based authorization.
+
+I also worked on converting Figma designs into responsive authentication screens, writing automated tests using Jest, Supertest and Playwright, and troubleshooting deployment issues involving API readiness and database permissions.
+
+Before joining, I completed a hospital management dashboard as part of the hiring process.
+
+After completing my assigned responsibilities on the business management platform, I moved to an HRMS project, where I am currently working on requirements analysis, application workflows and initial testing preparation.
+
+##### Q5. What were your major technical responsibilities?
+
+- Understanding business requirements.
+- Preparing and revising software requirements.
+- Identifying application modules and dependencies.
+- Designing relational database models.
+- Creating and verifying database migrations.
+- Developing REST API functionality.
+- Implementing input validation.
+- Working on multi-tenant data isolation.
+- Implementing account authentication workflows.
+- Integrating frontend and backend functionality.
+- Reviewing Figma designs.
+- Writing unit, integration and browser tests.
+- Troubleshooting hosted application failures.
+- Maintaining Git repositories and development workflows.
+- Preparing technical documentation.
+
+##### Q6. What technologies have you practically worked with during your internship and related assignments?
+
+| Technology | Practical application |
+|---|---|
+| TypeScript | Frontend and backend development |
+| Node.js | Backend execution environment |
+| NestJS | Structured REST API development |
+| Next.js | Web application development |
+| React | Interactive user interfaces |
+| Tailwind CSS | UI styling |
+| CSS Modules | Component-specific styling |
+| PostgreSQL | Relational data storage |
+| Prisma ORM | Database models, queries and migrations |
+| Redis | Supporting infrastructure |
+| BullMQ | Background job components |
+| CASL | Permission-based authorization |
+| TanStack Query | Server-state management |
+| Swagger | API documentation |
+| Docker | Application containerization |
+| Docker Compose | Local multi-service environment |
+| Jest | Backend automated testing |
+| Supertest | HTTP API testing |
+| Playwright | Browser automation |
+| Git and GitHub | Version control and collaboration |
+| GitHub Actions | CI workflow configuration |
+| AWS EC2 | Hospital dashboard demonstration |
+| Render | Hosted application preview |
+| Neon | Hosted PostgreSQL |
+| Upstash | Hosted Redis |
+| Figma | Design inspection and implementation |
+| Resend | Email delivery integration |
+
+BullMQ components and some external integrations remained incomplete or partially verified in the documented application.
+
+---
+
+### 2. Hospital Management System — HMS 360
+
+##### Q7. Explain your Hospital Management System project.
+
+HMS 360 was a full-stack hiring practical assigned to me before joining Saprix Infomedia.
+
+The objective was to convert a supplied hospital administration dashboard design into a functional application supporting two hospitals.
+
+The dashboard displayed patient statistics, appointments, doctors, payments and other operational information.
+
+I implemented hospital-specific data isolation so that an administrator could access only the information belonging to their hospital.
+
+##### Q8. What was the technology stack of HMS 360?
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Charts | Recharts |
+| API data management | TanStack Query |
+| Backend | NestJS |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authentication | JWT and bcrypt |
+| API documentation | Swagger |
+| Deployment | AWS EC2 |
+| Reverse proxy | Caddy |
+| Process management | systemd |
+
+##### Q9. Explain the architecture of your hospital dashboard.
+
+```mermaid
+flowchart TD
+    A["Hospital administrator"] --> B["Next.js dashboard"]
+    B --> C["TanStack Query"]
+    C --> D["NestJS REST API"]
+    D --> E["JWT authentication"]
+    E --> F["Role and hospital verification"]
+    F --> G["Business logic"]
+    G --> H["Prisma ORM"]
+    H --> I["PostgreSQL"]
+    I --> J["Filtered analytics"]
+    J --> B
+```
+
+The backend determined the hospital associated with the authenticated administrator before accessing the database.
+
+##### Q10. Which features did you implement?
+
+- Administrator authentication.
+- Patient statistics.
+- Appointment statistics.
+- Doctor information.
+- Payment and revenue analytics.
+- Date-based filtering.
+- Daily patient charts.
+- Gender distribution.
+- Department statistics.
+- Doctor availability filtering.
+- Appointment status filtering.
+- Pagination.
+- Appointment decisions.
+- Patient records and report views.
+- Loading, empty and error states.
+
+The completed assignment covered an administration dashboard and supporting APIs. A complete hospital information system was outside its scope.
+
+##### Q11. How did you implement hospital data isolation?
+
+I used two main layers.
+
+**Application-level isolation**
+
+The backend authenticated the administrator and determined the associated hospital from the verified account.
+
+Database operations were restricted to that hospital.
+
+**Database-level isolation**
+
+Relationships included hospital identifiers so that an appointment belonging to one hospital could not reference a patient belonging to another hospital.
+
+##### Q12. Give an example of hospital data isolation.
+
+Suppose the database contains:
+
+| Patient ID | Patient | Hospital ID |
+|---:|---|---:|
+| 101 | Patient A | 1 |
+| 102 | Patient B | 1 |
+| 103 | Patient C | 2 |
+
+An administrator belonging to Hospital 1 should receive only patients 101 and 102.
+
+An operation requesting patient 103 must be rejected because that patient belongs to Hospital 2.
+
+##### Q13. What is a composite foreign key?
+
+A composite foreign key uses multiple columns together to reference a related record.
+
+An illustrative design is:
+
+```sql
+CREATE TABLE patients (
+    hospital_id INT,
+    patient_id INT,
+    name VARCHAR(100),
+
+    PRIMARY KEY (hospital_id, patient_id)
+);
+
+CREATE TABLE appointments (
+    appointment_id INT PRIMARY KEY,
+    hospital_id INT,
+    patient_id INT,
+
+    FOREIGN KEY (hospital_id, patient_id)
+    REFERENCES patients(hospital_id, patient_id)
+);
+```
+
+The combination of hospital ID and patient ID must exist in the patient table.
+
+This prevents an invalid relationship between different hospitals.
+
+##### Q14. How did you verify hospital isolation?
+
+The recorded checks included:
+
+- Sending a request without authentication.
+- Attempting an administrator operation using a doctor account.
+- Requesting another hospital's appointment.
+- Attempting to create an invalid cross-hospital database relationship.
+
+The application returned appropriate authorization errors, and PostgreSQL rejected the invalid relationship.
+
+##### Q15. Which HTTP responses did you observe?
+
+| Scenario | Recorded response |
+|---|---|
+| Missing authentication token | 401 |
+| Doctor accessing an administrator operation | 403 |
+| Request for another hospital's appointment | 404 |
+
+Returning 404 for an inaccessible record also avoids revealing whether that record exists in another hospital.
+
+##### Q16. How did you implement date-based dashboard analytics?
+
+The dashboard accepted a selected reporting period.
+
+The backend calculated statistics for:
+
+- The selected period.
+- The preceding period of equal duration.
+
+For example:
+
+| Period | Patients |
+|---|---:|
+| Previous period | 100 |
+| Current period | 125 |
+
+\[
+PercentageChange=
+\frac{Current-Previous}{Previous}\times100
+\]
+
+\[
+=\frac{125-100}{100}\times100
+\]
+
+\[
+=25\%
+\]
+
+The dashboard could then display a 25% increase.
+
+##### Q17. How did you handle percentage change when the previous value was zero?
+
+Suppose:
+
+- Previous value = 0
+- Current value = 20
+
+The calculation becomes:
+
+\[
+\frac{20-0}{0}\times100
+\]
+
+Division by zero is undefined.
+
+The application returned a null percentage and displayed a **New** indicator for a positive value following zero.
+
+##### Q18. How did you distinguish new and returning patients?
+
+I considered the patient's first non-cancelled appointment across their complete available history.
+
+For example:
+
+- First appointment — October.
+- Second appointment — November.
+- Selected reporting month — November.
+
+The patient should be considered a returning patient in November.
+
+Looking only at November's appointments would incorrectly classify the patient as new.
+
+##### Q19. What is revenue duplication in SQL aggregation?
+
+Suppose one patient has:
+
+- Two appointments.
+- Three payment transactions.
+
+Joining both independent collections directly can generate:
+
+\[
+2\times3=6
+\]
+
+rows.
+
+If payment values are summed after this join, revenue can be counted multiple times.
+
+The solution is to aggregate paid transactions separately before combining the required results.
+
+##### Q20. How did you handle empty reporting periods?
+
+The application returned:
+
+- Empty collections for unavailable records.
+- Zero values for appropriate statistics.
+- Daily zero-count entries for charts.
+
+An empty reporting period was treated as a valid result, while API failures had separate error states.
+
+##### Q21. How did you deploy your hospital dashboard?
+
+I deployed a demonstration on an Ubuntu AWS EC2 instance.
+
+The setup used:
+
+- Next.js frontend.
+- NestJS backend.
+- PostgreSQL database.
+- Caddy for HTTPS and request routing.
+- systemd for service management.
+
+The demonstration used synthetic hospital information.
+
+##### Q22. What is Caddy?
+
+Caddy is a web server and reverse proxy.
+
+It can:
+
+- Receive incoming HTTP and HTTPS requests.
+- Manage TLS certificates.
+- Route requests to application services.
+- Provide a common public entry point.
+
+In the hospital demonstration, Caddy routed traffic to the frontend and backend services.
+
+##### Q23. What is systemd?
+
+systemd is a Linux system and service manager.
+
+It can start, stop, restart and monitor application services.
+
+It also supports automatically starting configured services after a server reboot.
+
+##### Q24. What was the most important lesson from the hospital dashboard?
+
+I learned that dashboard correctness depends on data isolation, accurate aggregation and business-rule interpretation.
+
+A visually correct dashboard can still display incorrect information if its database queries, date filters or calculations are wrong.
+
+---
+
+### 3. Chemical Store ERP — Requirements Analysis and Prototyping
+
+##### Q25. Explain your Chemical Store ERP assignment.
+
+Before my formal internship, I studied the requirements of a multi-store retail and wholesale management application.
+
+I analyzed purchasing, inventory, sales, batch management, returns, stock transfers and financial workflows.
+
+I also used a browser-based prototype to understand how these functions could interact.
+
+My contribution was requirements analysis and prototyping. A deployed ERP backend was outside the work established by my records.
+
+##### Q26. What is ERP?
+
+ERP stands for **Enterprise Resource Planning**.
+
+An ERP system integrates different business operations into a common application.
+
+Examples include:
+
+- Inventory
+- Purchasing
+- Sales
+- Accounting
+- Human resources
+- Billing
+- Supplier management
+
+##### Q27. What is batch-based inventory management?
+
+Batch-based inventory management tracks different groups of the same product separately.
+
+| Product | Batch | Quantity | Expiry |
+|---|---|---:|---|
+| Product A | B101 | 20 | March 2027 |
+| Product A | B102 | 30 | June 2027 |
+
+The total inventory is 50 units, but the application must also understand which batches are eligible for sale.
+
+##### Q28. What is FEFO?
+
+FEFO stands for **First Expired, First Out**.
+
+Among eligible inventory batches, the batch with the earliest expiry date is selected first.
+
+This helps reduce losses caused by expired inventory.
+
+##### Q29. What is the difference between FIFO, LIFO and FEFO?
+
+| Method | Meaning | Selection basis |
+|---|---|---|
+| FIFO | First In, First Out | Earliest received stock |
+| LIFO | Last In, First Out | Most recently received stock |
+| FEFO | First Expired, First Out | Earliest expiry date |
+
+##### Q30. Explain available stock and quarantined stock using your practical example.
+
+Suppose:
+
+- Initial stock = 100 units.
+- Sold = 12 units.
+- Returned into quarantine = 2 units.
+
+Available stock:
+
+\[
+100-12=88
+\]
+
+Total physical stock:
+
+\[
+88+2=90
+\]
+
+| Stock category | Quantity |
+|---|---:|
+| Available | 88 |
+| Quarantined | 2 |
+| Total | 90 |
+
+The returned quantity requires review before becoming available for sale.
+
+##### Q31. What did this assignment teach you about database transactions?
+
+A sale can affect multiple records:
+
+- Invoice.
+- Stock movement.
+- Customer balance.
+- Payment information.
+- Accounting entry.
+
+These operations need coordinated transaction handling so the system remains consistent if an operation fails.
+
+It also taught me why retrying an already completed sale should prevent duplicate inventory deductions.
+
+---
+
+### 4. RCT-CRM / Rezwell — Main Internship Engineering Project
+
+#### 4.1 Project Introduction and Architecture
+
+##### Q32. Explain your main internship project.
+
+**Interview answer:**
+
+My main internship assignment involved developing the foundation of a multi-tenant business management platform.
+
+The application was designed to support CRM, accounting, billing, inventory and related business operations.
+
+My contribution focused on requirements analysis, database modeling, REST APIs, secure business-level data access, authentication workflows, frontend integration, automated testing and hosted preview configuration.
+
+I worked with TypeScript, NestJS, Next.js, PostgreSQL and Prisma ORM.
+
+After completing my assigned responsibilities, my senior moved me to a new HRMS assignment.
+
+##### Q33. What is CRM?
+
+CRM stands for **Customer Relationship Management**.
+
+A CRM application helps businesses manage:
+
+- Customers
+- Contacts
+- Leads
+- Sales opportunities
+- Communication history
+- Customer support
+- Tasks and activities
+- Reports
+
+##### Q34. What is the difference between CRM and ERP?
+
+| CRM | ERP |
+|---|---|
+| Focuses on customer relationships | Focuses on broader business operations |
+| Leads and sales | Purchasing and inventory |
+| Customer interactions | Accounting and finance |
+| Sales pipeline | Operational workflows |
+| Customer retention | Resource management |
+
+A business management platform can include both CRM and ERP functionality.
+
+##### Q35. What was your actual contribution to the project?
+
+My contribution included:
+
+- Preparing and revising requirements.
+- Identifying business workflows and dependencies.
+- Defining database relationships.
+- Working on database migrations.
+- Configuring the backend application and local services.
+- Developing and testing selected authorization controls.
+- Implementing registration and login workflows.
+- Integrating email verification.
+- Working on password recovery.
+- Implementing optional authenticator-related flows.
+- Reviewing Figma designs.
+- Correcting authentication screens.
+- Configuring a hosted preview.
+- Investigating deployment failures.
+- Writing automated tests.
+- Maintaining frontend and backend development repositories.
+
+##### Q36. Did you develop the complete CRM application?
+
+No. I contributed to the application foundation and assigned account-access functionality.
+
+The larger product specification included business modules such as accounting, inventory and billing.
+
+My assigned work was completed and handed over, while broader product implementation and production release remained separate activities.
+
+##### Q37. Explain the project architecture.
+
+```mermaid
+flowchart TD
+    A["Next.js and React frontend"] --> B["REST API client"]
+    B --> C["NestJS backend"]
+    C --> D["Validation and authentication"]
+    D --> E["Authorization and business membership"]
+    E --> F["Business services"]
+    F --> G["Prisma ORM"]
+    G --> H["PostgreSQL"]
+    F --> I["Redis and background components"]
+    F --> J["Email delivery service"]
+    F --> K["Private file components"]
+```
+
+##### Q38. What was the complete technology stack of your business management project?
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| UI styling | CSS Modules, Tailwind CSS |
+| Server state | TanStack Query |
+| Backend | NestJS, Node.js |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authorization | CASL and database access policies |
+| Password hashing | Argon2id |
+| Session management | Opaque session tokens and cookies |
+| Cache and supporting services | Redis |
+| Queue components | BullMQ |
+| Email | Resend |
+| Backend testing | Jest, Supertest |
+| Browser testing | Playwright |
+| Development infrastructure | Docker Compose |
+| Hosted preview | Render |
+| Hosted database | Neon |
+| Hosted Redis | Upstash |
+| Version control | Git and GitHub |
+
+##### Q39. How did you approach requirement analysis before development?
+
+I reviewed the supplied requirements and design information and converted them into engineering tasks.
+
+I identified:
+
+- Application modules.
+- User roles.
+- Business operations.
+- Database entities.
+- Relationships between entities.
+- Permission requirements.
+- Transaction boundaries.
+- Dependencies between tasks.
+- Unresolved business decisions.
+- Testing requirements.
+
+This helped determine which foundational components needed to be developed first.
+
+##### Q40. What is an SRS?
+
+SRS stands for **Software Requirements Specification**.
+
+It describes what a software system is expected to do.
+
+An SRS generally contains:
+
+- Project objectives.
+- Scope.
+- Functional requirements.
+- Non-functional requirements.
+- User roles.
+- Business rules.
+- Data requirements.
+- Security requirements.
+- Integration requirements.
+- Acceptance criteria.
+
+##### Q41. What is the difference between functional and non-functional requirements?
+
+| Functional requirements | Non-functional requirements |
+|---|---|
+| Describe application behaviour | Describe application quality and constraints |
+| Register an account | Protect sensitive information |
+| Generate an invoice | Respond within an acceptable time |
+| Approve leave | Maintain data consistency |
+| Reset a password | Support reliable recovery |
+
+---
+
+#### 4.2 Multi-Tenant SaaS Architecture
+
+##### Q42. What is SaaS?
+
+SaaS stands for **Software as a Service**.
+
+It is a software delivery model in which applications are hosted and accessed through a network, commonly through a web browser.
+
+Users can access the application without managing its underlying server infrastructure.
+
+##### Q43. What is a multi-tenant SaaS architecture?
+
+A multi-tenant SaaS application serves multiple independent organizations through shared application infrastructure.
+
+Each organization is called a tenant.
+
+The system must ensure that users can access only the business information they are authorized to use.
+
+##### Q44. Explain multi-tenancy using your internship project.
+
+Suppose the application supports:
+
+- Business A
+- Business B
+- Business C
+
+Each business has its own:
+
+- Customers.
+- Employees.
+- Roles.
+- Invoices.
+- Inventory.
+- Reports.
+
+A user may belong to more than one business and have different permissions in each business.
+
+##### Q45. What was the difference between hospital isolation and CRM isolation?
+
+| Hospital dashboard | Business management platform |
+|---|---|
+| Administrator associated with a hospital | Global account can belong to multiple businesses |
+| Hospital determines accessible records | Active membership determines business context |
+| Hospital-specific database relationships | Business-scoped relationships and row policies |
+| Role and hospital verification | Membership, role, permission and record scope |
+
+The CRM required additional membership handling because a person could have access to multiple business accounts.
+
+##### Q46. What is the difference between a user, tenant, membership and role?
+
+| Entity | Meaning |
+|---|---|
+| User | Individual account |
+| Tenant | Business organization |
+| Membership | Relationship between a user and a business |
+| Role | Assigned responsibility within a business |
+| Permission | Allowed operation on a resource |
+
+##### Q47. Explain a user having multiple business memberships.
+
+| User | Business | Role |
+|---|---|---|
+| Chirag | Business A | Administrator |
+| Chirag | Business B | Employee |
+| Aakash | Business A | Manager |
+
+Chirag can have administrative permissions in Business A and employee-level permissions in Business B.
+
+The application must evaluate permissions in the currently authorized business context.
+
+##### Q48. How would you design a simplified multi-tenant database?
+
+```mermaid
+erDiagram
+    USER ||--o{ MEMBERSHIP : has
+    BUSINESS ||--o{ MEMBERSHIP : contains
+    ROLE ||--o{ MEMBERSHIP : assigned
+    BUSINESS ||--o{ CUSTOMER : owns
+    BUSINESS ||--o{ INVOICE : owns
+    CUSTOMER ||--o{ INVOICE : receives
+```
+
+A simplified structure could include:
+
+| Table | Important fields |
+|---|---|
+| Users | id, email |
+| Businesses | id, name |
+| Memberships | user_id, business_id, role_id |
+| Roles | id, name |
+| Customers | id, business_id, name |
+| Invoices | id, business_id, customer_id |
+
+This is an illustrative representation of the architecture.
+
+##### Q49. How do you prevent cross-tenant data access?
+
+The request must pass through several checks.
+
+1. Verify authenticated identity.
+2. Verify current business membership.
+3. Check whether the membership is active.
+4. Check role and applicable permissions.
+5. Restrict database access to the authorized business.
+6. Apply database integrity and row-access policies.
+7. Verify the requested operation and record scope.
+
+A business identifier supplied by the client must be checked against the authenticated user's authorized memberships.[1]
+
+##### Q50. What is Row-Level Security?
+
+Row-Level Security, or RLS, is a PostgreSQL feature that restricts which rows a database user can retrieve or modify through defined policies.[2]
+
+For example, a business-specific database operation should receive only rows belonging to the permitted business context.
+
+Your internship work included forced PostgreSQL row-level security and scoped database operations for selected access paths.
+
+##### Q51. Why use database-level restrictions when backend authorization already exists?
+
+Multiple protection layers reduce the impact of implementation mistakes.
+
+- Backend authorization verifies business operations and permissions.
+- Database policies restrict permitted rows.
+- Foreign keys maintain valid relationships.
+- Constraints enforce data rules.
+
+Together, they improve data integrity and access isolation.
+
+##### Q52. What is CASL?
+
+CASL is an authorization library commonly used with JavaScript and TypeScript applications.
+
+It allows applications to define what actions a user can perform on particular resources.
+
+Examples include:
+
+- Read a customer.
+- Create an invoice.
+- Update an assigned record.
+- Delete an authorized resource.
+
+##### Q53. What is the difference between RBAC and CASL?
+
+RBAC is an authorization model based on roles.
+
+CASL is a library that can implement permissions based on roles, actions, resources and conditions.
+
+For example:
+
+| Role | Permission |
+|---|---|
+| Administrator | Manage business records |
+| Manager | Approve authorized team records |
+| Employee | Read permitted personal records |
+| Viewer | Read authorized information |
+
+CASL can express more specific conditions, such as allowing an employee to update only records assigned to that employee.
+
+##### Q54. Did you completely implement the permission system across the entire application?
+
+I contributed to permission modeling, CASL integration, business-scoped access controls and selected authorization tests.
+
+The complete permission rollout across every business module remained pending.
+
+##### Q55. How can multi-tenancy be relevant to AI/ML applications?
+
+Suppose an AI-powered application serves multiple companies.
+
+Every company may have its own:
+
+- Training data.
+- Uploaded documents.
+- Face images.
+- Prediction requests.
+- Analytics.
+- Model configurations.
+
+Tenant isolation is important to prevent unauthorized access to another organization's information or prediction results.
+
+This concept is directly relevant to enterprise AI applications.
+
+---
+
+#### 4.3 Database Design, Transactions and Reliability
+
+##### Q56. How did you approach database design in your internship?
+
+I identified the main business entities and their relationships before creating the physical database schema.
+
+I considered:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Business-specific references.
+- Indexes.
+- Required and optional attributes.
+- Transaction boundaries.
+- Data isolation.
+- Migration order.
+
+I used Prisma for schema management and PostgreSQL for relational data storage.
+
+##### Q57. Why did you divide database implementation into ordered migrations?
+
+Some database entities depend on other entities.
+
+For example:
+
+- A business must exist before its customer records.
+- A customer must exist before an associated invoice.
+- An invoice must exist before its related payment information.
+
+Creating foundational entities first reduces dependency problems and simplifies verification.
+
+##### Q58. What were the major stages of your database implementation?
+
+| Stage | Purpose |
+|---|---|
+| Identity and workspace | Establish accounts and business structures |
+| Master data and CRM | Add business relationships and customer information |
+| Finance and inventory | Define financial and stock-related relationships |
+| Remaining application domains | Add supporting operational structures |
+
+The database foundation was broader than the application functionality completed during my assignment.
+
+##### Q59. What is a database migration?
+
+A database migration is a version-controlled modification to the database structure.
+
+It allows developers to introduce changes such as:
+
+- New tables.
+- New columns.
+- New relationships.
+- Indexes.
+- Constraints.
+- Updated access rules.
+
+##### Q60. How did you verify database migrations?
+
+I worked with checks involving:
+
+- Creating the database from an empty state.
+- Applying migrations in the correct order.
+- Upgrading an existing database.
+- Checking database constraints.
+- Verifying repeated operations.
+- Testing selected restricted-access scenarios.
+- Examining representative query execution plans.
+
+##### Q61. Why are database indexes important in your project?
+
+A multi-tenant application frequently filters information using business identifiers, record statuses and dates.
+
+A suitable index can reduce the number of records the database needs to examine.
+
+For example:
+
+```sql
+CREATE INDEX idx_business_created
+ON orders(business_id, created_at);
+```
+
+This index may support queries filtering orders by business and date.
+
+Its actual effectiveness should be verified using query execution plans.
+
+##### Q62. How would you investigate a slow database query?
+
+1. Identify the slow operation.
+2. Inspect its filters and joins.
+3. Examine the number of rows processed.
+4. Analyze the execution plan.
+5. Check existing indexes.
+6. Identify repeated or unnecessary queries.
+7. Apply a suitable optimization.
+8. Compare performance before and after the change.
+
+PostgreSQL provides:
+
+```sql
+EXPLAIN ANALYZE
+SELECT *
+FROM orders
+WHERE business_id = 10;
+```
+
+`EXPLAIN ANALYZE` executes the query and reports actual execution information, so it should be used appropriately.
+
+##### Q63. Explain ACID properties using your internship experience.
+
+Consider an invoice operation that affects customer balance, inventory and accounting records.
+
+| Property | Practical meaning |
+|---|---|
+| Atomicity | Related operations succeed together or roll back |
+| Consistency | Database constraints and business rules remain valid |
+| Isolation | Concurrent operations follow the required transaction behaviour |
+| Durability | Successfully committed information survives failures within database guarantees |
+
+My internship involved designing transaction rules and implementing selected database integrity controls.
+
+##### Q64. What is idempotency?
+
+Idempotency ensures that repeated attempts to perform the same logical operation do not produce unintended duplicate effects.
+
+For example, if a user submits a payment request and experiences a network timeout, retrying that request should not create a second payment.
+
+##### Q65. How does an idempotency key work?
+
+A simplified workflow is:
+
+1. Generate a unique identifier for the intended operation.
+2. Send it with the request.
+3. Store the identifier and request information.
+4. Execute the operation.
+5. Record the outcome.
+6. Recognize a genuine retry and return its permitted existing outcome.
+
+##### Q66. What is a request fingerprint?
+
+A request fingerprint represents the relevant contents of an operation.
+
+It helps determine whether repeated use of an idempotency key represents the same request.
+
+For example:
+
+| Request | Key | Amount | Expected handling |
+|---|---|---:|---|
+| Original | ABC123 | 500 | Process |
+| Retry | ABC123 | 500 | Recognize previous operation |
+| Different request | ABC123 | 900 | Reject conflicting reuse |
+
+##### Q67. What is the difference between a transaction and idempotency?
+
+| Transaction | Idempotency |
+|---|---|
+| Protects one execution attempt | Coordinates repeated execution attempts |
+| Prevents partial database changes | Prevents unintended duplicate effects |
+| Uses commit and rollback boundaries | Uses request identity and stored outcomes |
+
+A transaction can complete successfully while its HTTP response is lost. Idempotency helps handle a subsequent retry.
+
+##### Q68. What is a race condition?
+
+A race condition occurs when concurrent operations interact in a way that makes the result depend on their timing.
+
+For example, two requests attempt to reserve the same available resource.
+
+The system must ensure that only one valid reservation succeeds or that repeated attempts are safely recognized.
+
+##### Q69. How would you handle competing database writes?
+
+Possible mechanisms include:
+
+- Unique constraints.
+- Conditional updates.
+- Database transactions.
+- Appropriate row locks.
+- Idempotency checks.
+- Explicit conflict responses.
+
+The correct mechanism depends on the business operation.
+
+##### Q70. Why do you need to check database context after a transaction?
+
+Database connections may be reused through connection pooling.
+
+If a previous request's business context remains available to a later request, it could cause incorrect data access.
+
+The project used transaction-scoped access context for selected operations and included checks intended to prevent context from carrying into subsequent requests.
+
+---
+
+### 5. Authentication and Account Management
+
+#### 5.1 Registration and Login
+
+##### Q71. Which authentication features did you work on?
+
+- Account creation.
+- User consent.
+- Email verification.
+- Password-based login.
+- Verification challenges.
+- Resending verification codes.
+- Password recovery.
+- Session validation.
+- Session expiration.
+- Logout.
+- Optional authenticator enrollment.
+- Recovery codes.
+- Protected frontend navigation.
+
+##### Q72. Explain the authentication workflow of your CRM project.
+
+```mermaid
+flowchart TD
+    A["Enter login credentials"] --> B["Verify password"]
+    B --> C{"Valid credentials?"}
+    C -->|No| D["Show login error"]
+    C -->|Yes| E["Complete required email verification"]
+    E --> F{"Authenticator enrolled?"}
+    F -->|Yes| G["Complete additional challenge"]
+    F -->|No| H["Create session"]
+    G --> H
+    H --> I["Set protected session cookie"]
+    I --> J["Confirm session"]
+    J --> K["Allow authorized private navigation"]
+```
+
+The required challenges depend on the account and the current authentication flow.
+
+##### Q73. What is the difference between registration, authentication and authorization?
+
+| Operation | Purpose |
+|---|---|
+| Registration | Create an account |
+| Authentication | Verify identity |
+| Authorization | Determine permitted operations |
+| Session management | Maintain authenticated access across requests |
+
+Creating an account does not automatically grant access to every business.
+
+##### Q74. What was the difference between authentication in your hospital dashboard and CRM?
+
+| Feature | Hospital dashboard | CRM project |
+|---|---|---|
+| Password hashing | bcrypt | Argon2id |
+| Authentication state | JWT | Opaque session token |
+| Business scope | Hospital association | Business membership |
+| Additional verification | Basic documented login flow | Email challenges and optional MFA |
+| Access control | Hospital and role checks | Membership, permission and record scope |
+
+**Important:** Your TestForge AI authentication uses another implementation, PBKDF2-HMAC-SHA256 and JWT. Keep these projects separate during explanations.
+
+##### Q75. What is password hashing?
+
+Password hashing converts a password into a derived representation using a password-hashing algorithm.
+
+During login:
+
+1. The user submits a password.
+2. The backend processes it with the stored hashing configuration.
+3. The result is verified against the stored password hash.
+4. Authentication succeeds when the verification matches.
+
+The original password should never be stored as ordinary plaintext.
+
+##### Q76. What is Argon2id?
+
+Argon2id is a password-hashing algorithm designed to require configurable computational and memory resources.
+
+It uses parameters such as:
+
+- Memory cost.
+- Time cost.
+- Parallelism.
+- Salt.
+
+The business application used Argon2id for password verification.
+
+##### Q77. What is a salt?
+
+A salt is a randomly generated value used during password hashing.
+
+It ensures that different users with the same password can have different stored hash representations.
+
+##### Q78. What is an opaque token?
+
+An opaque token is an identifier whose meaning is resolved by the server.
+
+The client receives the token and presents it during subsequent requests.
+
+The server checks the corresponding session information, including validity and expiration.
+
+##### Q79. What is the difference between JWT and opaque session tokens?
+
+| JWT | Opaque session token |
+|---|---|
+| Can contain signed claims | Usually represents a server-side session |
+| Claims can be read from a standard signed JWT | Token has no meaningful client-readable claims |
+| Can support local token verification | Typically requires a session lookup |
+| Immediate revocation needs additional arrangements | Server-side session can be revoked directly |
+
+Your CRM implementation used opaque session tokens delivered through protected cookies.
+
+##### Q80. Why can successful password verification still leave a user signed out?
+
+Password verification may be only one stage of authentication.
+
+The user may still need to:
+
+- Verify an email code.
+- Complete an authenticator challenge.
+- Receive a session cookie.
+- Confirm the browser session.
+
+In your application, HTTP 202 could indicate that another verification stage was pending.
+
+##### Q81. What is the difference between HTTP 200 and HTTP 202?
+
+| HTTP 200 | HTTP 202 |
+|---|---|
+| Request succeeded according to its contract | Request was accepted for processing |
+| Can provide a completed operation result | Further processing or interaction may remain |
+
+In your account-access workflow, the response body and challenge state determined what the frontend needed to do next.
+
+##### Q82. What is an OTP?
+
+OTP stands for **One-Time Password**.
+
+It is a temporary code intended for a single verification operation.
+
+Common applications include:
+
+- Email verification.
+- Phone verification.
+- Login verification.
+- Password recovery.
+
+##### Q83. How should an OTP verification system work?
+
+A verification challenge should be associated with:
+
+- The intended account.
+- The intended purpose.
+- The expected destination.
+- An expiration time.
+- Attempt restrictions.
+- A consumed or completed status.
+
+A successfully consumed verification code should not be reusable.
+
+##### Q84. What is an OTP resend cooldown?
+
+A resend cooldown specifies the waiting period before another verification code can be requested.
+
+It helps control repeated requests, unnecessary delivery costs and accidental duplicate messages.
+
+Your account-access work included resend behaviour and challenge lifecycle handling.
+
+---
+
+#### 5.2 Multi-Factor Authentication
+
+##### Q85. What is MFA?
+
+MFA stands for **Multi-Factor Authentication**.
+
+It requires authentication evidence from multiple independent factor categories.
+
+| Factor | Example |
+|---|---|
+| Something you know | Password or PIN |
+| Something you have | Authenticator device or hardware token |
+| Something you are | Fingerprint or facial biometric |
+
+##### Q86. What is the difference between email verification and authenticator verification?
+
+| Email verification | Authenticator verification |
+|---|---|
+| Verifies control of an email destination | Verifies access to an enrolled authentication method |
+| Code is delivered through email | Code can be generated by an authenticator application |
+| Depends on email delivery | Can operate without email delivery |
+| Supports identity and account workflows | Can provide an additional authentication factor |
+
+##### Q87. What is TOTP?
+
+TOTP stands for **Time-Based One-Time Password**.
+
+An authenticator application and verification service use an enrolled secret and time-based information to generate and verify short-lived codes.
+
+Authenticator applications commonly generate a new code at regular time intervals.
+
+##### Q88. Why might a user successfully verify an email and still encounter another challenge?
+
+The account may have an additional authenticator factor enrolled.
+
+Email verification establishes control over the email address. The authenticator challenge verifies the additional enrolled factor.
+
+During my internship, I investigated an account-specific situation where the user completed email verification and then encountered a second challenge.
+
+I identified the distinction between the two verification stages. The precise reason for the later code failure remained unresolved at that checkpoint.
+
+##### Q89. What are recovery codes?
+
+Recovery codes are alternative authentication credentials intended to help users recover access when their normal authenticator is unavailable.
+
+They should be handled as sensitive information and consumed according to the application's recovery policy.
+
+##### Q90. How did password recovery work in your project?
+
+The documented workflow involved:
+
+1. Initiating password recovery.
+2. Verifying the required recovery proof.
+3. Accepting a valid new password.
+4. Updating the stored password representation.
+5. Invalidating existing sessions.
+6. Preserving previously enrolled MFA requirements.
+
+##### Q91. Why should existing sessions be invalidated after password reset?
+
+A password reset may occur because a user suspects unauthorized access.
+
+If previous sessions remain usable, changing the password alone may leave an existing session active.
+
+Invalidating old sessions makes the updated authentication state effective across those sessions.
+
+##### Q92. How did you handle logout?
+
+The application revoked the current authenticated session.
+
+The user was redirected to the appropriate signed-out state.
+
+The documented implementation supported current-session logout. Complete remote device listing and remote session management remained outside the demonstrated functionality.
+
+##### Q93. What is the difference between a normal login page and an expired-session page?
+
+A normal login page is displayed when a user intentionally opens the application without an authenticated session.
+
+An expired-session page indicates that a previously authenticated session has ended.
+
+Your Figma review identified that the dedicated **Welcome back** state belonged to session expiry, while ordinary signed-out visitors required the standard login design.
+
+---
+
+### 6. API Development and External Integrations
+
+##### Q94. What backend architecture did you use?
+
+I worked with a modular NestJS application.
+
+The backend separated responsibilities into components such as:
+
+- Modules
+- Controllers
+- Services
+- Data Transfer Objects
+- Validation
+- Authorization
+- Database access
+- Exception handling
+- External service adapters
+
+This helped organize business logic and made individual components easier to test.
+
+##### Q95. What is API versioning?
+
+API versioning allows different versions of an API to coexist.
+
+Example:
+
+```text
+/api/v1/users
+/api/v2/users
+```
+
+Versioning helps introduce changes while maintaining compatibility with existing clients.
+
+Your internship projects used versioned REST API structures.
+
+##### Q96. What is API input validation?
+
+API validation checks whether incoming information satisfies the expected structure and business requirements.
+
+Examples include:
+
+- Valid email format.
+- Required fields.
+- Correct data types.
+- Permitted enum values.
+- Valid identifiers.
+- Allowed field lengths.
+
+Invalid requests should be rejected before executing inappropriate business operations.
+
+##### Q97. What is a standardized API error response?
+
+A standardized response provides a consistent error structure across endpoints.
+
+An illustrative example is:
+
+```json
+{
+  "statusCode": 400,
+  "code": "INVALID_INPUT",
+  "message": "Invalid email address",
+  "requestId": "request-101"
+}
+```
+
+This helps the frontend handle errors consistently and helps developers investigate failures.
+
+##### Q98. What is a correlation ID?
+
+A correlation ID is a unique identifier associated with a request or operation.
+
+It allows developers to connect the related application logs across multiple components.
+
+For example, a failed registration attempt can be traced through:
+
+- Incoming API request.
+- Validation.
+- Database operation.
+- Email provider interaction.
+- Final response.
+
+##### Q99. What is log redaction?
+
+Log redaction removes or masks sensitive information before it is recorded in application logs.
+
+Examples include:
+
+- Passwords.
+- OTP values.
+- Access tokens.
+- Sensitive personal data.
+- Provider credentials.
+
+This allows troubleshooting while reducing unnecessary exposure of confidential information.
+
+##### Q100. What is Swagger and how did you use it?
+
+Swagger provides interactive API documentation.
+
+I used API documentation to understand available operations, expected request data, response models and validation behaviour.
+
+It helps frontend and backend developers agree on the communication contract.
+
+##### Q101. Which email delivery provider did you integrate?
+
+The documented project used **Resend** for email delivery.
+
+Email-related functionality included verification and recovery workflows.
+
+Delivery was tested under limited conditions. Successful delivery to one destination did not establish successful delivery to every recipient.
+
+##### Q102. What problem did you encounter during email testing?
+
+An email operation worked for one destination but encountered a restriction when tested with another destination.
+
+I expanded the investigation beyond the first successful recipient and examined provider-related configuration.
+
+The important lesson was that one successful email test cannot establish complete email delivery functionality.
+
+##### Q103. Did you implement SMS verification?
+
+The project contained Twilio transport-related functionality.
+
+However, the required SMS sender was unavailable in the documented environment.
+
+Therefore, I would describe it as partial integration work, with live SMS delivery still pending.
+
+##### Q104. Why is retrying an external message delivery request challenging?
+
+Suppose an email provider accepts a message, but the application times out before receiving confirmation.
+
+The application cannot immediately determine whether delivery was accepted.
+
+Automatically repeating the operation could create duplicate messages.
+
+A more reliable design records the intended request, its identity and the provider outcome and reconciles uncertain operations before repeating them.
+
+##### Q105. What is Redis?
+
+Redis is an in-memory data store commonly used for:
+
+- Caching.
+- Temporary application data.
+- Rate limiting.
+- Queue infrastructure.
+- Session-related information.
+- Fast key-value operations.
+
+Your project used Redis as part of its supporting application infrastructure.
+
+##### Q106. What is BullMQ?
+
+BullMQ is a Node.js job queue library that uses Redis to manage background jobs.
+
+It supports operations such as:
+
+- Job creation.
+- Worker-based processing.
+- Delayed execution.
+- Retry handling.
+- Job status tracking.
+
+##### Q107. Why are background jobs useful?
+
+Consider an operation that requires generating a report or sending a notification.
+
+A background queue allows the application to accept an operation and process the longer task independently.
+
+This can improve responsiveness and separate user-facing API work from slower operations.
+
+##### Q108. Was your BullMQ integration completely operational?
+
+The local infrastructure included a worker and Redis connectivity.
+
+Invitation-related BullMQ components were present.
+
+The available evidence does not establish fully active background dispatch for all intended operations.
+
+##### Q109. What is the purpose of private file storage?
+
+Private file storage controls access to uploaded business information.
+
+The project included work involving:
+
+- File size checks.
+- File type validation.
+- File version reservation.
+- Quarantine handling.
+- Restricted downloads.
+- An S3-compatible storage adapter.
+
+Complete live storage and scanning integration remained pending.
+
+##### Q110. What is a storage adapter?
+
+A storage adapter provides a common interface for file operations while hiding provider-specific implementation details.
+
+This can allow an application to manage operations such as uploading, downloading and retrieving file metadata through consistent service methods.
+
+---
+
+### 7. Frontend Development and Figma Integration
+
+##### Q111. What frontend responsibilities did you handle?
+
+I worked on account-access screens using Next.js, React and TypeScript.
+
+My responsibilities included:
+
+- Reviewing Figma designs.
+- Implementing authentication layouts.
+- Form validation.
+- API integration.
+- Loading and error states.
+- Light and dark theme support.
+- Responsive behaviour.
+- Protected navigation.
+- Browser-based verification.
+
+##### Q112. What is Next.js?
+
+Next.js is a React framework that supports features such as:
+
+- File-based routing.
+- Shared layouts.
+- Server and client components.
+- Server-side rendering.
+- Static generation.
+- Application-level optimization.
+
+##### Q113. What is the Next.js App Router?
+
+The App Router organizes application routes using directories and special files.
+
+| File | Purpose |
+|---|---|
+| `page.tsx` | Route-specific page |
+| `layout.tsx` | Shared layout |
+| `loading.tsx` | Loading interface |
+| `error.tsx` | Error handling interface |
+| `route.ts` | Route handler |
+
+Your business management frontend used the App Router.
+
+##### Q114. What is TanStack Query?
+
+TanStack Query is a library for managing asynchronous server data in frontend applications.
+
+It provides:
+
+- Data fetching.
+- Caching.
+- Loading and error states.
+- Refetching.
+- Query invalidation.
+- Managing server mutations.
+
+##### Q115. What is the difference between local state and server state?
+
+| Local state | Server state |
+|---|---|
+| Managed within the UI | Retrieved from an external service |
+| Password visibility | Current account information |
+| Selected tab | Business records |
+| Form input | Dashboard statistics |
+| Modal visibility | Session information |
+
+I used TanStack Query selectively for server information and ordinary React state for local interactions.
+
+##### Q116. Why did you avoid using TanStack Query for every operation?
+
+Different application states have different requirements.
+
+A password visibility toggle does not require server synchronization.
+
+A verification request may require explicit submission and controlled retry behaviour.
+
+Using TanStack Query selectively keeps local interactions simple and avoids introducing inappropriate caching or repeated operations.
+
+##### Q117. How did you convert Figma designs into frontend screens?
+
+I worked with supplied design exports to identify:
+
+- Layout structure.
+- Width and height.
+- Typography.
+- Colors.
+- Padding and margins.
+- Images and vector assets.
+- Input states.
+- Validation messages.
+- Responsive behaviour.
+- Alternate authentication states.
+
+I compared the implemented UI against the design and identified differences requiring correction.
+
+##### Q118. What authentication screen mismatches did you identify?
+
+Examples included:
+
+- Missing Google-related registration action.
+- Incorrect mobile registration flow.
+- Differences between ordinary login and expired-session login.
+- Password recovery behaviour differing from the design.
+- Incorrect verification-screen messaging.
+- Different layout proportions among authentication screens.
+- Light and dark theme inconsistencies.
+
+A displayed Google action did not establish a completely functional Google authentication integration.
+
+##### Q119. Did you design all the Figma screens yourself?
+
+The original designs were supplied to me.
+
+My responsibility involved extracting and organizing design information, reviewing alternate states, converting relevant designs into application screens and verifying the resulting implementation.
+
+I did not own the original product designs.
+
+##### Q120. What is responsive web design?
+
+Responsive design allows a website to adapt to different screen sizes and device characteristics.
+
+Important techniques include:
+
+- Flexible layouts.
+- CSS Grid and Flexbox.
+- Media queries.
+- Relative sizing.
+- Responsive images.
+- Appropriate text wrapping.
+- Accessible interaction states.
+
+##### Q121. How did you verify responsive behaviour?
+
+I checked selected authentication screens across different viewport widths and browser zoom levels.
+
+I examined:
+
+- Form visibility.
+- Text wrapping.
+- Alignment.
+- Input accessibility.
+- Button visibility.
+- Navigation behaviour.
+- Overflow problems.
+
+These checks supported responsive layout verification, although complete accessibility certification was outside the demonstrated scope.
+
+---
+
+### 8. Automated Testing During Internship
+
+##### Q122. Which testing tools did you use?
+
+| Tool | Purpose |
+|---|---|
+| Jest | Backend unit and integration testing |
+| Supertest | HTTP request and response testing |
+| Playwright | Browser-based testing |
+| Node.js test runner | Selected frontend tests |
+| PostgreSQL test environment | Database integrity and isolation checks |
+
+##### Q123. Give an example of a unit test from your internship domain.
+
+A unit test can verify an individual business rule.
+
+For example:
+
+- A previous dashboard value of zero should produce an appropriate percentage-change state.
+- An expired verification challenge should be rejected.
+- A permission-checking function should reject an unauthorized operation.
+
+The function is tested independently from unnecessary external dependencies.
+
+##### Q124. Give an example of API integration testing.
+
+An API integration test can:
+
+1. Create controlled test records.
+2. Authenticate a test user.
+3. Send an HTTP request.
+4. Verify the response status.
+5. Verify the response body.
+6. Check any expected database changes.
+7. Clean up the test information.
+
+##### Q125. What is the difference between Jest and Supertest?
+
+| Jest | Supertest |
+|---|---|
+| Testing framework and assertions | HTTP testing library |
+| Organizes and executes tests | Sends requests to the application |
+| Provides mocking support | Verifies HTTP response behaviour |
+| Tests application components | Tests API endpoints |
+
+They can be used together to test a NestJS backend.
+
+##### Q126. Give an example of a Supertest assertion.
+
+An illustrative protected-route test is:
+
+```typescript
+await request(app.getHttpServer())
+  .get("/api/v1/profile")
+  .expect(401);
+```
+
+This checks that an unauthenticated request receives HTTP 401.
+
+The exact route is illustrative.
+
+##### Q127. What is negative testing?
+
+Negative testing verifies how the application handles invalid or unauthorized operations.
+
+Examples from my work include:
+
+- Missing authentication.
+- Inactive membership.
+- Unauthorized administrative access.
+- Cross-business record access.
+- Incorrect verification code.
+- Expired challenges.
+- Repeated requests.
+- Invalid database relationships.
+
+##### Q128. What is the difference between API testing and browser testing?
+
+| API testing | Browser testing |
+|---|---|
+| Directly sends HTTP requests | Simulates browser interactions |
+| Checks response structure and status | Checks the complete visible workflow |
+| Usually faster | Usually requires more execution resources |
+| Supertest | Playwright |
+
+##### Q129. How did you use Playwright?
+
+I used browser automation to review authentication states and selected application workflows.
+
+Examples include:
+
+- Opening login and registration pages.
+- Entering form data.
+- Checking validation feedback.
+- Verifying protected navigation.
+- Reviewing verification-code inputs.
+- Checking alternative page states.
+- Investigating responsive layout behaviour.
+
+##### Q130. What is an ambiguous selector in Playwright?
+
+An ambiguous selector matches multiple elements when the operation expects one specific element.
+
+For example:
+
+```typescript
+page.getByText("Continue")
+```
+
+could match multiple visible elements.
+
+A more precise locator could use:
+
+```typescript
+page.getByRole("button", {
+  name: "Continue",
+  exact: true
+})
+```
+
+If multiple buttons still match, the locator should be scoped to the intended form or section.
+
+Your recorded browser testing included failures associated with ambiguous selectors.
+
+##### Q131. What is the difference between mocked browser testing and real end-to-end testing?
+
+| Mocked browser testing | Real end-to-end testing |
+|---|---|
+| Uses controlled simulated responses | Communicates with actual application services |
+| Tests specific UI states | Tests integrated system behaviour |
+| Can simulate rare failures | Can reveal real integration failures |
+| Normally more predictable | Depends on application environments |
+
+Both approaches are useful, but they establish different levels of evidence.
+
+##### Q132. How did automated testing improve your application?
+
+Automated testing helped verify:
+
+- API validation.
+- Authentication behaviour.
+- Business-level access restrictions.
+- Database constraints.
+- Session behaviour.
+- Error responses.
+- Frontend navigation.
+- Regression issues after code changes.
+
+It also helped identify failures that could be missed during manual testing.
+
+##### Q133. Does passing all automated tests mean the application is production-ready?
+
+No.
+
+Passing tests establishes that the tested scenarios behaved as expected under the tested conditions.
+
+Production readiness additionally involves:
+
+- Complete acceptance testing.
+- Security review.
+- Infrastructure configuration.
+- Performance evaluation.
+- Backup and recovery arrangements.
+- Monitoring.
+- Operational approval.
+
+The internship record establishes selected verified functionality and a hosted preview.
+
+---
+
+### 9. Docker, Deployment and Troubleshooting
+
+##### Q134. How did you configure your local development environment?
+
+The business application used Docker Compose to coordinate services including:
+
+| Service | Purpose |
+|---|---|
+| API | NestJS backend |
+| PostgreSQL | Relational database |
+| Redis | Supporting in-memory infrastructure |
+| Worker | Background processing components |
+
+Docker Compose allowed these services to be configured and started together.
+
+##### Q135. Where did you deploy the application preview?
+
+| Component | Hosting service |
+|---|---|
+| Frontend | Render static hosting |
+| Backend | Render containerized service |
+| PostgreSQL | Neon |
+| Redis | Upstash |
+
+This was a hosted application preview used for verification and review.
+
+##### Q136. What is the difference between local development, staging and production?
+
+| Environment | Purpose |
+|---|---|
+| Development | Building and testing ongoing changes |
+| Preview | Demonstrating or reviewing selected changes |
+| Staging | Pre-production acceptance and integration testing |
+| Production | Application serving intended real users |
+
+Your hosted preview was separate from formal company staging and production promotion.
+
+##### Q137. Explain a real deployment problem you encountered.
+
+**Interview answer:**
+
+During deployment, the application build succeeded, but the hosted API was not responding correctly.
+
+I investigated the service startup configuration and found that the server was listening on a local interface.
+
+I adjusted the application listener and runtime port configuration so that the hosting platform could reach the API.
+
+I then checked the service health and dependency readiness separately.
+
+This taught me that a successful application build does not guarantee successful runtime deployment.
+
+##### Q138. What is the difference between localhost and `0.0.0.0`?
+
+| Address | Meaning |
+|---|---|
+| `127.0.0.1` | Loopback interface, accessible locally |
+| `0.0.0.0` | Listen on all available IPv4 interfaces |
+
+A containerized web application commonly needs to listen on an appropriate network interface and the port provided by its hosting environment.
+
+For example:
+
+```typescript
+await app.listen(
+  Number(process.env.PORT ?? 3000),
+  "0.0.0.0"
+);
+```
+
+##### Q139. What is the difference between liveness and readiness?
+
+| Liveness | Readiness |
+|---|---|
+| Checks whether the process is running | Checks whether the application can serve requests |
+| Detects a stopped or unresponsive service | Detects unavailable required dependencies |
+| May succeed despite database problems | Can fail when database access is unavailable |
+
+A backend can respond to a basic health request while remaining unable to complete registration or login.
+
+##### Q140. What was another important deployment issue you investigated?
+
+A newer application build expected database objects and access permissions that were missing from an older hosted database configuration.
+
+The team reproduced the mismatch locally and applied an appropriate additive database upgrade.
+
+After the upgrade, selected health and protected-route checks behaved as expected.
+
+I contributed to investigating and verifying this deployment issue.
+
+##### Q141. Why can an application build successfully but fail at runtime?
+
+Possible reasons include:
+
+- Incorrect environment configuration.
+- Missing database objects.
+- Missing database permissions.
+- Wrong network address.
+- Incorrect runtime port.
+- Unavailable Redis service.
+- Unavailable external provider.
+- Dependencies that are installed but incorrectly configured.
+
+Compilation and image creation verify different conditions from actual application startup.
+
+##### Q142. Explain one frontend-related bug you investigated.
+
+A signed-out user could access a page intended to be protected because the existing navigation guard covered only a particular destination.
+
+The solution involved centralizing public-route handling and confirming the authenticated session before opening private pages.
+
+The investigation showed why access behaviour should be verified through multiple entry points.
+
+Backend authorization must independently protect the corresponding data.
+
+##### Q143. How did you use Git and GitHub during your internship?
+
+I worked with separate frontend and backend repositories.
+
+My responsibilities included:
+
+- Connecting and configuring repositories.
+- Maintaining development branches.
+- Organizing scoped commits.
+- Preparing review documentation.
+- Configuring formatting and lint checks.
+- Preparing CI workflows.
+- Publishing selected changes to development branches.
+
+The intended promotion workflow involved development, staging and main branches.
+
+##### Q144. Did you implement complete CI/CD?
+
+I contributed to CI configuration and prepared automated checks for the application repositories.
+
+I also worked on a separately hosted application preview.
+
+The documented work does not establish automatic company staging deployment, complete protected-branch enforcement or production release.
+
+##### Q145. What was the most important lesson you learned from deployment troubleshooting?
+
+I learned to verify each layer separately.
+
+1. Did the code compile?
+2. Did the application start?
+3. Can the hosting platform reach the service?
+4. Can the application connect to its dependencies?
+5. Does authentication work?
+6. Can the user complete the intended operation?
+7. Are the resulting database changes correct?
+
+A successful check at one layer cannot guarantee success at the subsequent layers.
+
+---
+
+### 10. Latest Assignment — Human Resource Management System
+
+##### Q146. What is your current project at Saprix Infomedia?
+
+After completing my assigned work on the business management application, I was moved to a Human Resource Management System project.
+
+I reviewed the design requirements and initial Sprint 0 assignments.
+
+My current work involves understanding modules, user roles, application workflows, data relationships, testing requirements and implementation dependencies.
+
+As of 21 December 2026, the project was in the planning stage.
+
+##### Q147. What is HRMS?
+
+HRMS stands for **Human Resource Management System**.
+
+It is an application that manages employee-related business activities such as:
+
+- Employee records.
+- Attendance.
+- Leave.
+- Payroll.
+- Recruitment.
+- Employee onboarding.
+- Performance management.
+- Employee self-service.
+- Employee exit processes.
+
+##### Q148. What work have you completed on HRMS so far?
+
+- Reviewed the supplied requirements.
+- Reviewed initial Sprint 0 assignments.
+- Identified major application modules.
+- Analyzed user roles.
+- Prepared application workflow descriptions.
+- Identified dependencies between modules.
+- Outlined possible data relationships.
+- Prepared initial QA scenarios.
+- Identified technical and business decisions requiring confirmation.
+
+The implementation, physical database migrations and executed HRMS tests were still pending at the documented checkpoint.
+
+##### Q149. Which user roles were identified in HRMS?
+
+| Role | Typical responsibility |
+|---|---|
+| Super Admin | Application-level administration |
+| HR Admin | Organization-level HR configuration |
+| HR Executive | Daily HR operations |
+| Payroll / Finance | Salary and financial operations |
+| Recruiter | Recruitment activities |
+| Manager | Team-related responsibilities |
+| Employee | Personal information and self-service |
+
+##### Q150. What are the different data-access scopes in HRMS?
+
+| Scope | Example |
+|---|---|
+| Self | Employee viewing their own payslip |
+| Team | Manager viewing assigned team members |
+| Branch | Authorized staff viewing their branch |
+| Company | Authorized HR administrator viewing company records |
+
+A role determines the permitted operation, while scope determines which records that operation can affect.
+
+##### Q151. Which workflows did you prepare?
+
+The initial planning work covered six major workflows:
+
+1. Login.
+2. Adding an employee.
+3. Leave application and approval.
+4. Payroll processing.
+5. Hiring.
+6. Employee exit.
+
+##### Q152. Explain the planned leave approval workflow.
+
+```mermaid
+flowchart TD
+    A["Employee submits leave request"] --> B["Validate dates and eligibility"]
+    B --> C["Identify authorized manager"]
+    C --> D["Manager reviews request"]
+    D --> E{"Decision"}
+    E -->|Reject| F["Record rejection"]
+    E -->|Approve| G["Apply approved balance rules once"]
+    G --> H["Update request status"]
+    F --> I["Notify employee"]
+    H --> I
+```
+
+The exact point at which leave balance should be reserved still requires confirmation from the relevant business owner.
+
+##### Q153. What test cases would you prepare for leave approval?
+
+| Scenario | Expected result |
+|---|---|
+| Valid employee submits leave | Request recorded |
+| Invalid date range | Validation error |
+| Manager approves assigned employee's request | Approval succeeds |
+| Unrelated manager tries to approve | Access denied |
+| Duplicate approval attempt | No second balance deduction |
+| Rejected request | Appropriate rejection state |
+| Employee checks status | Updated decision displayed |
+
+These are proposed QA scenarios for the new assignment.
+
+##### Q154. Have you selected the technology stack for HRMS?
+
+The company was still confirming the technology stack, repository access and implementation conventions.
+
+I prepared the module structure, workflows, permissions and testing requirements while those decisions were pending.
+
+The technology stack from the earlier CRM project cannot automatically be treated as the approved HRMS stack.
+
+##### Q155. What is Sprint 0?
+
+Sprint 0 commonly refers to initial preparation before normal feature implementation.
+
+Typical activities include:
+
+- Requirements understanding.
+- Technology selection.
+- Repository setup.
+- Architecture planning.
+- Initial database design.
+- Development environment preparation.
+- Testing strategy.
+- Design coordination.
+- Identifying unresolved dependencies.
+
+##### Q156. How do you handle a requirement that is unclear?
+
+I identify the exact ambiguity and explain how different interpretations would affect the application.
+
+For example, leave balance could be reserved when a request is submitted or deducted only after approval.
+
+I document the possible approaches and raise the decision with my senior, who coordinates the client discussion.
+
+---
+
+### 11. Internship Experience — Challenging Interview Questions
+
+##### Q157. You joined the internship recently. How did you work on multiple projects in such a short period?
+
+**Interview answer:**
+
+The projects had different scopes and stages.
+
+The hospital dashboard was my hiring practical before the formal internship. The chemical store assignment involved requirements analysis and prototyping.
+
+My main internship implementation work focused on the foundation and authentication functionality of a business management platform.
+
+After completing those assigned responsibilities, I moved to HRMS, where I am currently performing initial planning and requirement analysis.
+
+I would distinguish these contributions from independently completing four production applications.
+
+##### Q158. Did you independently develop the entire application?
+
+I was responsible for specific assigned engineering tasks covering requirements, database design, backend development, frontend integration, testing and troubleshooting.
+
+The original designs were provided by the company, and architectural decisions, approvals and release decisions involved my senior and the wider development process.
+
+I also used AI coding assistants during implementation and troubleshooting.
+
+##### Q159. How did you use AI during your internship?
+
+I used AI coding assistants for:
+
+- Understanding existing code.
+- Preparing implementation approaches.
+- Generating initial code.
+- Reviewing database relationships.
+- Writing automated tests.
+- Investigating errors.
+- Preparing documentation.
+
+I supplied the business requirements and constraints, reviewed the changes and verified application behaviour through testing.
+
+##### Q160. If AI generated code, what was your actual contribution?
+
+**Interview answer:**
+
+My responsibility was to understand the requirement, break it into implementation tasks, provide the relevant context, review the generated changes and verify whether the application satisfied the requirement.
+
+For example, while working on authentication, I checked different account states, verification behaviour, protected navigation and frontend design differences.
+
+I also investigated deployment problems that required understanding how the frontend, API, database and hosted services interacted.
+
+AI helped me accelerate development. I remained responsible for reviewing the behaviour and identifying issues in the resulting implementation.
+
+##### Q161. How did you verify AI-generated implementation?
+
+I used several verification methods:
+
+- Reading relevant code changes.
+- Running type checks and builds.
+- Running unit and integration tests.
+- Checking API responses.
+- Testing unauthorized operations.
+- Testing the application through a browser.
+- Comparing layouts with Figma.
+- Reviewing database relationships.
+- Checking service readiness.
+- Reproducing failures using controlled inputs.
+
+##### Q162. What was the biggest technical challenge during your internship?
+
+One of the most important challenges was troubleshooting an application where the build completed successfully but the hosted environment could not start the application correctly.
+
+I investigated service configuration, database connectivity and expected database permissions.
+
+The team reproduced an older database configuration locally and verified the required upgrade.
+
+This experience improved my understanding of the difference between application code, infrastructure configuration and runtime dependencies.
+
+##### Q163. What is one mistake or limitation you identified during development?
+
+I learned that testing a single successful workflow can create false confidence.
+
+For example, an email operation worked with one destination, while another destination exposed a provider restriction.
+
+Similarly, protecting one frontend route did not guarantee that every private route was protected.
+
+I now try to check alternative inputs, failure conditions and different user states before considering a feature verified.
+
+##### Q164. How do you maintain backend code quality?
+
+- Separate controllers and business services.
+- Use meaningful names.
+- Define clear input and output contracts.
+- Validate incoming requests.
+- Centralize error handling.
+- Keep database relationships consistent.
+- Avoid repeated business logic.
+- Write automated tests.
+- Review changes before integration.
+- Maintain API and setup documentation.
+
+##### Q165. How do you know your assigned work was completed?
+
+My senior confirmed that I had fulfilled the assigned responsibilities on the business management application and moved me to the HRMS assignment.
+
+The application had a working preview and verified functionality within the assigned scope.
+
+Broader product completion, final acceptance and production deployment remained separate milestones.
+
+##### Q166. What is the most valuable thing you learned during your internship?
+
+I learned to think about an application as a complete system.
+
+For example, implementing login involves frontend validation, backend authentication, verification challenges, session management, database access, error handling and testing.
+
+A successful implementation requires these components to work together reliably under both expected and unexpected conditions.
+
+---
+
+### 12. Hack-A-Throne — AI-Powered Event Management Portal
+
+##### Q167. Explain your Hack-A-Throne achievement.
+
+I participated in Hack-A-Throne 2025 as the leader of Team Nirnay.
+
+During the 32-hour hackathon, our team developed an AI-powered Event Management Portal.
+
+The application included AI-based vendor recommendations, image-based product search and dashboards for different user roles.
+
+The objective was to simplify event planning and help users discover suitable vendors and products.
+
+##### Q168. What problem did your event management portal solve?
+
+Event planning requires users to search for different vendors, compare available options and coordinate multiple services.
+
+Our portal aimed to simplify this process by organizing vendor information, providing relevant recommendations and supporting visual product discovery.
+
+##### Q169. What were the AI-related features in your event portal?
+
+- AI-assisted vendor recommendations.
+- Image-based product or vendor search.
+- Visual discovery of relevant portfolio items.
+
+The team also developed multi-role dashboards to support different application users.
+
+##### Q170. What is a recommendation system?
+
+A recommendation system suggests relevant products, services or content based on available information about users and items.
+
+Examples include:
+
+- Movie recommendations.
+- Product recommendations.
+- Job recommendations.
+- Event vendor recommendations.
+
+##### Q171. How could an AI-based vendor recommendation system work?
+
+A possible implementation could consider:
+
+- Event type.
+- Customer budget.
+- Location.
+- Vendor availability.
+- Service category.
+- Ratings.
+- User preferences.
+
+The system could filter ineligible vendors, calculate relevance scores and rank the remaining vendors.
+
+This describes a technically suitable implementation approach. The original hackathon materials do not establish the exact recommendation algorithm used by the team.
+
+##### Q172. What are the different types of recommendation systems?
+
+| Type | Working |
+|---|---|
+| Content-based filtering | Recommends items with features matching user preferences |
+| Collaborative filtering | Uses patterns from similar users or items |
+| Hybrid recommendation | Combines multiple recommendation approaches |
+| Knowledge-based recommendation | Uses explicit user requirements and domain rules |
+| Popularity-based recommendation | Suggests commonly selected items |
+
+##### Q173. Which recommendation approach would be suitable for a new event management platform?
+
+Content-based or knowledge-based recommendation would be a reasonable starting point.
+
+A new application may have insufficient user interaction history for collaborative filtering.
+
+It can initially use explicit vendor attributes and customer requirements to produce relevant recommendations.
+
+##### Q174. What is the cold-start problem?
+
+The cold-start problem occurs when a recommendation system lacks sufficient information about a new user or item.
+
+Examples:
+
+- A new customer has no interaction history.
+- A newly registered vendor has no ratings.
+- A new platform has limited historical activity.
+
+Possible solutions include collecting explicit preferences, using content features and providing initial popularity-based recommendations.
+
+##### Q175. What is image-based product search?
+
+Image-based search allows users to discover visually similar products by providing an image.
+
+For example, a user uploads a wedding decoration image and receives visually similar decoration options from vendor portfolios.
+
+##### Q176. How would you implement image-based search using computer vision?
+
+A possible architecture is:
+
+```mermaid
+flowchart TD
+    A["User uploads image"] --> B["Resize and preprocess"]
+    B --> C["Pretrained visual feature extractor"]
+    C --> D["Query embedding"]
+    E["Vendor portfolio images"] --> F["Stored image embeddings"]
+    D --> G["Similarity comparison"]
+    F --> G
+    G --> H["Rank visually similar products"]
+    H --> I["Display matching vendors"]
+```
+
+A pretrained CNN or vision-language model could generate image embeddings.
+
+Cosine similarity or another suitable distance measure could retrieve visually similar items.
+
+This is a proposed technical explanation. Your available records do not confirm a particular CNN, embedding model or vector database implementation.
+
+##### Q177. What is the difference between image classification and image similarity search?
+
+| Image classification | Image similarity search |
+|---|---|
+| Predicts a predefined category | Retrieves visually similar images |
+| Output is a class label | Output is ranked results |
+| Example — Wedding decoration | Example — Similar wedding decorations |
+| Commonly uses classification probabilities | Commonly uses embedding similarity |
+
+##### Q178. What is image auto-tagging?
+
+Image auto-tagging automatically assigns descriptive labels to an image.
+
+For example, an event decoration image could receive tags such as:
+
+- Flowers
+- Stage
+- Wedding
+- Lighting
+- Outdoor decoration
+
+These tags can support searching and filtering vendor portfolios.
+
+##### Q179. What was your role as team leader?
+
+I led Team Nirnay during the 32-hour hackathon and contributed to delivering the event management portal.
+
+My role involved helping the team remain focused on the problem statement, organizing development priorities and supporting the integration of the application features within the available time.
+
+The recommendation and image-search functionality were team-level features. I would explain individual implementation ownership only for the components I personally worked on and can demonstrate.
+
+##### Q180. What did you learn from Hack-A-Throne?
+
+I learned that AI features need to solve an identifiable user problem.
+
+A recommendation system is valuable when it helps users find relevant vendors, and image-based search is valuable when users can discover products that are difficult to describe using text.
+
+I also gained experience in coordinating development under a limited deadline.
+
+---
+
+### 13. Odoo × GCET Hackathon — RentFlow
+
+##### Q181. Explain your RentFlow project.
+
+RentFlow was an ERP-style rental management platform developed during the Odoo × GCET Hackathon.
+
+Our team advanced from the virtual screening stage to the offline final round.
+
+The platform covered rental listings, quotations, order management, reservations, multiple payment stages and invoice generation.
+
+##### Q182. What problem does RentFlow solve?
+
+Rental businesses need to manage:
+
+- Product availability.
+- Rental durations.
+- Customer quotations.
+- Reservations.
+- Payments.
+- Product returns.
+- Invoices.
+
+RentFlow aimed to organize these operations into a connected application workflow.
+
+##### Q183. What technology stack did your team use?
+
+The project was developed using the MERN stack.
+
+| Technology | Purpose |
+|---|---|
+| MongoDB | Database |
+| Express.js | Backend API development |
+| React | Frontend |
+| Node.js | Backend runtime |
+
+The project also involved payment-related workflows and PDF invoice generation.
+
+##### Q184. What is the difference between a quotation, order and invoice?
+
+| Document | Purpose |
+|---|---|
+| Quotation | Proposed price and rental conditions |
+| Order | Confirmed customer request |
+| Invoice | Financial document specifying payable amounts |
+
+##### Q185. Explain the rental workflow.
+
+```mermaid
+flowchart TD
+    A["Customer selects rental item"] --> B["Check availability"]
+    B --> C["Calculate rental price"]
+    C --> D["Prepare quotation"]
+    D --> E["Confirm order"]
+    E --> F["Process required payment"]
+    F --> G["Product rental"]
+    G --> H["Return and final settlement"]
+    H --> I["Complete invoice and records"]
+```
+
+##### Q186. How would you calculate time-based rental charges?
+
+Suppose:
+
+- Daily rental rate = ₹500.
+- Rental duration = 4 days.
+- Quantity = 2.
+
+\[
+RentalCost=Rate\times Duration\times Quantity
+\]
+
+\[
+=500\times4\times2
+\]
+
+\[
+=\boxed{₹4,000}
+\]
+
+Taxes, deposits or late charges would depend on the applicable rental rules.
+
+##### Q187. What are multi-step payments?
+
+Multi-step payments divide the total payable amount into multiple payment stages.
+
+For example:
+
+| Stage | Amount |
+|---|---:|
+| Advance payment | ₹1,000 |
+| Remaining payment | ₹3,000 |
+| Total | ₹4,000 |
+
+The application must maintain the relationship between payments, orders and outstanding balances.
+
+##### Q188. How would you prevent double booking in a rental application?
+
+The application should check whether a requested rental period overlaps with an existing confirmed reservation.
+
+For half-open time intervals, an overlap exists when:
+
+\[
+NewStart<ExistingEnd
+\]
+
+and
+
+\[
+NewEnd>ExistingStart
+\]
+
+The final availability check and reservation operation also require suitable concurrency control to prevent simultaneous conflicting bookings.
+
+##### Q189. How could AI/ML improve RentFlow?
+
+Possible AI applications include:
+
+- Rental demand prediction.
+- Product recommendation.
+- Demand-based pricing.
+- Late-return prediction.
+- Inventory forecasting.
+- Anomaly detection in payments.
+- Customer segmentation.
+
+These are future improvement possibilities.
+
+##### Q190. What was the difference between your roles in the two hackathons?
+
+| Hack-A-Throne | Odoo × GCET |
+|---|---|
+| Team leader | Team member |
+| AI-powered event portal | ERP-style rental platform |
+| Vendor recommendations and visual search | Rental workflows, payments and invoices |
+| 32-hour development experience | Advanced to offline final round |
+
+---
+
+### 14. Certifications
+
+#### 14.1 Machine Learning with Python
+
+##### Q191. What did you learn from your Machine Learning with Python certification?
+
+The certification strengthened my understanding of Machine Learning concepts and their practical implementation using Python.
+
+My overall ML preparation includes:
+
+- Data preprocessing.
+- Feature selection.
+- Classification.
+- Regression.
+- Clustering.
+- Model training.
+- Model evaluation.
+- Python-based ML development.
+
+I subsequently reinforced these concepts through my seventh-semester practical assignments.
+
+##### Q192. How did you apply your Machine Learning knowledge practically?
+
+I applied Machine Learning concepts through:
+
+- Titanic preprocessing.
+- Exploratory data visualization.
+- Iris clustering.
+- Wine classification.
+- Handwritten digit recognition.
+- Association rule mining.
+- Face recognition using OpenCV and LBPH.
+
+##### Q193. Which Python libraries have you used for Machine Learning?
+
+| Library | Application |
+|---|---|
+| NumPy | Numerical computation and arrays |
+| Pandas | Data preprocessing and analysis |
+| Matplotlib | Visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Machine Learning algorithms and evaluation |
+| SciPy | Distance calculations, hierarchical clustering and assignment problems |
+| OpenCV | Image processing and computer vision |
+| mlxtend | Apriori and association rule mining |
+
+##### Q194. What is the difference between completing an ML certification and developing an ML project?
+
+A certification provides structured learning and conceptual understanding.
+
+Developing an ML project requires additional work involving:
+
+- Understanding a practical problem.
+- Preparing data.
+- Selecting algorithms.
+- Debugging implementation.
+- Evaluating performance.
+- Integrating the model into an application.
+- Handling unexpected inputs.
+
+My academic practicals and face recognition project helped me apply the concepts beyond certification exercises.
+
+---
+
+#### 14.2 Git Foundation
+
+##### Q195. What did you learn from your Git Foundation certification?
+
+I learned the fundamentals of distributed version control, repository management, commits, branching, merging and collaborative development.
+
+I subsequently applied these concepts in academic projects, hackathons and internship work.
+
+##### Q196. How have you practically used Git during your internship?
+
+I used Git for:
+
+- Managing frontend and backend repositories.
+- Tracking source-code modifications.
+- Maintaining development branches.
+- Creating meaningful commits.
+- Reviewing implementation differences.
+- Preparing changes for integration.
+- Maintaining technical documentation.
+
+##### Q197. Why is Git important for Machine Learning projects?
+
+Git helps track:
+
+- Training scripts.
+- Data preprocessing logic.
+- Model configurations.
+- Evaluation code.
+- Experiment changes.
+- Deployment configurations.
+- API implementation.
+
+Large datasets and model artifacts may require dedicated versioning and artifact-storage mechanisms.
+
+---
+
+### 15. AI/ML Career Motivation — Personalized Interview Answers
+
+#### 15.1 Interest in Artificial Intelligence
+
+##### Q198. Why are you interested in Artificial Intelligence and Machine Learning?
+
+**Interview answer:**
+
+My interest in AI and Machine Learning developed because I wanted to understand how computers can learn patterns from data and make predictions or recognize objects.
+
+During my engineering studies, I became particularly interested in computer vision and practical applications of Machine Learning.
+
+Working on projects such as my face recognition system helped me understand how image processing, feature extraction and recognition algorithms work together.
+
+I enjoy combining programming with mathematical and analytical concepts to solve practical problems, which is why I want to pursue this field further.
+
+##### Q199. Why did you select Artificial Intelligence and Machine Learning in your seventh semester?
+
+I selected Artificial Intelligence and Machine Learning because I was already interested in understanding how intelligent applications are developed.
+
+I wanted to learn the underlying concepts of classification, clustering, neural networks, search algorithms and model evaluation.
+
+During the semester, I implemented multiple Machine Learning algorithms using Python and worked on a face recognition project.
+
+These experiences strengthened my interest in pursuing AI/ML professionally.
+
+##### Q200. When did you become interested in AI/ML?
+
+My interest developed gradually through programming, academic learning and project development.
+
+While studying Computer Science, I became curious about how systems recognize faces, classify images and make predictions from data.
+
+That interest encouraged me to select AI and Machine Learning subjects and explore practical implementations using Python, scikit-learn and OpenCV.
+
+##### Q201. What practical experience do you have in AI/ML?
+
+I have practical experience in three main areas.
+
+**Traditional Machine Learning**
+
+- KNN classification.
+- Gaussian Naive Bayes.
+- Support Vector Machines.
+- K-Means.
+- DBSCAN and OPTICS.
+- Hierarchical clustering.
+- Association rule mining.
+
+**Computer vision**
+
+- OpenCV.
+- Image preprocessing.
+- Haar Cascade face detection.
+- LBPH face recognition.
+- Face sample collection and training.
+
+**Generative AI**
+
+- Google Gemini API integration.
+- Prompt engineering.
+- AI-assisted test generation.
+- Structured AI responses.
+- Natural-language automation generation.
+
+##### Q202. Which datasets have you worked with?
+
+| Dataset | Samples | Features | Application |
+|---|---:|---:|---|
+| Titanic | 891 | 12 original columns | Preprocessing and visualization |
+| Iris | 150 | 4 | Classification and clustering |
+| Wine | 178 | 13 | Classification and clustering |
+| Digits | 1,797 | 64 | Handwritten digit classification |
+| Market Basket | 10 transactions | 8 items | Association rule mining |
+| Enrolled face samples | Collected during enrollment | Image information | LBPH recognition |
+
+##### Q203. Have you trained Machine Learning models yourself?
+
+Yes.
+
+I have trained KNN classifiers, Gaussian Naive Bayes classifiers, Support Vector Machines and clustering models using scikit-learn.
+
+I also worked with the LBPH face recognizer using labeled face samples collected during enrollment.
+
+For example, my handwritten digit classifier achieved a recorded test accuracy of 98.61% on the scikit-learn Digits dataset.
+
+For Generative AI applications, I have integrated pretrained models using APIs.
+
+##### Q204. Have you trained deep learning models?
+
+My strongest practical experience is currently in traditional Machine Learning and OpenCV-based computer vision.
+
+I have studied neural networks, CNNs, convolution, pooling, activation functions and backpropagation and practiced introductory deep learning implementations during preparation.
+
+I am still developing deeper hands-on experience with training, fine-tuning and optimizing larger deep learning models.
+
+##### Q205. What did you learn from your seven Machine Learning practical assignments?
+
+I learned that selecting an algorithm is only one part of developing an ML solution.
+
+Data preprocessing, feature scaling, hyperparameter selection and evaluation methodology can significantly influence the results.
+
+I also learned that different evaluation metrics can produce different conclusions.
+
+For example, in clustering, one algorithm may achieve a high silhouette score while excluding a large proportion of observations as noise.
+
+This taught me to examine results critically before selecting an algorithm.
+
+##### Q206. Which ML practical was most interesting to you and why?
+
+**Suggested answer based on your computer vision interest:**
+
+The handwritten digit classification practical was particularly interesting to me because it connected Machine Learning with image recognition.
+
+I worked with 8×8 grayscale images, converted their pixel information into 64 numerical features and classified digits using KNN.
+
+I evaluated different neighbor values, applied GridSearchCV and analyzed the confusion matrix.
+
+The model correctly classified 355 out of 360 test images.
+
+I found it interesting to examine why some handwritten digits were confused with other digits, which increased my interest in computer vision.
+
+##### Q207. What was the most important mistake you identified in your Machine Learning practicals?
+
+One important issue I identified was preprocessing leakage.
+
+In one assignment, I standardized the complete dataset before splitting it into training and testing subsets.
+
+I later understood that the preprocessing parameters should be learned exclusively from training data.
+
+I also identified that manually selecting hyperparameters using test accuracy can introduce evaluation bias.
+
+I would now use training-only preprocessing pipelines, cross-validation for model selection and a separate final evaluation set.
+
+##### Q208. Which Machine Learning algorithm are you most comfortable with?
+
+I am comfortable explaining and implementing KNN, K-Means, SVM and Gaussian Naive Bayes.
+
+I have used KNN extensively during my handwritten digit classification practical and compared different distance measures, neighborhood sizes and evaluation metrics.
+
+I am also comfortable with the fundamentals of clustering, preprocessing and computer vision algorithms such as Haar Cascade and LBPH.
+
+##### Q209. How do you select a Machine Learning algorithm for a problem?
+
+I first identify:
+
+- Whether labeled data is available.
+- The required prediction or output.
+- Dataset size.
+- Number and type of features.
+- Computational limitations.
+- Latency requirements.
+- Evaluation criteria.
+
+I start with a suitable baseline model and compare alternative algorithms using consistent evaluation procedures.
+
+##### Q210. What is your strongest area within AI/ML?
+
+I am particularly interested in computer vision and practical Machine Learning applications.
+
+My experience includes image preprocessing, face detection, face recognition and handwritten digit classification.
+
+My backend development experience also helps me understand how these capabilities can be integrated into working applications.
+
+---
+
+### 16. Seventh-Semester AI Project — Face Recognition System
+
+##### Q211. What AI project did you develop during your seventh semester?
+
+During my seventh semester, I worked on an Advanced Face Recognition System as an academic group project.
+
+The application captured face images through a webcam, detected faces using OpenCV Haar Cascades and recognized enrolled individuals using the LBPH algorithm.
+
+We integrated the Python recognition service with a web dashboard and PostgreSQL to manage enrollment and recognition records.
+
+##### Q212. Explain your Face Recognition System in approximately 45 seconds.
+
+Our project was a webcam-based face recognition application developed using Python, OpenCV, FastAPI, Node.js and PostgreSQL.
+
+During enrollment, the system captured face samples, detected the face region using Haar Cascade and performed preprocessing such as grayscale conversion, resizing and histogram equalization.
+
+The labeled samples were used to train an LBPH face recognizer.
+
+During recognition, the application processed a newly captured image, detected the face, extracted its representation through LBPH and compared it with enrolled identities.
+
+The system applied a matching threshold and returned the recognition result to the web application for display and logging.
+
+##### Q213. Explain the complete recognition pipeline.
+
+```mermaid
+flowchart TD
+    A["Webcam image"] --> B["Web application"]
+    B --> C["Node.js backend"]
+    C --> D["FastAPI recognition service"]
+    D --> E["OpenCV image preprocessing"]
+    E --> F["Haar Cascade face detection"]
+    F --> G{"Face detected?"}
+    G -->|No| H["Return empty detection result"]
+    G -->|Yes| I["Crop and resize face"]
+    I --> J["LBPH recognition"]
+    J --> K{"Matching score accepted?"}
+    K -->|Yes| L["Recognized identity"]
+    K -->|No| M["Unknown identity"]
+    L --> N["Display and record result"]
+    M --> N
+```
+
+##### Q214. What was your personal contribution to the face recognition project?
+
+I contributed to the academic group project involving OpenCV-based face detection and recognition, image preprocessing and integration of the Python recognition functionality with the web application.
+
+I can explain how enrollment, model training, recognition thresholds, backend communication and record management work together.
+
+Since this was a group project, I would distinguish my individual implementation responsibilities from components completed collaboratively.
+
+##### Q215. Did you use Machine Learning or deep learning in your Face Recognition System?
+
+The project used traditional computer vision and Machine Learning techniques.
+
+- Haar Cascade for face detection.
+- LBPH for face recognition.
+- OpenCV for image processing.
+- NumPy for numerical image representation.
+
+The supplied implementation does not use a CNN-based face recognition model.
+
+##### Q216. Why did you choose Haar Cascade and LBPH instead of deep learning?
+
+I selected these techniques because the project was an academic implementation with limited training data and computational resources.
+
+Haar Cascade provides lightweight frontal-face detection, while LBPH allows identity recognition using relatively small labeled image collections.
+
+Both algorithms can operate on ordinary CPU hardware and are relatively straightforward to understand and implement.
+
+For more challenging environments involving pose variations, lighting changes and larger user populations, I would evaluate deep learning-based alternatives.
+
+##### Q217. Which part of your face recognition system required training?
+
+The Haar Cascade detector used a pretrained classifier.
+
+The LBPH recognizer was trained using face samples associated with enrolled user labels.
+
+Therefore, I used an existing face detector and trained the identity recognition component using the project's collected samples.
+
+##### Q218. How many face images did you collect during enrollment?
+
+The implementation targeted **100 accepted face samples per enrollment**.
+
+The source code included periodic image capture, batch processing and an attempt limit.
+
+The actual number of usable and sufficiently diverse samples depends on successful capture and face detection.
+
+Capturing 100 consecutive frames does not necessarily provide 100 independent examples.
+
+##### Q219. What image preprocessing techniques did you use?
+
+- Grayscale conversion.
+- Face region detection.
+- Face cropping.
+- Image resizing.
+- Histogram equalization.
+- Conversion into numerical image arrays.
+
+The face samples were standardized to the required dimensions for LBPH training and recognition.
+
+##### Q220. What was your actual recognition threshold?
+
+The supplied implementation converted the LBPH distance into a custom score using an expression equivalent to:
+
+```python
+score = max(
+    0,
+    int(100 * (1 - distance / 300))
+)
+```
+
+It accepted recognition when:
+
+```python
+score > 77
+```
+
+This is a custom decision score.
+
+It should be distinguished from a statistically calibrated probability or measured recognition accuracy.
+
+##### Q221. If the LBPH distance is 66, what will your system return?
+
+\[
+Score=100\left(1-\frac{66}{300}\right)
+\]
+
+\[
+=100(1-0.22)
+\]
+
+\[
+=78
+\]
+
+Since:
+
+\[
+78>77
+\]
+
+the match satisfies the configured threshold.
+
+##### Q222. What accuracy did your face recognition system achieve?
+
+**Interview answer:**
+
+The application successfully demonstrated face enrollment and recognition functionality under the tested conditions.
+
+However, we did not conduct a sufficiently controlled evaluation using a separate labeled test dataset to establish a reliable overall recognition accuracy.
+
+The threshold-based score used by the implementation is a matching score.
+
+I would evaluate the system more formally using genuine and unknown identities, different lighting conditions, false acceptance rate, false rejection rate and recognition latency.
+
+##### Q223. Did your project implement real liveness detection?
+
+The supplied implementation contained an `isLive` field, but it was assigned a fixed true value in the relevant recognition flow.
+
+Therefore, the project did not establish actual liveness detection.
+
+Presentation-attack detection and genuine liveness verification would be important future improvements for an access-control application.
+
+##### Q224. Was your face recognition system continuously recognizing every video frame?
+
+The application used a webcam-based interface with repeated captures during enrollment and interactive recognition requests.
+
+The supplied recognition workflow was triggered through application interaction.
+
+I would describe it as a webcam-based interactive recognition system. Continuous video inference with a measured frame rate was not established.
+
+##### Q225. What are the limitations of your Face Recognition System?
+
+- Sensitivity to face orientation.
+- Sensitivity to illumination changes.
+- Limited robustness to occlusion.
+- Similar consecutive enrollment samples.
+- Limited evaluation of recognition thresholds.
+- Absence of demonstrated liveness detection.
+- No established recognition accuracy benchmark.
+- Limited continuous-video performance evaluation.
+- Potential duplicate recognition logs.
+- Scalability limitations as enrolled identities increase.
+
+##### Q226. How would you improve your Face Recognition System?
+
+I would improve the system in the following areas:
+
+| Current approach | Proposed improvement |
+|---|---|
+| Haar Cascade | Evaluate modern face detectors |
+| LBPH | Evaluate deep face embeddings |
+| Basic preprocessing | Face alignment and image-quality checks |
+| Custom matching threshold | Validation-based threshold selection |
+| Consecutive enrollment samples | Diverse poses and lighting conditions |
+| Fixed liveness field | Proper presentation-attack detection |
+| Repeated recognition events | Event deduplication |
+| Limited evaluation | FAR, FRR, precision, recall and latency measurement |
+
+##### Q227. How would you evaluate a face recognition system professionally?
+
+I would prepare consented, representative enrollment and test samples captured under different conditions.
+
+I would measure:
+
+- Face detection rate.
+- Identification accuracy.
+- False Acceptance Rate.
+- False Rejection Rate.
+- Recognition latency.
+- Throughput.
+- Performance under different lighting and face orientations.
+- Performance on unknown individuals.
+- Performance across relevant user groups.
+
+Threshold selection should use validation data, followed by evaluation on separate test data.
+
+##### Q228. How is your face recognition project relevant to Matrix Comsec?
+
+Matrix works with biometric attendance, access control and video surveillance applications.
+
+My project gave me practical experience with image acquisition, face detection, image preprocessing, identity recognition and application integration.
+
+It also helped me understand challenges such as lighting variation, recognition thresholds, false matches and the importance of reliable identity verification.
+
+I would like to develop these skills further in an industrial computer vision environment.
+
+---
+
+### 17. TestForge AI and Traditional Machine Learning Experience
+
+##### Q229. What is the difference between your Face Recognition System and TestForge AI?
+
+| Feature | Face Recognition System | TestForge AI |
+|---|---|---|
+| Main domain | Computer vision | Software testing automation |
+| AI technique | Traditional feature-based recognition | Generative AI integration |
+| Input | Face images | Source code and manual test descriptions |
+| Core algorithms | Haar Cascade and LBPH | AST parsing, heuristics and Gemini |
+| Model training | LBPH trained on enrolled samples | External pretrained LLM |
+| Output | Recognized or unknown identity | Test cases, suggestions and reports |
+| Evaluation | Recognition metrics | Test effectiveness and coverage |
+| Backend | FastAPI and Node.js | FastAPI |
+| Main learning | Image processing and recognition | AI integration and software automation |
+
+##### Q230. Have you worked with both traditional Machine Learning and Generative AI?
+
+Yes.
+
+In traditional Machine Learning, I have worked with classification, clustering, association rule mining and LBPH-based face recognition.
+
+In Generative AI, I integrated the Gemini API into TestForge AI to generate edge-case suggestions and convert natural-language descriptions into automation scripts.
+
+These projects helped me understand the difference between training a task-specific model and integrating an externally trained language model.
+
+##### Q231. Have you trained an LLM yourself?
+
+No.
+
+My Generative AI experience involves integrating pretrained language models through APIs.
+
+I have worked on prompt construction, source-code context, structured responses, error handling and generated-code validation.
+
+I understand the fundamentals of pretraining, fine-tuning, embeddings and RAG, and I am interested in developing greater practical experience in these areas.
+
+##### Q232. Is every intelligent feature in TestForge AI implemented using Machine Learning?
+
+No.
+
+TestForge AI combines several techniques.
+
+| Feature | Implementation |
+|---|---|
+| Function extraction | Python AST |
+| Initial test templates | Rule-based Python generation |
+| Edge-case suggestions | Gemini API |
+| Browser automation generation | Gemini API |
+| Test execution | pytest |
+| Coverage measurement | pytest-cov |
+| Risk scoring | Weighted heuristic formula |
+
+The risk scoring component has no trained defect-prediction model.
+
+##### Q233. Which of your two major projects is more relevant to Matrix Comsec?
+
+The Face Recognition System is more directly related to Matrix's computer vision, biometric and access-control applications.
+
+TestForge AI is also relevant because it demonstrates Python development, software automation, testing, API integration and evaluation.
+
+Both projects demonstrate different aspects of developing reliable AI-enabled applications.
+
+---
+
+### 18. Transition from Software Development to AI/ML
+
+##### Q234. Why do you want to pursue AI/ML after gaining software development experience?
+
+**Highly important interview answer:**
+
+I consider my software development experience a useful foundation for pursuing AI/ML.
+
+During my internship, I have learned how backend services, databases, APIs, authentication, testing and deployment work together in a real application.
+
+My academic Machine Learning practicals and computer vision projects have developed my interest in algorithms, data and intelligent systems.
+
+I now want to combine both areas so that I can contribute to developing Machine Learning models and integrating them into reliable software applications.
+
+##### Q235. Why did you join a full-stack internship if you are interested in AI/ML?
+
+I wanted to gain practical experience with professional software development while continuing to explore AI/ML through my academics and projects.
+
+The full-stack internship has helped me understand application architecture, database management, API development, testing and deployment.
+
+These skills are also important when developing AI-powered products.
+
+My long-term interest is in building intelligent applications and developing stronger expertise in Machine Learning and computer vision.
+
+##### Q236. Are you planning to completely leave software development?
+
+Software development will remain an important part of my technical skill set.
+
+I want to specialize further in AI/ML while maintaining my ability to develop backend services, integrate models, manage data and build applications around intelligent systems.
+
+##### Q237. How can your backend experience help you as an AI/ML engineer?
+
+| Backend experience | AI/ML application |
+|---|---|
+| REST APIs | Expose trained models through prediction endpoints |
+| FastAPI | Develop inference services |
+| PostgreSQL | Store predictions, metadata and feedback |
+| Input validation | Validate model inputs |
+| Authentication | Restrict model and data access |
+| Multi-tenancy | Separate organizational datasets |
+| Docker | Package reproducible inference environments |
+| Automated testing | Detect model and API regressions |
+| Logging | Investigate inference failures |
+| Redis and workers | Support asynchronous prediction workloads |
+| Deployment troubleshooting | Maintain model-serving availability |
+
+##### Q238. What is the difference between a model and an AI application?
+
+A Machine Learning model performs a learned task such as classification or prediction.
+
+An AI application includes the surrounding infrastructure required to use that model.
+
+For example, a face recognition application requires:
+
+- Image capture.
+- Input validation.
+- Image preprocessing.
+- Face detection.
+- Recognition model.
+- Decision threshold.
+- Database integration.
+- API endpoints.
+- Access permissions.
+- User interface.
+- Monitoring and error handling.
+
+##### Q239. How would you deploy a Machine Learning model using your existing skills?
+
+```mermaid
+flowchart TD
+    A["Training data"] --> B["Preprocessing and training"]
+    B --> C["Model evaluation"]
+    C --> D["Save model and preprocessing"]
+    D --> E["FastAPI inference service"]
+    F["Next.js application"] --> G["NestJS backend"]
+    G --> H["Authentication and validation"]
+    H --> E
+    E --> I["Prediction result"]
+    I --> G
+    G --> J["PostgreSQL"]
+    G --> F
+    K["Automated tests"] --> L["Docker deployment"]
+    L --> E
+```
+
+I would train and evaluate the model using Python, preserve the preprocessing pipeline, expose inference through FastAPI, containerize the service and integrate it with an authenticated application backend.
+
+##### Q240. What internship experience is most transferable to AI/ML?
+
+The most transferable experience is learning how to verify whether a complete application works reliably.
+
+For example, a Machine Learning service can start successfully while failing to load its model or preprocessing configuration.
+
+My experience distinguishing application liveness, dependency readiness and actual user workflows would help me investigate such failures.
+
+##### Q241. How would you apply your knowledge of idempotency to AI applications?
+
+Suppose a face recognition application identifies the same employee in several consecutive frames.
+
+The system could receive multiple recognition events for the same attendance operation.
+
+I would define an appropriate business rule and event identity to prevent repeated recognition from creating unintended duplicate attendance records.
+
+##### Q242. How would you apply your testing experience to AI/ML?
+
+I would test both software behaviour and model behaviour.
+
+| Software testing | ML testing |
+|---|---|
+| API validation | Prediction quality |
+| Authentication | Model robustness |
+| Database correctness | Generalization |
+| Failure handling | False positives and false negatives |
+| Integration testing | Data drift |
+| Performance testing | Inference latency |
+
+Reliable AI products require both categories of evaluation.
+
+---
+
+### 19. Matrix Comsec-Specific Interview Preparation
+
+##### Q243. Why are you interested in Matrix Comsec's AI/ML internship?
+
+**Highly important interview answer:**
+
+I am particularly interested in Matrix Comsec because its products involve practical applications of computer vision, video analytics, biometric identification and access control.
+
+During my academic project, I worked on a face recognition system using Python and OpenCV. That project introduced me to challenges such as face detection, feature extraction, image quality and recognition accuracy.
+
+Matrix's work in intelligent surveillance and biometric systems closely relates to the areas I want to explore further.
+
+I would like to gain industrial experience in developing and evaluating computer vision solutions, understanding real-world hardware limitations and integrating AI algorithms into reliable products.
+
+##### Q244. What do you know about Matrix Comsec's AI-related products?
+
+Matrix provides products and solutions related to video surveillance, intelligent video analytics, time attendance and access control.
+
+| Product or area | Application |
+|---|---|
+| SATATYA IP cameras | Video surveillance and intelligent analytics |
+| Network Video Recorders | Video recording and management |
+| SATATYA SAMAS | Centralized video management and analytics |
+| COSEC | Biometric attendance and access control |
+| Intelligent Video Analytics | Intrusion, tripwire, loitering and related event detection |
+| Face recognition | User identification and attendance applications |
+
+These areas are described in Matrix's official product literature.[3]
+
+##### Q245. How can AI/ML be applied to Matrix Comsec's products?
+
+| Application | Possible AI/ML technique |
+|---|---|
+| Face detection | CNN-based face detection |
+| Face recognition | Face embeddings and similarity matching |
+| Person detection | Object detection models |
+| Vehicle detection | Object detection and classification |
+| Intrusion detection | Detection, tracking and region-based rules |
+| Tripwire detection | Object tracking and line-crossing logic |
+| Loitering detection | Tracking and duration analysis |
+| Number plate recognition | Plate detection and OCR |
+| Attendance automation | Identity recognition and event processing |
+| Anomaly detection | Statistical or learned behaviour analysis |
+
+These are potential technical approaches. The exact proprietary algorithms used in individual Matrix products are not established by the public product descriptions.
+
+##### Q246. What is intelligent video analytics?
+
+Intelligent video analytics automatically analyzes video frames to detect objects, activities or events of interest.
+
+Examples include:
+
+- A person entering a restricted region.
+- A vehicle crossing a virtual line.
+- A person remaining in a region for an extended period.
+- An object disappearing from a monitored area.
+- An unusual movement event.
+
+##### Q247. How would you develop a person detection system?
+
+A basic approach would involve:
+
+1. Capturing frames from a camera.
+2. Resizing and preprocessing the frames.
+3. Running a trained object detection model.
+4. Extracting person bounding boxes.
+5. Filtering detections using a confidence threshold.
+6. Removing duplicate overlapping detections where required.
+7. Tracking people across frames.
+8. Applying application-specific event rules.
+9. Recording relevant events.
+
+##### Q248. What is the difference between object detection and object tracking?
+
+| Object detection | Object tracking |
+|---|---|
+| Identifies objects within a frame | Maintains object identities across frames |
+| Returns bounding boxes and classes | Returns trajectories and tracking IDs |
+| Can operate on individual images | Requires sequential observations |
+| Example — Detect a person | Example — Follow the same person through a video |
+
+##### Q249. How would you implement tripwire detection?
+
+1. Define a virtual line in the camera frame.
+2. Detect people or vehicles.
+3. Track each object's position across frames.
+4. Determine which side of the line the object occupies.
+5. Check whether its trajectory crosses the line.
+6. Apply the required direction and event conditions.
+7. Generate a single appropriate crossing event.
+
+Tracking helps prevent repeated alerts for the same crossing.
+
+##### Q250. How would you implement loitering detection?
+
+1. Define a monitored region.
+2. Detect a person.
+3. Assign a tracking identifier.
+4. Record when the person enters the region.
+5. Track their presence over time.
+6. Calculate the duration.
+7. Generate an event when the configured duration is exceeded.
+
+This requires spatial detection and temporal analysis.
+
+##### Q251. How would you implement Automatic Number Plate Recognition?
+
+ANPR stands for Automatic Number Plate Recognition.
+
+A typical pipeline includes:
+
+```mermaid
+flowchart TD
+    A["Vehicle image"] --> B["Locate number plate"]
+    B --> C["Crop plate region"]
+    C --> D["Correct orientation and enhance image"]
+    D --> E["Optical character recognition"]
+    E --> F["Validate plate format"]
+    F --> G["Return recognized registration number"]
+```
+
+##### Q252. What is OCR?
+
+OCR stands for Optical Character Recognition.
+
+It converts visible characters in an image into machine-readable text.
+
+Examples include:
+
+- Vehicle registration plates.
+- Printed invoices.
+- Scanned documents.
+- Identity documents.
+
+##### Q253. What is Edge AI?
+
+Edge AI involves executing AI inference on or near the device generating the input data.
+
+For example, a camera could process video frames locally using an embedded processor.
+
+Advantages include:
+
+- Lower communication latency.
+- Reduced network bandwidth.
+- Reduced dependency on continuous cloud connectivity.
+- Local processing of sensitive information.
+
+Limitations include restricted processing power, memory, energy and thermal capacity.
+
+##### Q254. Why might Matrix use Edge AI in surveillance applications?
+
+Video streams generate large amounts of information.
+
+Local processing can identify relevant events before transmitting selected results or video information to a central system.
+
+For example, a camera could detect a person entering a monitored region and send an event notification.
+
+This can reduce communication requirements and improve response time.
+
+##### Q255. Why are lightweight algorithms still useful when deep learning models may be more accurate?
+
+Industrial systems must consider several factors:
+
+- Inference speed.
+- Device memory.
+- Processor availability.
+- Power consumption.
+- Hardware cost.
+- Required accuracy.
+- Environmental conditions.
+
+A lightweight algorithm can be suitable for a controlled environment with limited computational resources.
+
+The appropriate selection depends on measured performance under the intended deployment conditions.
+
+##### Q256. What is model quantization?
+
+Quantization reduces the numerical precision used to represent model parameters or activations.
+
+For example:
+
+\[
+FP32\rightarrow INT8
+\]
+
+Potential benefits include:
+
+- Smaller model size.
+- Lower memory consumption.
+- Faster inference on compatible hardware.
+- Reduced computational requirements.
+
+The quantized model must be evaluated to determine any loss in prediction quality.
+
+##### Q257. If a camera processes 25 frames per second, how much time is available per frame?
+
+\[
+TimePerFrame=\frac{1}{FPS}
+\]
+
+\[
+=\frac1{25}=0.04\ seconds
+\]
+
+\[
+\boxed{40\ milliseconds}
+\]
+
+For sequential real-time processing at 25 FPS, the complete per-frame pipeline should average approximately 40 milliseconds or less.
+
+##### Q258. If a model requires 50 milliseconds per frame, what is its theoretical frame rate?
+
+\[
+FPS=\frac{1000}{50}
+\]
+
+\[
+\boxed{20\ FPS}
+\]
+
+This assumes sequential execution without additional capture, preprocessing or communication overhead.
+
+##### Q259. What challenges arise when deploying computer vision in real environments?
+
+- Poor lighting.
+- Shadows.
+- Motion blur.
+- Camera angle changes.
+- Partial occlusion.
+- Small or distant objects.
+- Weather variations.
+- Limited training diversity.
+- Hardware constraints.
+- False alarms.
+- Privacy and access-control requirements.
+
+##### Q260. Which is more important in surveillance, precision or recall?
+
+The answer depends on the application.
+
+**High recall** is important when missing an actual event is costly.
+
+**High precision** is important when excessive false alarms reduce operator trust.
+
+For intrusion detection, I would evaluate both metrics, determine the consequences of each error type and select a suitable operating threshold.
+
+##### Q261. What is the difference between false acceptance and false rejection?
+
+| False Acceptance | False Rejection |
+|---|---|
+| Unauthorized identity is accepted | Authorized identity is rejected |
+| Introduces access-control risk | Creates inconvenience and operational delays |
+| Measured using FAR | Measured using FRR |
+
+\[
+FAR=\frac{False\ Acceptances}{Impostor\ Attempts}
+\]
+
+\[
+FRR=\frac{False\ Rejections}{Genuine\ Attempts}
+\]
+
+##### Q262. What happens when you increase the strictness of a face matching threshold?
+
+Generally:
+
+- False acceptance rate decreases.
+- False rejection rate increases.
+
+The direction of the numerical threshold depends on whether the model produces similarity scores or distance values.
+
+For a similarity score, stricter acceptance usually requires a higher threshold.
+
+For a distance score, stricter acceptance usually requires a lower threshold.
+
+##### Q263. How would you reduce false alarms in a video analytics application?
+
+- Improve training dataset diversity.
+- Select thresholds using validation data.
+- Apply temporal consistency checks.
+- Track objects across multiple frames.
+- Define meaningful regions of interest.
+- Remove duplicate detections.
+- Evaluate performance under different conditions.
+- Analyze incorrectly generated alarms.
+- Measure false alarms per camera-hour alongside detection recall.
+
+---
+
+### 20. Final Technical Interview Defence — Experience and Career Direction
+
+##### Q264. What are your current limitations in AI/ML?
+
+**Interview answer:**
+
+My strongest practical experience is currently in traditional Machine Learning, Python programming, OpenCV and AI application integration.
+
+I have studied the fundamentals of neural networks and CNNs, but I want to develop deeper practical experience with training larger deep learning models, preparing custom image datasets, optimizing inference and evaluating computer vision systems under real-world conditions.
+
+I am improving these areas by revising the underlying mathematics, implementing algorithms using Python and studying how different models behave on practical datasets.
+
+##### Q265. What are you currently doing to improve your AI/ML knowledge?
+
+I am revising:
+
+- Python programming and problem-solving.
+- NumPy and Pandas.
+- Probability and statistics.
+- Data preprocessing.
+- Supervised and unsupervised learning.
+- Model evaluation.
+- Scikit-learn implementations.
+- Neural networks.
+- CNN architectures.
+- OpenCV.
+- Computer vision applications.
+- Model deployment and testing.
+
+I have also revisited my practical implementations to identify mistakes in preprocessing and evaluation methodology.
+
+##### Q266. What additional skills would you like to learn during this internship?
+
+I would particularly like to develop practical experience in:
+
+- Image dataset preparation and annotation.
+- CNN-based object detection.
+- Deep learning-based face recognition.
+- Object tracking.
+- Video analytics.
+- Model evaluation using real-world conditions.
+- Model optimization.
+- Edge AI deployment.
+- Hardware-aware inference.
+- AI product integration.
+
+##### Q267. How would you approach an unfamiliar AI/ML problem assigned by your senior?
+
+I would first understand the required input, expected output and success criteria.
+
+Then I would:
+
+1. Understand the available dataset.
+2. Examine data quality and labels.
+3. Identify relevant preprocessing.
+4. Study the existing implementation.
+5. Establish a simple baseline.
+6. Evaluate suitable algorithms.
+7. Analyze incorrect predictions.
+8. Improve the model systematically.
+9. Compare performance using consistent metrics.
+10. Document implementation decisions and limitations.
+
+##### Q268. How would you approach an existing AI project developed by another engineer?
+
+I would start by understanding the project's documentation and directory structure.
+
+I would then examine:
+
+- Input and output formats.
+- Dataset loading.
+- Preprocessing.
+- Model architecture.
+- Saved model files.
+- Inference pipeline.
+- Evaluation metrics.
+- Existing tests.
+- Deployment dependencies.
+
+I would reproduce the existing behaviour before making modifications so that I could evaluate the effect of my changes.
+
+##### Q269. If your model achieves 99% accuracy, will you consider it successful?
+
+I would first examine how the accuracy was obtained.
+
+I would verify:
+
+- Class distribution.
+- Training and testing separation.
+- Potential data leakage.
+- Confusion matrix.
+- Precision and recall.
+- Performance on minority classes.
+- Behaviour on unseen observations.
+- Inference speed.
+- Application-specific failure costs.
+
+For example, a face recognition system could achieve high overall accuracy while still having an unacceptable false acceptance rate.
+
+##### Q270. If your ML model performs well during training but poorly after deployment, what would you investigate?
+
+I would investigate:
+
+- Overfitting.
+- Differences between training and production data.
+- Incorrect preprocessing.
+- Feature ordering.
+- Data drift.
+- Incorrect model versions.
+- Image resolution differences.
+- Camera and lighting conditions.
+- Missing or invalid input values.
+- Deployment configuration.
+
+I would compare known inputs through both environments to identify where their outputs begin to differ.
+
+##### Q271. How would you determine whether a failure belongs to the AI model or the backend?
+
+I would separate the application pipeline into individual stages.
+
+For example, in face recognition:
+
+1. Verify the captured image.
+2. Verify image transmission.
+3. Check image decoding.
+4. Inspect preprocessing output.
+5. Check face detection.
+6. Execute the recognition model independently.
+7. Examine the matching score.
+8. Verify the API response.
+9. Check the database operation.
+10. Verify the displayed frontend result.
+
+This approach helps locate the exact component responsible for the failure.
+
+##### Q272. What makes your profile suitable for an AI/ML internship?
+
+I have a combination of academic Machine Learning experience, computer vision project experience and practical software development exposure.
+
+I have implemented classification, clustering and association rule mining algorithms using Python.
+
+I have also worked on an OpenCV-based face recognition system and developed an AI-assisted testing application using Gemini.
+
+My internship experience has strengthened my understanding of backend services, databases, validation, testing and deployment.
+
+These skills allow me to understand both the algorithmic and application-development aspects of AI systems.
+
+##### Q273. Why should Matrix consider you for its AI/ML internship?
+
+**Interview answer:**
+
+I have a foundation in Python, Machine Learning, image processing and software development.
+
+Through my academic practicals, I have implemented and evaluated several Machine Learning algorithms. My face recognition project gave me hands-on exposure to OpenCV, face detection, image preprocessing and identity recognition.
+
+My full-stack internship has also helped me understand how real applications handle data, APIs, permissions, testing and deployment.
+
+I am particularly interested in Matrix's work in computer vision and intelligent surveillance, where I can apply my existing knowledge while developing deeper expertise in deep learning, video analytics and industrial AI applications.
+
+##### Q274. What would you say if the interviewer asks whether your existing internship will affect your availability?
+
+I am currently working remotely as a Full Stack Developer Intern at Saprix Infomedia, with my scheduled internship period running from 15 December 2026 to 14 March 2027.
+
+I am genuinely interested in the AI/ML opportunity at Matrix because it aligns closely with my academic interests and career direction.
+
+If selected, I would review the joining requirements and my existing commitments and coordinate the transition professionally. I would communicate my confirmed availability clearly before making a joining commitment.
+
+##### Q275. Where do you see your technical career developing in the future?
+
+I want to develop my career in Artificial Intelligence and Machine Learning, particularly in computer vision and intelligent application development.
+
+My immediate goal is to strengthen my understanding of deep learning, image processing, model training and evaluation.
+
+Over time, I want to become capable of taking an AI problem through its complete development lifecycle, from understanding the data and selecting an algorithm to evaluating the model, deploying it efficiently and integrating it into a reliable real-world application.
+
+My existing software development experience gives me a foundation for the application engineering side, and I want to build equally strong practical expertise in AI and Machine Learning.
+
+**Sources:**
+
+1. [Multi Tenant Security](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html?utm_source=chatgpt.com) (OWASP Cheat Sheet Series)
+2. [PostgreSQL: Documentation: 19: 5.10. Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html?utm_source=chatgpt.com) (postgresql.org)
+3. [MATRIX SATATYA: THREE DIMENSIONAL SECURITY](https://www.matrixcomsec.com/wp-content/uploads/2024/03/Matrix-IPVS-Product-Catalog.pdf?utm_source=chatgpt.com#page=4) (matrixcomsec.com)
+4. [MATRIX COSEC](https://www.marketing.matrixcomsec.com/wp-content/uploads/2023/09/Matrix-COSEC-Face-Recognition-Brochure.pdf?utm_source=chatgpt.com#page=3) (marketing.matrixcomsec.com)
 
 ---

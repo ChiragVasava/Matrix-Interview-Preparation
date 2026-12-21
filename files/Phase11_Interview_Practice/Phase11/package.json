@@ -1,0 +1,22 @@
+{
+  "name": "matrix11prep",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "jest --runInBand api.test.js",
+    "sql": "node db.mjs",
+    "types": "tsc --strict --target es2022 --skipLibCheck example.ts && node example.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "express": "^5.3.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
