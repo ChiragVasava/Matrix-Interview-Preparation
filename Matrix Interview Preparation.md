@@ -12,9 +12,9 @@
 
 [Pasted text(20261217-072836).txt](files/Pasted%20text%2820261217-072836%29.txt)
 
-[merged-document(1).pdf](files/merged-document%281%29.pdf)
+[merged-document.pdf](files/merged-document.pdf)
 
-[Chirag_Vasava_Matrix_AIML(2).pdf](files/Chirag_Vasava_Matrix_AIML%282%29.pdf)
+[Chirag_Vasava_Matrix_AIML.pdf](files/Chirag_Vasava_Matrix_AIML.pdf)
 
 [chiragvasava-advance-face-recognition-system-8a5edab282632443(1).txt](files/chiragvasava-advance-face-recognition-system-8a5edab282632443%281%29.txt)
 
@@ -56981,7 +56981,7 @@ These practicals helped me understand feature engineering, algorithm selection, 
 
 Start Next Phase With Updated Internship Details.
 
-[Saprix_Infomedia(1).docx](files/Saprix_Infomedia%281%29.docx)
+[Saprix_Infomedia.docx](files/Saprix_Infomedia.docx)
 
 ---
 

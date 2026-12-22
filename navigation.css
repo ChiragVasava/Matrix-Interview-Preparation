@@ -1,0 +1,31 @@
+.prep-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 0;
+  margin: 0 auto;
+  background: transparent;
+  font: 600 14px/1.45 system-ui, sans-serif;
+}
+.prep-nav a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink, #182e33);
+  text-decoration: none;
+}
+.prep-nav a:hover, .prep-nav a:focus-visible {
+  background: #d9eee4;
+  color: #075b49;
+}
+.prep-nav a[aria-current] {
+  background: #086755;
+  color: white;
+}
+@media (max-width: 560px) {
+  .prep-nav { gap: 2px; font-size: 13px; }
+  .prep-nav a { padding: 11px 8px; }
+}
+@media print {
+  .prep-nav { display: none; }
+}
