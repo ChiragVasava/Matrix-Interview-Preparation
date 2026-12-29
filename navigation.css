@@ -1,3 +1,8 @@
+.prep-practice a {
+  color: var(--user, #086755);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
 .prep-nav {
   display: flex;
   flex-wrap: wrap;
@@ -27,5 +32,5 @@
   .prep-nav a { padding: 11px 8px; }
 }
 @media print {
-  .prep-nav { display: none; }
+  .prep-nav, .prep-practice { display: none; }
 }
